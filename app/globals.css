@@ -341,6 +341,9 @@ main:not(.en) nav > div { font-family: "Source Han Sans SC", "Noto Sans SC", Ari
 .brand:has(.brand-seal) small { color: var(--ink); font-size: 10px; letter-spacing: .2em; }
 .human-idea h2 { max-width: 650px; }
 .hero-copy > p { max-width: 600px; }
+.hero-copy .hero-principle { margin: 23px 0 0; color: var(--accent); font: 400 23px/1.25 "Instrument Serif", Georgia, serif; letter-spacing: -.01em; }
+.hero-copy .hero-product-line { max-width: 470px; margin: 23px 0 0; color: var(--muted); font: 11px/1.65 Inter, Arial, sans-serif; }
+.hero-photo img { object-position: 50% 45%; }
 
 .element-card.is-selected { outline: 2px solid var(--bronze); outline-offset: 3px; }
 .element-card > div { display: block; }
@@ -360,6 +363,7 @@ main:not(.en) nav > div { font-family: "Source Han Sans SC", "Noto Sans SC", Ari
 }
 .element-card > div > button b { color: #e4c68e; font-size: 14px; font-weight: 400; }
 .element-card > div > button:hover { color: #e4c68e; }
+.element-card .element-balance-note { margin: 12px 0 0; color: #e5d7b8; font: 10px/1.45 Inter, Arial, sans-serif; }
 
 .connection-reveal {
   display: grid;
@@ -406,6 +410,17 @@ main:not(.en) nav > div { font-family: "Source Han Sans SC", "Noto Sans SC", Ari
 .diagram-bars em { display: block; height: 100%; }
 .example-layout-diagrams .example-explanation > small { max-width: none; }
 
+.form .prototype-note { max-width: 480px; margin: 0 0 16px; color: var(--accent); font: 12px/1.7 Inter, Arial, sans-serif; }
+.methodology-drawer { max-width: 500px; margin: 0 0 29px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.methodology-drawer summary { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; color: var(--ink); cursor: pointer; font: 11px Inter, Arial, sans-serif; list-style: none; }
+.methodology-drawer summary::-webkit-details-marker { display: none; }
+.methodology-drawer summary span { color: var(--bronze); font: 18px/1 Georgia, serif; transition: transform .2s ease; }
+.methodology-drawer[open] summary span { transform: rotate(45deg); }
+.methodology-drawer > div { padding: 0 0 16px; color: var(--muted); font: 11px/1.7 Inter, Arial, sans-serif; }
+.methodology-drawer p { margin: 0 0 9px; }
+.methodology-drawer p:last-child { margin-bottom: 0; }
+.form label small { color: var(--accent); font-size: 10px; }
+
 @media (max-width: 900px) {
   .connection-reveal { grid-template-columns: 1fr 86px 1fr; gap: 16px; }
   .connection-copy { grid-column: 1 / -1; max-width: 520px; margin-top: 7px; }
@@ -415,6 +430,7 @@ main:not(.en) nav > div { font-family: "Source Han Sans SC", "Noto Sans SC", Ari
 
 @media (max-width: 560px) {
   .brand-seal { width: 24px; height: 24px; font-size: 13px !important; }
+  .hero-copy .hero-principle { font-size: 21px; }
   .connection-reveal { grid-template-columns: 1fr 28px 1fr; gap: 9px; margin-top: 48px; padding: 20px 0; }
   .connection-person { grid-template-columns: 1fr; gap: 8px; }
   .connection-person img { width: 100%; height: 145px; }

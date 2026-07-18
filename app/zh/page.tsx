@@ -96,7 +96,11 @@ export default function Home() {
       <div className="form">
         <span className="eyebrow">02 / 认识你的本性</span>
         <h2>你的本性是一种结构，不是一句判词。</h2>
-        <p>当前演示按出生日期、时间与东八区标准时间排盘，按精确节气定月，并明确显示 00:00 / 23:00 的换日口径。尚未应用出生地经纬度、历史时区、夏令时或真太阳时校正。</p>
+        <p className="prototype-note">本原型目前只适用于出生记录为中国标准时间（UTC+8）的情况。</p>
+        <details className="methodology-drawer">
+          <summary>计算说明与当前限制 <span>+</span></summary>
+          <div><p>月份按精确节气交接推导；换日口径可选择民用午夜或 23:00 子初。</p><p>出生地时区、历史夏令时与真太阳时校正尚未实现。此原型不会使用或存储出生地。</p></div>
+        </details>
         <form onSubmit={submit}>
           <label>出生日期<input name="date" type="date" defaultValue="1994-08-18"/></label>
           <label>出生时间<input name="time" type="time" defaultValue="14:30"/></label>
@@ -106,8 +110,7 @@ export default function Home() {
               <option value="zi-hour">子初换日（23:00）— 部分流派采用</option>
             </select>
           </label>
-          <label className="wide">出生地<input name="place" defaultValue="深圳，中国"/></label>
-          <aside className="wide">◎　<b>为什么需要出生地？</b><br/>　　正式版将用于时区和真太阳时校正；此演示不会使用或存储出生地，所有计算暂按东八区标准时进行。</aside>
+          <label className="wide">出生地 <small>本原型暂不使用</small><input name="place" defaultValue="深圳，中国"/></label>
           {error && <p className="error wide">{error}</p>}
           <button className="primary wide">生成我的五行名片 <span>→</span></button>
         </form>

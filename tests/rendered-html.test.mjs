@@ -20,6 +20,8 @@ test("server-renders the international English product by default", async () => 
   assert.match(html, /Some people mirror you/);
   assert.match(html, /Others bring what you naturally lack/);
   assert.match(html, /Counterpoint uses the Five Elements to reveal the difference/);
+  assert.match(html, /Different by nature. Balanced together/);
+  assert.match(html, /Enter your birth details to discover your elemental pattern/);
   assert.match(html, /People do not need to be alike to bring one another into balance/);
   assert.match(html, /Compatibility is not always similarity/);
   assert.match(html, /Bazi is only the method/);
@@ -29,10 +31,14 @@ test("server-renders the international English product by default", async () => 
   assert.match(html, /Laleh brings Water, reflection and Metal clarity/);
   assert.match(html, /Together, their visible pattern becomes more balanced/);
   assert.match(html, /Solar-term boundaries/);
-  assert.match(html, /people\/hero-european-v2\.png/);
+  assert.match(html, /people\/hero-counterpoint-pair-v3\.png/);
+  assert.match(html, /May be balanced by Water and Metal/);
+  assert.match(html, /Meet their complement/);
   assert.match(html, /Find my complement/);
   assert.match(html, /Day boundary convention/);
   assert.match(html, /23:00 start of the Zi hour/);
+  assert.match(html, /This prototype is currently accurate only for births recorded in China Standard Time/);
+  assert.match(html, /Automatic birthplace timezone handling, historical daylight-saving rules/);
   assert.match(html, /href="\/zh"/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/);
 });

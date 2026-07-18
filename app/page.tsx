@@ -149,9 +149,11 @@ export default function Home() {
         <span className="eyebrow">A RELATIONSHIP PLATFORM INSPIRED BY EASTERN WISDOM</span>
         <h1>Know your nature.<br/><em>Meet your complement.</em></h1>
         <p>Some people mirror you. Others bring what you naturally lack. Counterpoint uses the Five Elements to reveal the difference.</p>
+        <p className="hero-principle">Different by nature. Balanced together.</p>
         <div className="actions"><button className="primary" onClick={go}>Find your complement <span>→</span></button><small>Begin with a person, not a category.</small></div>
+        <p className="hero-product-line">Enter your birth details to discover your elemental pattern—and the kinds of people who may bring it into balance.</p>
       </div>
-      <figure className="hero-photo"><img src="/people/hero-european-v2.png" alt="A thoughtful woman seated in soft window light"/><figcaption>Different natures. A more considered kind of connection.</figcaption></figure>
+      <figure className="hero-photo"><img src="/people/hero-counterpoint-pair-v3.png" alt="Two independent women in a quiet editorial composition"/><figcaption>Two independent natures, held in a shared rhythm.</figcaption></figure>
     </section>
 
     <section className="human-idea">
@@ -164,7 +166,7 @@ export default function Home() {
       <div className="element-gallery">
         {elementProfiles.map((profile, index) => <article className={`element-card element-${index + 1}${selectedProfile.name === profile.name ? " is-selected" : ""}`} key={profile.element}>
           <img src={profile.image} alt={`${profile.name}, a portrait associated with ${profile.element}`}/>
-          <div><span>{String(index + 1).padStart(2, "0")} / {profile.element}</span><h3>{profile.name}</h3><p>{profile.line}</p><button type="button" onClick={() => setSelectedPerson(profile.name)} aria-pressed={selectedProfile.name === profile.name}>{selectedProfile.name === profile.name ? "Seeing their counterpoint" : `See who complements ${profile.name}`} <b>→</b></button></div>
+          <div><span>{String(index + 1).padStart(2, "0")} / {profile.element}</span><h3>{profile.name}</h3><p>{profile.line}</p><p className="element-balance-note">{profile.mayBalanceBy}</p><button type="button" onClick={() => setSelectedPerson(profile.name)} aria-pressed={selectedProfile.name === profile.name}>{selectedProfile.name === profile.name ? "Meeting their complement" : "Meet their complement"} <b>→</b></button></div>
         </article>)}
       </div>
       <section className="connection-reveal" key={selectedProfile.name} aria-live="polite">
@@ -208,7 +210,11 @@ export default function Home() {
       <div className="form">
         <span className="eyebrow">04 / FIND YOUR COMPLEMENT</span>
         <h2>Your nature is a pattern, not a verdict.</h2>
-        <p>This Build Week demo calculates from date and time in China Standard Time (UTC+8). It uses exact solar terms and makes the 00:00/23:00 day-boundary convention explicit. It does not yet apply birthplace coordinates, historical timezones, daylight saving, or true-solar-time correction.</p>
+        <p className="prototype-note">This prototype is currently accurate only for births recorded in China Standard Time (UTC+8).</p>
+        <details className="methodology-drawer">
+          <summary>Calculation transparency &amp; current limits <span>+</span></summary>
+          <div><p>The month pillar follows exact solar-term boundaries. You can choose either civil midnight or the 23:00 Zi-hour convention for the day boundary.</p><p>Automatic birthplace timezone handling, historical daylight-saving rules, and true-solar-time correction are not implemented yet. The birthplace field is not used or stored in this prototype.</p></div>
+        </details>
         <form onSubmit={submit}>
           <label>Birth date<input name="date" type="date" defaultValue="1994-08-18"/></label>
           <label>Birth time<input name="time" type="time" defaultValue="14:30"/></label>
@@ -218,8 +224,7 @@ export default function Home() {
               <option value="zi-hour">23:00 start of the Zi hour — used by some schools</option>
             </select>
           </label>
-          <label className="wide">Birthplace<input name="place" defaultValue="Shenzhen, China"/></label>
-          <aside className="wide"><b>Why does place matter?</b><br/>In the full product, it will support timezone and true-solar-time correction. This demo does not use or store birthplace; every calculation uses UTC+8 standard time.</aside>
+          <label className="wide">Birthplace <small>Not yet used by this prototype</small><input name="place" defaultValue="Shenzhen, China"/></label>
           {error && <p className="error wide">{error}</p>}
           <button className="primary wide">Find my complement <span>→</span></button>
         </form>
