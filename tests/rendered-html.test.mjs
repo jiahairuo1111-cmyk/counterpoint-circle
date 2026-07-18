@@ -33,7 +33,8 @@ test("server-renders the international English product by default", async () => 
   assert.match(html, /Solar-term boundaries/);
   assert.match(html, /people\/hero-counterpoint-pair-v3\.png/);
   assert.match(html, /May be balanced by Water and Metal/);
-  assert.match(html, /Meet their complement/);
+  assert.match(html, /See who complements/);
+  assert.match(html, /Who might bring her into balance\?/);
   assert.match(html, /Find my complement/);
   assert.match(html, /Day boundary convention/);
   assert.match(html, /23:00 start of the Zi hour/);

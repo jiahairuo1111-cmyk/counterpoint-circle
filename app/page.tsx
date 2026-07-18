@@ -153,7 +153,7 @@ export default function Home() {
         <div className="actions"><button className="primary" onClick={go}>Find your complement <span>→</span></button><small>Begin with a person, not a category.</small></div>
         <p className="hero-product-line">Enter your birth details to discover your elemental pattern—and the kinds of people who may bring it into balance.</p>
       </div>
-      <figure className="hero-photo"><img src="/people/hero-counterpoint-pair-v3.png" alt="Two independent women in a quiet editorial composition"/><figcaption>Two independent natures, held in a shared rhythm.</figcaption></figure>
+      <figure className="hero-photo"><img src="/people/hero-counterpoint-pair-v3.png" alt="Two independent women in a quiet editorial composition"/><figcaption>Who might bring her into balance?</figcaption></figure>
     </section>
 
     <section className="human-idea">
@@ -166,7 +166,7 @@ export default function Home() {
       <div className="element-gallery">
         {elementProfiles.map((profile, index) => <article className={`element-card element-${index + 1}${selectedProfile.name === profile.name ? " is-selected" : ""}`} key={profile.element}>
           <img src={profile.image} alt={`${profile.name}, a portrait associated with ${profile.element}`}/>
-          <div><span>{String(index + 1).padStart(2, "0")} / {profile.element}</span><h3>{profile.name}</h3><p>{profile.line}</p><p className="element-balance-note">{profile.mayBalanceBy}</p><button type="button" onClick={() => setSelectedPerson(profile.name)} aria-pressed={selectedProfile.name === profile.name}>{selectedProfile.name === profile.name ? "Meeting their complement" : "Meet their complement"} <b>→</b></button></div>
+          <div><span>{String(index + 1).padStart(2, "0")} / {profile.element}</span><h3>{profile.name}</h3><p>{profile.line}</p><p className="element-balance-note">{profile.mayBalanceBy}</p><button type="button" onClick={() => setSelectedPerson(profile.name)} aria-pressed={selectedProfile.name === profile.name}>See who complements {profile.name} <b>→</b></button></div>
         </article>)}
       </div>
       <section className="connection-reveal" key={selectedProfile.name} aria-live="polite">
