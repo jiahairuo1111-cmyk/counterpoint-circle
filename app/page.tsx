@@ -73,8 +73,8 @@ export default function Home() {
 
     <section className="hero" id="top">
       <span className="eyebrow">ANCIENT EASTERN WISDOM × MODERN RELATIONSHIPS</span>
-      <h1>Don’t find someone like you.<br/><em>Find someone who balances you.</em></h1>
-      <p>Most social apps ask who you like. He Xu asks a different question: who brings your energy into balance? We turn an ancient Chinese relationship map into a verifiable, explainable way to discover people.</p>
+      <h1>Know your nature.<br/><em>Meet your complement.</em></h1>
+      <p>This is not a fortune-telling website. It is not another dating app. He Xu is an ancient Eastern relationship compatibility platform. Instead of asking "Who should I date?", it asks who brings you into balance. Two people do not need to be similar; they may balance each others energy.</p>
       <div className="actions"><button className="primary" onClick={go}>Discover your element map <span>↘</span></button><small>Private by design · Every result can be traced</small></div>
       <div className="orbit" aria-hidden="true"><i>木</i><i>火</i><i>土</i><i>金</i><i>水</i><b>合<br/>序</b></div>
     </section>

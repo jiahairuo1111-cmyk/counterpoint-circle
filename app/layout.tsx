@@ -3,13 +3,13 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://he-xu-bazi-match.juliegold.chatgpt.site"),
-  title: "He Xu｜Five Elements Compatibility",
-  description: "Don’t find someone like you. Find someone who balances you—through a verifiable, explainable Eastern relationship map.",
+  title: "He Xu | Five Elements Compatibility",
+  description: "Know your nature. Meet your complement. An ancient Eastern relationship compatibility platform with a verifiable, explainable foundation.",
   icons: { icon: "/favicon.svg" },
   alternates: { canonical: "/", languages: { en: "/", "zh-CN": "/zh" } },
   openGraph: {
-    title: "He Xu｜Five Elements Compatibility",
-    description: "Don’t find someone like you. Find someone who balances you.",
+    title: "He Xu | Know your nature. Meet your complement.",
+    description: "Ancient Eastern relationship compatibility, made calm, transparent, and explainable.",
     type: "website",
     locale: "en_US",
     alternateLocale: ["zh_CN"],
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "He Xu｜Five Elements Compatibility",
-    description: "Don’t find someone like you. Find someone who balances you.",
+    title: "He Xu | Know your nature. Meet your complement.",
+    description: "Ancient Eastern relationship compatibility, made calm, transparent, and explainable.",
     images: ["/og.png"],
   },
 };

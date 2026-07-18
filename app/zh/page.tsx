@@ -72,8 +72,8 @@ export default function Home() {
 
     <section className="hero" id="top">
       <span className="eyebrow">BAZI-BASED SOCIAL DISCOVERY</span>
-      <h1>不是用八字定义你，<br/><em>而是多一种理解彼此的方式。</em></h1>
-      <p>合序把出生信息转化为可核验的四柱与五行结构，再结合真实交友偏好，解释为什么你们可能合拍。</p>
+      <h1>知己之性，<br/><em>遇见相补之人。</em></h1>
+      <p>合序不是算命网站，也不想成为又一个交友 App。它借由东方关系智慧，邀请你认识自己的五行结构，再遇见可能带来平衡的人。</p>
       <div className="actions"><button className="primary" onClick={go}>排出我的八字 <span>↘</span></button><small>不公开完整出生信息 · 结果可复核</small></div>
       <div className="orbit" aria-hidden="true"><i>木</i><i>火</i><i>土</i><i>金</i><i>水</i><b>合<br/>序</b></div>
     </section>

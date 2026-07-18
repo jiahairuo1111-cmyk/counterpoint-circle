@@ -4,6 +4,11 @@
 
 **He Xu (合序) — Explainable Bazi Social Matching**
 
+## Brand philosophy
+
+**Know your nature. Meet your complement.**
+
+He Xu is not a fortune-telling website or another dating app. It is an ancient Eastern relationship compatibility platform: two people do not need to be similar; they may bring each other into balance. The visual language is quiet, minimal, organic, spacious, and quietly magical—more like a thoughtful contemporary product than a spiritual marketplace.
 ## One-line description
 
 He Xu turns a verifiable Chinese Bazi chart into an explainable social-discovery profile, helping people find potentially complementary friends without treating astrology as destiny.

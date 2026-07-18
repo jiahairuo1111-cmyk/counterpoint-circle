@@ -15,8 +15,10 @@ test("server-renders the international English product by default", async () => 
   assert.match(response.headers.get("content-type") ?? "", /^text\/html/i);
   const html = await response.text();
   assert.match(html, /HE XU/);
-  assert.match(html, /Don’t find someone like you/);
-  assert.match(html, /Find someone who balances you/);
+  assert.match(html, /Know your nature/);
+  assert.match(html, /Meet your complement/);
+  assert.match(html, /not a fortune-telling website/);
+  assert.match(html, /ancient Eastern relationship compatibility platform/);
   assert.match(html, /Solar terms, not shortcuts/);
   assert.match(html, /Create my element profile/);
   assert.match(html, /Day boundary convention/);
@@ -29,7 +31,9 @@ test("preserves a complete Chinese experience at /zh", async () => {
   const response = await render("/zh");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /不是用八字定义你/);
+  assert.match(html, /知己之性/);
+  assert.match(html, /遇见相补之人/);
+  assert.match(html, /不是算命网站/);
   assert.match(html, /准确从哪里来/);
   assert.match(html, /节气定月/);
   assert.match(html, /生成我的五行名片/);
