@@ -21,7 +21,7 @@ Most astrology products jump from birth data to opaque conclusions. He Xu first 
 
 - Bazi calculators often disagree without explaining why.
 - Social matching scores are usually black boxes.
-- Birth time and location are sensitive data, yet many products expose or overuse them.
+- Birth time and location are sensitive data, yet many products expose or overuse them. The demo avoids account creation and does not store birthplace data; GPT explanations are clearly labeled as an API-powered optional step.
 
 ## What makes it different
 
