@@ -74,23 +74,28 @@ export default function Home() {
       <span className="eyebrow">BAZI-BASED SOCIAL DISCOVERY</span>
       <h1>知己之性，<br/><em>遇见相补之人。</em></h1>
       <p>合序不是算命网站，也不想成为又一个交友 App。它借由东方关系智慧，邀请你认识自己的五行结构，再遇见可能带来平衡的人。</p>
-      <div className="actions"><button className="primary" onClick={go}>排出我的八字 <span>↘</span></button><small>不创建账户 · 结果可复核</small></div>
+      <div className="actions"><button className="primary" onClick={go}>开始认识自己 <span>↘</span></button><small>不创建账户 · 结果可复核</small></div>
       <div className="orbit" aria-hidden="true"><i>木</i><i>火</i><i>土</i><i>金</i><i>水</i><b>合<br/>序</b></div>
     </section>
 
+    <section className="philosophy">
+      <div><span className="eyebrow">合序的想法</span><h2>合拍，未必是相像。</h2></div>
+      <div><p className="philosophy-lead">有些人，恰好补足另一些人自然缺少的部分。</p><p>八字只是方法，平衡才是故事：用一种更安静的语言，看见两个人可能带给彼此的东西。</p></div>
+    </section>
+
     <section className="method" id="method">
-      <header><span className="eyebrow">01 / 准确从哪里来</span><h2>先把盘排对，<br/>再谈人与人的相遇。</h2></header>
+      <header><span className="eyebrow">01 / 方法，在视野之内</span><h2>八字只是方法。<br/>平衡才是故事。</h2></header>
       <div className="principles">
-        <article><b>节气定月</b><p>月柱按节气切换，不用农历初一粗略代替；临界出生时间会明确提示复核。</p></article>
-        <article><b>换日说清</b><p>先选择换日口径；出生地、时区与夏令时仍是这个 Build Week 演示明确写出的边界。</p></article>
-        <article><b>每步可查</b><p>四柱、五行来源与匹配加减分全部展开，不把“AI 觉得合适”当成答案。</p></article>
+        <article><b>节气定月</b><p>月柱依照节气交接，而不是用农历初一作粗略替代。</p></article>
+        <article><b>口径说清</b><p>换日口径由你选择；时区与真太阳时的边界也会明确写出。</p></article>
+        <article><b>方法公开</b><p>四柱、表层五行与分数依据都可复核；解释不代替证据。</p></article>
       </div>
     </section>
 
     <section className="chart" id="chart">
       <div className="form">
-        <span className="eyebrow">02 / 创建你的五行名片</span>
-        <h2>从一个准确的出生时刻开始</h2>
+        <span className="eyebrow">02 / 认识你的本性</span>
+        <h2>你的本性是一种结构，不是一句判词。</h2>
         <p>当前演示按出生日期、时间与东八区标准时间排盘，按精确节气定月，并明确显示 00:00 / 23:00 的换日口径。尚未应用出生地经纬度、历史时区、夏令时或真太阳时校正。</p>
         <form onSubmit={submit}>
           <label>出生日期<input name="date" type="date" defaultValue="1994-08-18"/></label>
@@ -122,7 +127,7 @@ export default function Home() {
     </section>
 
     {chart && <section className="matches" id="match">
-      <header><span className="eyebrow">03 / 推荐不是黑箱分数</span><h2>这些人，或许能为你的生活<br/>带来不一样的气候。</h2><p>五行互补只是匹配的一部分；交友目的、价值观、距离与边界同样重要。</p></header>
+      <header><span className="eyebrow">03 / 合拍，不等于相像</span><h2>合拍，未必是<br/>相像。</h2><p>平衡是一种观察视角，不是一句结论；意图、价值观、距离与边界同样重要。</p></header>
       <div className="cards">{matches.map((person, index) => <article key={person.name}>
         <div className="person"><span>{person.name[0]}</span><div><h3>{person.name}</h3><p>{person.city} · {person.note}</p></div><strong>{person.score}<small>%</small></strong></div>
         <div className="why"><b>{index === 0 ? "为什么排在前面" : "你们可能合拍的地方"}</b><p>{person.reason}</p></div>

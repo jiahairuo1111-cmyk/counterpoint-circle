@@ -75,23 +75,28 @@ export default function Home() {
       <span className="eyebrow">ANCIENT EASTERN WISDOM × MODERN RELATIONSHIPS</span>
       <h1>Know your nature.<br/><em>Meet your complement.</em></h1>
       <p>This is not a fortune-telling website. It is not another dating app. He Xu is an ancient Eastern relationship compatibility platform. Instead of asking "Who should I date?", it asks who brings you into balance. Two people do not need to be similar; they may balance each others energy.</p>
-      <div className="actions"><button className="primary" onClick={go}>Discover your element map <span>↘</span></button><small>No profile is created in this demo · Every result can be traced</small></div>
+      <div className="actions"><button className="primary" onClick={go}>Begin with your nature <span>↘</span></button><small>No profile is created in this demo · Every result can be traced</small></div>
       <div className="orbit" aria-hidden="true"><i>木</i><i>火</i><i>土</i><i>金</i><i>水</i><b>合<br/>序</b></div>
     </section>
 
+    <section className="philosophy">
+      <div><span className="eyebrow">THE IDEA</span><h2>Compatibility is not always similarity.</h2></div>
+      <div><p className="philosophy-lead">Some people complete what others naturally lack.</p><p>Bazi is only the method. Balance is the story: a quieter way to notice the qualities two people may bring to one another.</p></div>
+    </section>
+
     <section className="method" id="method">
-      <header><span className="eyebrow">01 / MYSTICAL IN FEELING. RIGOROUS IN METHOD.</span><h2>First, get the map right.<br/>Then explore the connection.</h2></header>
+      <header><span className="eyebrow">01 / THE METHOD, IN VIEW</span><h2>Bazi is a method.<br/>Balance is the story.</h2></header>
       <div className="principles">
-        <article><b>Solar terms, not shortcuts</b><p>The month pillar changes at solar-term boundaries—not on the first day of a lunar month. Edge cases are flagged instead of quietly guessed.</p></article>
-        <article><b>Time made explicit</b><p>Choose the day-boundary convention. Place, timezone and daylight-saving history remain visible limits of this Build Week demo.</p></article>
-        <article><b>Nothing behind a curtain</b><p>See the Four Pillars, element sources and score logic. “The AI thinks so” is never treated as evidence.</p></article>
+        <article><b>Solar terms, not shortcuts</b><p>The month pillar follows solar-term boundaries, not a rough lunar-month shortcut.</p></article>
+        <article><b>A stated convention</b><p>The day-boundary convention is chosen in view. Timezone and true-solar-time limits remain explicit.</p></article>
+        <article><b>An open method</b><p>Four Pillars, visible elements and score logic stay available for review. Interpretation never replaces evidence.</p></article>
       </div>
     </section>
 
     <section className="chart" id="chart">
       <div className="form">
-        <span className="eyebrow">02 / CREATE YOUR FIVE ELEMENTS PROFILE</span>
-        <h2>It begins with one precise moment.</h2>
+        <span className="eyebrow">02 / KNOW YOUR NATURE</span>
+        <h2>Your nature is a pattern, not a verdict.</h2>
         <p>This Build Week demo calculates from date and time in China Standard Time (UTC+8). It uses exact solar terms and makes the 00:00/23:00 day-boundary convention explicit. It does not yet apply birthplace coordinates, historical timezones, daylight saving, or true-solar-time correction.</p>
         <form onSubmit={submit}>
           <label>Birth date<input name="date" type="date" defaultValue="1994-08-18"/></label>
@@ -123,7 +128,7 @@ export default function Home() {
     </section>
 
     {chart && <section className="matches" id="match">
-      <header><span className="eyebrow">03 / A RECOMMENDATION, NOT A VERDICT</span><h2>Meet people who may bring<br/>a different climate to your life.</h2><p>Five Elements complementarity is only one signal. Intent, values, distance, boundaries and consent matter just as much.</p></header>
+      <header><span className="eyebrow">03 / COMPATIBILITY, NOT SIMILARITY</span><h2>Compatibility is not always<br/>similarity.</h2><p>Balance is a lens, not a verdict. Intent, values, distance, boundaries and consent remain essential.</p></header>
       <div className="cards">{matches.map((person, index) => <article key={person.name}>
         <div className="person"><span>{person.name[0]}</span><div><h3>{person.name}</h3><p>{person.city} · {person.note}</p></div><strong>{person.score}<small>%</small></strong></div>
         <div className="why"><b>{index === 0 ? "Why this person comes first" : "Where you may complement each other"}</b><p>{person.reason}</p></div>
