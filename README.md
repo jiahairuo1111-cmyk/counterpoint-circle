@@ -1,23 +1,41 @@
 # 合序 He Xu
 
-一个以可核验八字排盘为基础的文化型交友发现平台，也是 OpenAI Build Week 参赛 MVP。
+> A verifiable, explainable Bazi-based way to discover potentially complementary friends.
 
-## 核心想法
+合序是一个以可核验八字排盘为基础的文化型交友发现平台，也是 OpenAI Build Week 参赛项目。
 
-许多八字产品直接输出无法复核的结论。合序先展示年、月、日、时四柱和五行来源，再把五行互补作为交友推荐的一项信号。它不会宣称命理能够科学预测关系，也不会用一个分数替代真实相处。
+**Live demo:** https://he-xu-bazi-match.juliegold.chatgpt.site
 
-## 当前 MVP
+## Why this project
+
+许多八字产品直接输出无法复核的结论，许多交友产品又只给一个黑箱分数。合序先展示年、月、日、时四柱和五行来源，再把五行互补作为交友推荐的一项信号。它不会宣称命理能够科学预测关系，也不会用一个分数替代真实相处。
+
+## Current MVP
 
 - 输入公历出生日期和时间，生成四柱
 - 月柱按节气而不是农历初一切换
 - 展示八个字的表层五行计数与日主
 - 用明确的互补规则生成三位演示匹配对象
+- 使用 GPT‑5.6 把锁定的确定性证据转成自然语言说明
 - 明示当前按中国标准时间计算，以及尚未覆盖的边界
 - 响应式中文界面，可直接用于参赛演示
 
-## 准确性边界
+## Architecture and accuracy boundary
 
-当前版本使用 `lunar-javascript 1.7.6` 生成标准时四柱。它尚未完成：
+```text
+birth date/time
+      │
+      ▼
+lunar-javascript ──► Four Pillars ──► visible Five Elements counts
+                                              │
+                                              ▼
+                                 deterministic match score
+                                              │
+                                              ▼
+                              GPT-5.6 evidence-only explanation
+```
+
+当前版本使用 `lunar-javascript 1.7.6` 生成标准时四柱。GPT‑5.6 不参与排盘、不修改分数，也不能发明喜用神或关系结果。尚未完成的准确性边界包括：
 
 - 出生地经纬度与真太阳时校正
 - 海外历史时区及夏令时转换
@@ -26,9 +44,27 @@
 
 这些差异会在正式产品中作为可见设置和复核提示，而不是被隐藏在一个“AI 结果”里。
 
-## 本地运行
+## How Codex accelerated the build
 
-需要 Node.js 22.13 或更高版本。
+This project was created from an empty repository during OpenAI Build Week with Codex as the primary development partner. Codex accelerated:
+
+- product framing: moved the idea from “fortune-telling match score” to a verifiable cultural social-discovery tool;
+- technical implementation: scaffolded the vinext/React app, integrated the calendar engine, and deployed the working site;
+- quality work: replaced starter tests with reference-chart, time-period, solar-term-boundary, rendering, and GPT evidence-contract tests;
+- design decisions: created the modern Chinese editorial interface and the finished social-preview card;
+- submission work: drafted the English description, official-requirements audit, and under-three-minute demo script.
+
+Key decisions made with Codex are visible in the commit history and in [`docs/submission.md`](docs/submission.md) and [`docs/official-requirements.md`](docs/official-requirements.md).
+
+## Meaningful GPT‑5.6 usage
+
+The server route at [`app/api/explain/route.ts`](app/api/explain/route.ts) calls the Responses API with `gpt-5.6`. Its prompt receives only the verified chart and deterministic match object. The model may summarize the evidence and suggest a low-pressure conversation starter; it may not recalculate pillars, alter scores, claim scientific validity, or predict outcomes. The UI at [`app/AiExplanation.tsx`](app/AiExplanation.tsx) exposes this explanation after a match is generated.
+
+Set `OPENAI_API_KEY` to exercise the live explanation. The deterministic Bazi and matching features work without it.
+
+## Run locally
+
+Requires Node.js 22.13 or newer.
 
 ```bash
 npm install
@@ -36,6 +72,23 @@ npm run dev
 npm test
 ```
 
-## 隐私与伦理
+Open `http://localhost:3000`, keep the sample birth data, and select “生成我的五行名片”.
+
+## Test coverage
+
+`npm test` builds the production worker and verifies:
+
+- published reference Four Pillars for 1986-05-29 00:00;
+- two-hour Earthly Branch transitions;
+- Li Chun solar-term year/month transition;
+- valid pillars across representative 1900–2099 dates;
+- evidence-locking requirements in the GPT‑5.6 route;
+- finished product server rendering without starter artifacts.
+
+## Privacy and ethics
 
 出生时间和地点属于敏感个人资料。正式版本应加密保存、允许删除、默认隐藏完整八字，并禁止根据命理结果做歧视性筛选。产品定位是传统文化启发的社交发现工具，不是科学的人际关系预测器。
+
+## License
+
+[MIT](LICENSE)
