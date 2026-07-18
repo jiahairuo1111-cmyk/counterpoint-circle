@@ -1,98 +1,41 @@
-# vinext-starter
+# 合序 He Xu
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+一个以可核验八字排盘为基础的文化型交友发现平台，也是 OpenAI Build Week 参赛 MVP。
 
-## Prerequisites
+## 核心想法
 
-- Node.js `>=22.13.0`
+许多八字产品直接输出无法复核的结论。合序先展示年、月、日、时四柱和五行来源，再把五行互补作为交友推荐的一项信号。它不会宣称命理能够科学预测关系，也不会用一个分数替代真实相处。
 
-## Quick Start
+## 当前 MVP
+
+- 输入公历出生日期和时间，生成四柱
+- 月柱按节气而不是农历初一切换
+- 展示八个字的表层五行计数与日主
+- 用明确的互补规则生成三位演示匹配对象
+- 明示当前按中国标准时间计算，以及尚未覆盖的边界
+- 响应式中文界面，可直接用于参赛演示
+
+## 准确性边界
+
+当前版本使用 `lunar-javascript 1.7.6` 生成标准时四柱。它尚未完成：
+
+- 出生地经纬度与真太阳时校正
+- 海外历史时区及夏令时转换
+- 23:00 换日等不同流派配置
+- 喜用神、旺衰、藏干权重与合冲刑害的可配置模型
+
+这些差异会在正式产品中作为可见设置和复核提示，而不是被隐藏在一个“AI 结果”里。
+
+## 本地运行
+
+需要 Node.js 22.13 或更高版本。
 
 ```bash
 npm install
 npm run dev
-npm run build
+npm test
 ```
 
-This starter does not use `wrangler.jsonc`.
+## 隐私与伦理
 
-## Included Shape
-
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
-
-## Workspace Auth Headers
-
-OpenAI workspace sites can read the current user's email from
-`oai-authenticated-user-email`.
-
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
-
-Treat the full name as optional and fall back to email when it is absent:
-
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
-```
-
-## Optional Dispatch-Owned ChatGPT Sign-In
-
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
-
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
-
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
-
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
-
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
-
-## Useful Commands
-
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
-
-## Learn More
-
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+出生时间和地点属于敏感个人资料。正式版本应加密保存、允许删除、默认隐藏完整八字，并禁止根据命理结果做歧视性筛选。产品定位是传统文化启发的社交发现工具，不是科学的人际关系预测器。
