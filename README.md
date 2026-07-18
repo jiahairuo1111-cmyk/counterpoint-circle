@@ -44,6 +44,8 @@ lunar-javascript ──► Four Pillars ──► visible Five Elements counts
 
 这些差异会在正式产品中作为可见设置和复核提示，而不是被隐藏在一个“AI 结果”里。
 
+完整的当前计算假设与测试范围见 [docs/accuracy-assumptions.md](docs/accuracy-assumptions.md)。
+
 ## How Codex accelerated the build
 
 This project was created from an empty repository during OpenAI Build Week with Codex as the primary development partner. Codex accelerated:
