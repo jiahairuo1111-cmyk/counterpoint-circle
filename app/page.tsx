@@ -105,7 +105,7 @@ export default function Home() {
             </select>
           </label>
           <label className="wide">Birthplace<input name="place" defaultValue="Shenzhen, China"/></label>
-          <aside className="wide">◎　<b>Why does place matter?</b><br/>　　In the full product, it will support timezone and true-solar-time correction. In this demo, birthplace is recorded only; every calculation uses UTC+8 standard time.</aside>
+          <aside className="wide">◎　<b>Why does place matter?</b><br/>　　In the full product, it will support timezone and true-solar-time correction. This demo does not use or store birthplace; every calculation uses UTC+8 standard time.</aside>
           {error && <p className="error wide">{error}</p>}
           <button className="primary wide">Create my element profile <span>→</span></button>
         </form>

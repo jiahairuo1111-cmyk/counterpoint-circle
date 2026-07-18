@@ -104,7 +104,7 @@ export default function Home() {
             </select>
           </label>
           <label className="wide">出生地<input name="place" defaultValue="深圳，中国"/></label>
-          <aside className="wide">◎　<b>为什么需要出生地？</b><br/>　　正式版将用于时区和真太阳时校正；此演示只记录出生地，所有计算暂按东八区标准时进行。</aside>
+          <aside className="wide">◎　<b>为什么需要出生地？</b><br/>　　正式版将用于时区和真太阳时校正；此演示不会使用或存储出生地，所有计算暂按东八区标准时进行。</aside>
           {error && <p className="error wide">{error}</p>}
           <button className="primary wide">生成我的五行名片 <span>→</span></button>
         </form>

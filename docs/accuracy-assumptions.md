@@ -13,7 +13,7 @@ When the supplied time is between 23:00 and 23:59, the result visibly asks the u
 
 ## What the live MVP does not do yet
 
-- It does not use submitted birthplace coordinates in the calculation.
+- It does not use or store submitted birthplace coordinates in this demo.
 - It does not infer an IANA timezone from a city or country.
 - It does not apply historical timezone rules or daylight saving time.
 - It does not apply true-solar-time correction.
