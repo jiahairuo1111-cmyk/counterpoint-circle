@@ -19,6 +19,8 @@ test("server-renders the international English product by default", async () => 
   assert.match(html, /Find someone who balances you/);
   assert.match(html, /Solar terms, not shortcuts/);
   assert.match(html, /Create my element profile/);
+  assert.match(html, /Day boundary convention/);
+  assert.match(html, /23:00 start of the Zi hour/);
   assert.match(html, /href="\/zh"/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/);
 });
@@ -31,5 +33,7 @@ test("preserves a complete Chinese experience at /zh", async () => {
   assert.match(html, /准确从哪里来/);
   assert.match(html, /节气定月/);
   assert.match(html, /生成我的五行名片/);
+  assert.match(html, /换日口径/);
+  assert.match(html, /子初换日/);
   assert.match(html, /href="\/"/);
 });

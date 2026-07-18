@@ -10,7 +10,7 @@ He Xu turns a verifiable Chinese Bazi chart into an explainable social-discovery
 
 ## Short description
 
-Most astrology products jump from birth data to opaque conclusions. He Xu first shows the exact Four Pillars and Five Elements derived from the user’s birth time, then explains how elemental complementarity contributes to each recommendation. The MVP combines a deterministic calendar engine with a transparent matching formula and clearly labels unresolved issues such as true solar time, timezone history, and school-specific interpretation.
+Most astrology products jump from birth data to opaque conclusions. He Xu first shows the exact Four Pillars and Five Elements derived from the user’s birth time, then explains how elemental complementarity contributes to each recommendation. The MVP uses exact solar terms, exposes the 00:00 / 23:00 day-boundary convention, and clearly labels limits such as true solar time and timezone history.
 
 ## The problem
 
@@ -21,40 +21,41 @@ Most astrology products jump from birth data to opaque conclusions. He Xu first 
 ## What makes it different
 
 1. **Verifiable before interpretive:** users see the chart before any recommendation.
-2. **Explainable matching:** the product shows which elements contribute to a match.
-3. **Honest uncertainty:** standard time, true solar time, day-boundary conventions, and interpretive schools are explicitly separated.
+2. **A visible accuracy contract:** exact solar terms, the selected day-boundary convention, and unimplemented geographic corrections are clearly separated.
+3. **Explainable matching:** each recommendation names the visible elements that drive its deterministic score.
 4. **Culture without determinism:** Bazi is a conversation lens, while values, intent, distance, and consent remain essential.
 
-## How OpenAI fits the full product
+## How OpenAI fits the product
 
-Codex accelerated product design, implementation, testing, and deployment. In the next version, an OpenAI model will translate deterministic chart and match features into natural-language explanations constrained to structured evidence. The model will not calculate the chart or invent compatibility scores; those remain deterministic and testable.
+Codex accelerated product framing, implementation, tests, deployment, and the submission materials. The live `gpt-5.6` Responses API route receives a locked structured object containing only the verified chart and deterministic match evidence. It translates that evidence into a concise, culturally sensitive explanation and a low-pressure conversation starter. It may not recalculate pillars, alter scores, claim scientific validity, or predict a relationship outcome.
 
 ## Technical architecture
 
 - vinext / React user interface
 - `lunar-javascript` deterministic Four Pillars engine
-- transparent local Five Elements scoring for the MVP
+- transparent local Five Elements complementarity score
+- explicit 00:00 / 23:00 day-boundary choice
+- GPT-5.6 Responses API explanation layer, locked to verified output
 - Cloudflare-compatible Sites deployment
-- planned structured OpenAI explanation layer fed only verified calculation output
 
 ## Three-minute demo script
 
-**0:00–0:25 — Problem**  
+**0:00–0:25 — Problem**
 “Most Bazi apps give you a conclusion, but not a way to check whether the underlying chart is correct. At the same time, friendship apps rarely explain why two people are recommended.”
 
-**0:25–0:50 — Product**  
+**0:25–0:50 — Product**
 “This is He Xu, a Bazi-inspired social discovery platform. It does not use astrology to define a person. It offers one additional language for understanding possible complementarity.”
 
-**0:50–1:30 — Live chart**  
-Enter a birth date and time. Point out the Four Pillars, day master, and Five Elements bars. Explain that the month pillar follows solar terms. Mention that the MVP currently uses China Standard Time and openly flags true-solar-time and timezone limitations.
+**0:50–1:35 — Live chart and accuracy contract**
+Enter a birth date and time. Point out the Four Pillars, day master, and Five Elements bars. Explain that the month pillar follows solar terms. Show the 00:00 / 23:00 day-boundary selector. If using a 23:xx time, switch the selector and explain that the product makes this school difference visible. Mention the MVP’s stated UTC+8, timezone, and true-solar-time limits.
 
-**1:30–2:15 — Matching**  
-Scroll to the three profiles. Show that the score changes from the user’s element distribution and that each card explains the contribution. Emphasize that values, friendship intent, distance, and consent will be first-class signals, not afterthoughts.
+**1:35–2:10 — Matching**
+Scroll to the three profiles. Show that the score changes from the user’s visible element distribution and that each card identifies why it ranks where it does. Emphasize that values, friendship intent, distance, and consent are first-class signals, not afterthoughts.
 
-**2:15–2:45 — OpenAI**  
-“The calculation is deterministic and testable. OpenAI is used to turn verified structured evidence into clear, culturally sensitive explanations—not to hallucinate a chart.” Mention that Codex helped build and test the MVP rapidly.
+**2:10–2:40 — GPT-5.6 and Codex**
+“GPT-5.6 turns verified chart and score evidence into a clear explanation. It is deliberately prevented from calculating a chart, changing a score, or predicting an outcome. Codex helped me build, test, and deploy the product during Build Week.” Show the live explanation button.
 
-**2:45–3:00 — Vision**  
+**2:40–3:00 — Vision**
 “He Xu makes an old cultural framework transparent enough for a modern social product: verifiable where it can be verified, honest where interpretations differ, and always secondary to human choice.”
 
 ## Suggested Devpost tagline
@@ -65,8 +66,9 @@ Scroll to the three profiles. Show that the score changes from the user’s elem
 
 - [ ] Public project URL accessible without owner-only login
 - [ ] Public Git repository or permitted source link
-- [ ] Demo video under the event time limit
+- [ ] Public YouTube demo video under three minutes
 - [ ] English description and screenshots
-- [ ] OpenAI/Codex usage explained accurately
+- [ ] GPT-5.6 and Codex usage demonstrated accurately
+- [ ] `/feedback` Session ID included
 - [ ] Privacy and non-determinism disclaimer visible
-- [ ] Test evidence for reference chart and solar-term boundary
+- [x] Test evidence for reference chart, solar-term boundary, and day-boundary convention

@@ -1,20 +1,139 @@
 "use client";
+
 import { FormEvent, useMemo, useState } from "react";
-import { Solar } from "lunar-javascript";
 import { AiExplanation } from "../AiExplanation";
-const stem:Record<string,string>={甲:"木",乙:"木",丙:"火",丁:"火",戊:"土",己:"土",庚:"金",辛:"金",壬:"水",癸:"水"};
-const branch:Record<string,string>={寅:"木",卯:"木",巳:"火",午:"火",辰:"土",戌:"土",丑:"土",未:"土",申:"金",酉:"金",亥:"水",子:"水"};
-const colors:Record<string,string>={木:"#4f7c62",火:"#d1684b",土:"#b58a54",金:"#8e8270",水:"#4c7188"};
-const people=[{name:"林澈",city:"杭州",note:"独立摄影师 · 喜欢山野与旧书",e:{木:5,火:3,土:2,金:1,水:3}},{name:"夏予",city:"上海",note:"产品设计师 · 正在学习陶艺",e:{木:2,火:5,土:3,金:2,水:1}},{name:"周屿",city:"深圳",note:"纪录片导演 · 周末会去潜水",e:{木:3,火:2,土:1,金:3,水:5}}];
-type Chart={pillars:string[];elements:Record<string,number>;lunar:string;dayMaster:string};
-function calculate(date:string,time:string):Chart{const[y,m,d]=date.split("-").map(Number),[h,min]=time.split(":").map(Number),lunar=Solar.fromYmdHms(y,m,d,h,min,0).getLunar(),eight=lunar.getEightChar(),pillars=[eight.getYear(),eight.getMonth(),eight.getDay(),eight.getTime()],elements:Record<string,number>={木:0,火:0,土:0,金:0,水:0};pillars.forEach(p=>{elements[stem[p[0]]]++;elements[branch[p[1]]]++});return{pillars,elements,lunar:lunar.toString(),dayMaster:pillars[2][0]}}
-function compatibility(a:Record<string,number>,b:Record<string,number>){const k=Object.keys(a),gain=k.reduce((s,x)=>s+Math.max(0,3-a[x])*b[x],0),excess=k.reduce((s,x)=>s+Math.max(0,a[x]+b[x]-8),0);return Math.max(62,Math.min(96,Math.round(72+gain*1.8-excess*2)))}
-function matchReason(a:Record<string,number>,b:Record<string,number>){const gaps=Object.keys(a).filter(key=>a[key]<3&&b[key]>a[key]).sort((left,right)=>(3-a[right])*b[right]-(3-a[left])*b[left]);if(!gaps.length)return "你的八字表层五行相对均衡；这项分数更多来自避免过度叠加，而不是单一元素的补足。";const names=gaps.slice(0,2).join("、");return `你的八字表层里，${names} 相对较弱；对方的对应元素更明显，因此在这套公开的互补模型中得到更高分。`}
-export default function Home(){const[chart,setChart]=useState<Chart|null>(null),[error,setError]=useState("");const matches=useMemo(()=>chart?people.map(p=>({...p,score:compatibility(chart.elements,p.e),reason:matchReason(chart.elements,p.e)})).sort((a,b)=>b.score-a.score):[],[chart]);const go=()=>document.getElementById("chart")?.scrollIntoView({behavior:"smooth"});function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget),date=String(f.get("date")),time=String(f.get("time"));if(!date||!time){setError("请填写完整的出生日期与时间");return}try{setChart(calculate(date,time));setError("")}catch{setError("这个时间暂时无法排盘，请检查输入")}}
-return <main><nav><a className="brand" href="#top"><b>合序</b><small>HE XU</small></a><div><a href="#method">推导方法</a><a href="#match">匹配逻辑</a><a className="language" href="/">EN</a><button onClick={go}>开始排盘</button></div></nav>
-<section className="hero" id="top"><span className="eyebrow">BAZI-BASED SOCIAL DISCOVERY</span><h1>不是用八字定义你，<br/><em>而是多一种理解彼此的方式。</em></h1><p>合序把出生信息转化为可核验的四柱与五行结构，再结合真实交友偏好，解释为什么你们可能合拍。</p><div className="actions"><button className="primary" onClick={go}>排出我的八字 <span>↘</span></button><small>不公开完整出生信息 · 结果可复核</small></div><div className="orbit"><i>木</i><i>火</i><i>土</i><i>金</i><i>水</i><b>合<br/>序</b></div></section>
-<section className="method" id="method"><header><span className="eyebrow">01 / 准确从哪里来</span><h2>先把盘排对，<br/>再谈人与人的相遇。</h2></header><div className="principles"><article><b>节气定月</b><p>月柱按节气切换，不用农历初一粗略代替；临界出生时间会明确提示复核。</p></article><article><b>时间说清</b><p>记录出生地、时区与夏令时；未来支持真太阳时，并展示校正前后差异。</p></article><article><b>每步可查</b><p>四柱、五行来源与匹配加减分全部展开，不把“AI 觉得合适”当成答案。</p></article></div></section>
-<section className="chart" id="chart"><div className="form"><span className="eyebrow">02 / 创建你的五行名片</span><h2>从一个准确的出生时刻开始</h2><p>当前演示仅按出生日期、时间与东八区标准时间排盘，尚未应用出生地经纬度、历史时区、夏令时或真太阳时校正。节气交接前后、23:00 附近或海外出生时，正式版会要求二次确认。</p><form onSubmit={submit}><label>出生日期<input name="date" type="date" defaultValue="1994-08-18"/></label><label>出生时间<input name="time" type="time" defaultValue="14:30"/></label><label className="wide">出生地<input name="place" defaultValue="深圳，中国"/></label><aside className="wide">◎　<b>为什么需要出生地？</b><br/>　　正式版将用于时区和真太阳时校正；此演示只记录出生地，所有计算暂按东八区标准时进行。</aside>{error&&<p className="error wide">{error}</p>}<button className="primary wide">生成我的五行名片 <span>→</span></button></form></div>
-<div className="result">{chart?<><header><div><small>你的四柱</small><h3>{chart.pillars.join(" · ")}</h3></div><span>标准时基础排盘</span></header><div className="pillars">{["年柱","月柱","日柱","时柱"].map((x,i)=><div key={x}><small>{x}</small><b>{chart.pillars[i]}</b></div>)}</div><div className="element-title"><span>五行表层分布</span><small>按八字八个字计数</small></div><div className="bars">{Object.entries(chart.elements).map(([k,v])=><div key={k}><span>{k}</span><i><em style={{width:`${Math.max(8,v*12.5)}%`,background:colors[k]}}/></i><b>{v}</b></div>)}</div><aside className="insight"><small>日主</small><b>{chart.dayMaster}</b><p>这是可复核的基础排盘结果。喜用神、强弱与格局存在流派差异，合序不会把它们包装成唯一答案。</p></aside><p className="lunar">农历：{chart.lunar}</p></>:<div className="empty"><b>八<br/>字</b><h3>你的五行名片会出现在这里</h3><p>我们会先展示四柱依据，再生成匹配结果。</p></div>}</div></section>
-{chart&&<section className="matches" id="match"><header><span className="eyebrow">03 / 推荐不是黑箱分数</span><h2>这些人，或许能为你的生活<br/>带来不一样的气候。</h2><p>五行互补只是匹配的一部分；交友目的、价值观、距离与边界同样重要。</p></header><div className="cards">{matches.map((p,i)=><article key={p.name}><div className="person"><span>{p.name[0]}</span><div><h3>{p.name}</h3><p>{p.city} · {p.note}</p></div><strong>{p.score}<small>%</small></strong></div><div className="why"><b>{i===0?"为什么排在前面":"你们可能合拍的地方"}</b><p>{p.reason}</p></div><div className="tags">{Object.entries(p.e).map(([k,v])=><span key={k} style={{borderColor:colors[k]}}>{k} {v}</span>)}</div><button>查看匹配依据　→</button></article>)}</div><AiExplanation chart={chart} match={{name:matches[0].name,score:matches[0].score,elements:matches[0].e}} /></section>}
-<footer><span>合序 HE XU</span><p>传统文化提供一种观察语言，真实关系仍由相处与选择共同建立。</p><span>Build Week · MVP 2026</span></footer></main>}
+import { calculateBazi, type Chart, type DayBoundary, type Element } from "../../lib/bazi";
+
+const colors: Record<Element, string> = { 木: "#4f7c62", 火: "#d1684b", 土: "#b58a54", 金: "#8e8270", 水: "#4c7188" };
+
+type Person = { name: string; city: string; note: string; e: Record<Element, number> };
+const people: Person[] = [
+  { name: "林澈", city: "杭州", note: "独立摄影师 · 喜欢山野与旧书", e: { 木: 5, 火: 3, 土: 2, 金: 1, 水: 3 } },
+  { name: "夏予", city: "上海", note: "产品设计师 · 正在学习陶艺", e: { 木: 2, 火: 5, 土: 3, 金: 2, 水: 1 } },
+  { name: "周屿", city: "深圳", note: "纪录片导演 · 周末会去潜水", e: { 木: 3, 火: 2, 土: 1, 金: 3, 水: 5 } },
+];
+
+function compatibility(a: Record<Element, number>, b: Record<Element, number>) {
+  const keys = Object.keys(a) as Element[];
+  const gain = keys.reduce((sum, key) => sum + Math.max(0, 3 - a[key]) * b[key], 0);
+  const excess = keys.reduce((sum, key) => sum + Math.max(0, a[key] + b[key] - 8), 0);
+  return Math.max(62, Math.min(96, Math.round(72 + gain * 1.8 - excess * 2)));
+}
+
+function matchReason(a: Record<Element, number>, b: Record<Element, number>) {
+  const gaps = (Object.keys(a) as Element[])
+    .filter((key) => a[key] < 3 && b[key] > a[key])
+    .sort((left, right) => (3 - a[right]) * b[right] - (3 - a[left]) * b[left]);
+
+  if (!gaps.length) {
+    return "你的八字表层五行相对均衡；这项分数更多来自避免过度叠加，而不是单一元素的补足。";
+  }
+
+  const names = gaps.slice(0, 2).join("、");
+  return `你的八字表层里，${names} 相对较弱；对方的对应元素更明显，因此在这套公开的互补模型中得到更高分。`;
+}
+
+export default function Home() {
+  const [chart, setChart] = useState<Chart | null>(null);
+  const [dayBoundary, setDayBoundary] = useState<DayBoundary>("midnight");
+  const [error, setError] = useState("");
+
+  const matches = useMemo(
+    () => chart
+      ? people
+        .map((person) => ({ ...person, score: compatibility(chart.elements, person.e), reason: matchReason(chart.elements, person.e) }))
+        .sort((a, b) => b.score - a.score)
+      : [],
+    [chart],
+  );
+
+  const go = () => document.getElementById("chart")?.scrollIntoView({ behavior: "smooth" });
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const date = String(form.get("date"));
+    const time = String(form.get("time"));
+    if (!date || !time) {
+      setError("请填写完整的出生日期与时间");
+      return;
+    }
+    try {
+      setChart(calculateBazi(date, time, dayBoundary));
+      setError("");
+    } catch {
+      setError("这个时间暂时无法排盘，请检查输入");
+    }
+  }
+
+  return <main>
+    <nav>
+      <a className="brand" href="#top"><b>合序</b><small>HE XU</small></a>
+      <div><a href="#method">推导方法</a><a href="#match">匹配逻辑</a><a className="language" href="/">EN</a><button onClick={go}>开始排盘</button></div>
+    </nav>
+
+    <section className="hero" id="top">
+      <span className="eyebrow">BAZI-BASED SOCIAL DISCOVERY</span>
+      <h1>不是用八字定义你，<br/><em>而是多一种理解彼此的方式。</em></h1>
+      <p>合序把出生信息转化为可核验的四柱与五行结构，再结合真实交友偏好，解释为什么你们可能合拍。</p>
+      <div className="actions"><button className="primary" onClick={go}>排出我的八字 <span>↘</span></button><small>不公开完整出生信息 · 结果可复核</small></div>
+      <div className="orbit" aria-hidden="true"><i>木</i><i>火</i><i>土</i><i>金</i><i>水</i><b>合<br/>序</b></div>
+    </section>
+
+    <section className="method" id="method">
+      <header><span className="eyebrow">01 / 准确从哪里来</span><h2>先把盘排对，<br/>再谈人与人的相遇。</h2></header>
+      <div className="principles">
+        <article><b>节气定月</b><p>月柱按节气切换，不用农历初一粗略代替；临界出生时间会明确提示复核。</p></article>
+        <article><b>换日说清</b><p>先选择换日口径；出生地、时区与夏令时仍是这个 Build Week 演示明确写出的边界。</p></article>
+        <article><b>每步可查</b><p>四柱、五行来源与匹配加减分全部展开，不把“AI 觉得合适”当成答案。</p></article>
+      </div>
+    </section>
+
+    <section className="chart" id="chart">
+      <div className="form">
+        <span className="eyebrow">02 / 创建你的五行名片</span>
+        <h2>从一个准确的出生时刻开始</h2>
+        <p>当前演示按出生日期、时间与东八区标准时间排盘，按精确节气定月，并明确显示 00:00 / 23:00 的换日口径。尚未应用出生地经纬度、历史时区、夏令时或真太阳时校正。</p>
+        <form onSubmit={submit}>
+          <label>出生日期<input name="date" type="date" defaultValue="1994-08-18"/></label>
+          <label>出生时间<input name="time" type="time" defaultValue="14:30"/></label>
+          <label className="wide">换日口径
+            <select value={dayBoundary} onChange={(event) => setDayBoundary(event.target.value as DayBoundary)}>
+              <option value="midnight">子正换日（00:00）— 当前演示默认</option>
+              <option value="zi-hour">子初换日（23:00）— 部分流派采用</option>
+            </select>
+          </label>
+          <label className="wide">出生地<input name="place" defaultValue="深圳，中国"/></label>
+          <aside className="wide">◎　<b>为什么需要出生地？</b><br/>　　正式版将用于时区和真太阳时校正；此演示只记录出生地，所有计算暂按东八区标准时进行。</aside>
+          {error && <p className="error wide">{error}</p>}
+          <button className="primary wide">生成我的五行名片 <span>→</span></button>
+        </form>
+      </div>
+
+      <div className="result">
+        {chart ? <>
+          <header><div><small>你的四柱</small><h3>{chart.pillars.join(" · ")}</h3></div><span>{chart.dayBoundary === "midnight" ? "子正换日（00:00）" : "子初换日（23:00）"}</span></header>
+          <div className="pillars">{["年柱", "月柱", "日柱", "时柱"].map((name, index) => <div key={name}><small>{name}</small><b>{chart.pillars[index]}</b></div>)}</div>
+          <div className="element-title"><span>五行表层分布</span><small>按八字八个字计数</small></div>
+          <div className="bars">{(Object.entries(chart.elements) as [Element, number][]).map(([key, value]) => <div key={key}><span>{key}</span><i><em style={{ width: `${Math.max(8, value * 12.5)}%`, background: colors[key] }}/></i><b>{value}</b></div>)}</div>
+          {chart.conventionSensitive && <aside className="boundary-note"><b>23:00–23:59 需要复核换日口径。</b><p>有的流派在子初换日，有的按民用午夜换日。上方标签记录了本次使用的口径；若要把这张盘作为最终结论，请对照两种结果。</p></aside>}
+          <aside className="insight"><small>日主</small><b>{chart.dayMaster}</b><p>这是可复核的基础排盘结果。喜用神、强弱与格局存在流派差异，合序不会把它们包装成唯一答案。</p></aside>
+          <p className="lunar">农历：{chart.lunar}</p>
+        </> : <div className="empty"><b>八<br/>字</b><h3>你的五行名片会出现在这里</h3><p>我们会先展示四柱依据，再生成匹配结果。</p></div>}
+      </div>
+    </section>
+
+    {chart && <section className="matches" id="match">
+      <header><span className="eyebrow">03 / 推荐不是黑箱分数</span><h2>这些人，或许能为你的生活<br/>带来不一样的气候。</h2><p>五行互补只是匹配的一部分；交友目的、价值观、距离与边界同样重要。</p></header>
+      <div className="cards">{matches.map((person, index) => <article key={person.name}>
+        <div className="person"><span>{person.name[0]}</span><div><h3>{person.name}</h3><p>{person.city} · {person.note}</p></div><strong>{person.score}<small>%</small></strong></div>
+        <div className="why"><b>{index === 0 ? "为什么排在前面" : "你们可能合拍的地方"}</b><p>{person.reason}</p></div>
+        <div className="tags">{(Object.entries(person.e) as [Element, number][]).map(([key, value]) => <span key={key} style={{ borderColor: colors[key] }}>{key} {value}</span>)}</div>
+        <button>查看匹配依据　→</button>
+      </article>)}</div>
+      <AiExplanation chart={chart} match={{ name: matches[0].name, score: matches[0].score, elements: matches[0].e }} />
+    </section>}
+
+    <footer><span>合序 HE XU</span><p>传统文化提供一种观察语言，真实关系仍由相处与选择共同建立。</p><span>Build Week · MVP 2026</span></footer>
+  </main>;
+}

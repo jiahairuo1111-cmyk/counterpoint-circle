@@ -1,27 +1,140 @@
 "use client";
+
 import { FormEvent, useMemo, useState } from "react";
-import { Solar } from "lunar-javascript";
 import { AiExplanationEn } from "./AiExplanationEn";
+import { calculateBazi, type Chart, type DayBoundary, type Element } from "../lib/bazi";
 
-const stem:Record<string,string>={甲:"木",乙:"木",丙:"火",丁:"火",戊:"土",己:"土",庚:"金",辛:"金",壬:"水",癸:"水"};
-const branch:Record<string,string>={寅:"木",卯:"木",巳:"火",午:"火",辰:"土",戌:"土",丑:"土",未:"土",申:"金",酉:"金",亥:"水",子:"水"};
-const colors:Record<string,string>={木:"#4f7c62",火:"#d1684b",土:"#b58a54",金:"#8e8270",水:"#4c7188"};
-const labels:Record<string,string>={木:"Wood",火:"Fire",土:"Earth",金:"Metal",水:"Water"};
-const people=[
-  {name:"Maya",city:"London",note:"Documentary photographer · old books and wild trails",e:{木:5,火:3,土:2,金:1,水:3}},
-  {name:"Theo",city:"Berlin",note:"Product designer · learning to make ceramics",e:{木:2,火:5,土:3,金:2,水:1}},
-  {name:"Iris",city:"Toronto",note:"Independent filmmaker · weekend diver",e:{木:3,火:2,土:1,金:3,水:5}}
+const colors: Record<Element, string> = { 木: "#4f7c62", 火: "#d1684b", 土: "#b58a54", 金: "#8e8270", 水: "#4c7188" };
+const labels: Record<Element, string> = { 木: "Wood", 火: "Fire", 土: "Earth", 金: "Metal", 水: "Water" };
+
+type Person = { name: string; city: string; note: string; e: Record<Element, number> };
+const people: Person[] = [
+  { name: "Maya", city: "London", note: "Documentary photographer · old books and wild trails", e: { 木: 5, 火: 3, 土: 2, 金: 1, 水: 3 } },
+  { name: "Theo", city: "Berlin", note: "Product designer · learning to make ceramics", e: { 木: 2, 火: 5, 土: 3, 金: 2, 水: 1 } },
+  { name: "Iris", city: "Toronto", note: "Independent filmmaker · weekend diver", e: { 木: 3, 火: 2, 土: 1, 金: 3, 水: 5 } },
 ];
-type Chart={pillars:string[];elements:Record<string,number>;lunar:string;dayMaster:string};
-function calculate(date:string,time:string):Chart{const[y,m,d]=date.split("-").map(Number),[h,min]=time.split(":").map(Number),lunar=Solar.fromYmdHms(y,m,d,h,min,0).getLunar(),eight=lunar.getEightChar(),pillars=[eight.getYear(),eight.getMonth(),eight.getDay(),eight.getTime()],elements:Record<string,number>={木:0,火:0,土:0,金:0,水:0};pillars.forEach(p=>{elements[stem[p[0]]]++;elements[branch[p[1]]]++});return{pillars,elements,lunar:lunar.toString(),dayMaster:pillars[2][0]}}
-function compatibility(a:Record<string,number>,b:Record<string,number>){const k=Object.keys(a),gain=k.reduce((s,x)=>s+Math.max(0,3-a[x])*b[x],0),excess=k.reduce((s,x)=>s+Math.max(0,a[x]+b[x]-8),0);return Math.max(62,Math.min(96,Math.round(72+gain*1.8-excess*2)))}
-function matchReason(a:Record<string,number>,b:Record<string,number>){const gaps=Object.keys(a).filter(key=>a[key]<3&&b[key]>a[key]).sort((left,right)=>(3-a[right])*b[right]-(3-a[left])*b[left]);if(!gaps.length)return "Your visible element profiles are relatively even. This score comes more from avoiding excessive overlap than from one single element being filled.";const names=gaps.slice(0,2).map(key=>labels[key]).join(" and ");return `${names} are quieter in your visible eight-character profile. They are more present in this person's profile, which is why their score rises in this transparent complementarity model.`}
 
-export default function Home(){const[chart,setChart]=useState<Chart|null>(null),[error,setError]=useState("");const matches=useMemo(()=>chart?people.map(p=>({...p,score:compatibility(chart.elements,p.e),reason:matchReason(chart.elements,p.e)})).sort((a,b)=>b.score-a.score):[],[chart]);const go=()=>document.getElementById("chart")?.scrollIntoView({behavior:"smooth"});function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget),date=String(f.get("date")),time=String(f.get("time"));if(!date||!time){setError("Please enter a complete birth date and time.");return}try{setChart(calculate(date,time));setError("")}catch{setError("We could not calculate this moment. Please check your details.")}}
-return <main className="en"><nav><a className="brand" href="#top"><b>合序</b><small>HE XU</small></a><div><a href="#method">Our method</a><a href="#match">How matching works</a><a className="language" href="/zh">中文</a><button onClick={go}>Read your map</button></div></nav>
-<section className="hero" id="top"><span className="eyebrow">ANCIENT EASTERN WISDOM × MODERN RELATIONSHIPS</span><h1>Don’t find someone like you.<br/><em>Find someone who balances you.</em></h1><p>Most social apps ask who you like. He Xu asks a different question: who brings your energy into balance? We turn an ancient Chinese relationship map into a verifiable, explainable way to discover people.</p><div className="actions"><button className="primary" onClick={go}>Discover your element map <span>↘</span></button><small>Private by design · Every result can be traced</small></div><div className="orbit" aria-hidden="true"><i>木</i><i>火</i><i>土</i><i>金</i><i>水</i><b>合<br/>序</b></div></section>
-<section className="method" id="method"><header><span className="eyebrow">01 / MYSTICAL IN FEELING. RIGOROUS IN METHOD.</span><h2>First, get the map right.<br/>Then explore the connection.</h2></header><div className="principles"><article><b>Solar terms, not shortcuts</b><p>The month pillar changes at solar-term boundaries—not on the first day of a lunar month. Edge cases are flagged instead of quietly guessed.</p></article><article><b>Time made explicit</b><p>Place, timezone and daylight-saving history matter. True solar time will be an optional, visible correction—not a hidden assumption.</p></article><article><b>Nothing behind a curtain</b><p>See the Four Pillars, element sources and score logic. “The AI thinks so” is never treated as evidence.</p></article></div></section>
-<section className="chart" id="chart"><div className="form"><span className="eyebrow">02 / CREATE YOUR FIVE ELEMENTS PROFILE</span><h2>It begins with one precise moment.</h2><p>This Build Week demo calculates from date and time in China Standard Time (UTC+8). It does not yet apply birthplace coordinates, historical timezones, daylight saving, or true-solar-time correction.</p><form onSubmit={submit}><label>Birth date<input name="date" type="date" defaultValue="1994-08-18"/></label><label>Birth time<input name="time" type="time" defaultValue="14:30"/></label><label className="wide">Birthplace<input name="place" defaultValue="Shenzhen, China"/></label><aside className="wide">◎　<b>Why does place matter?</b><br/>　　In the full product, it will support timezone and true-solar-time correction. In this demo, birthplace is recorded only; every calculation uses UTC+8 standard time.</aside>{error&&<p className="error wide">{error}</p>}<button className="primary wide">Create my element profile <span>→</span></button></form></div>
-<div className="result">{chart?<><header><div><small>YOUR FOUR PILLARS</small><h3>{chart.pillars.join(" · ")}</h3></div><span>DETERMINISTIC BASE CHART</span></header><div className="pillars">{["Year","Month","Day","Hour"].map((x,i)=><div key={x}><small>{x} pillar</small><b>{chart.pillars[i]}</b></div>)}</div><div className="element-title"><span>Visible Five Elements distribution</span><small>the eight characters counted</small></div><div className="bars">{Object.entries(chart.elements).map(([k,v])=><div key={k}><span title={labels[k]}>{k}</span><i><em style={{width:`${Math.max(8,v*12.5)}%`,background:colors[k]}}/></i><b>{v}</b></div>)}</div><aside className="insight"><small>DAY MASTER</small><b>{chart.dayMaster}</b><p>This is the deterministic base chart for the stated UTC+8 assumption. Favorable elements, chart strength and pattern analysis differ by school; He Xu never presents one interpretation as unquestionable fact.</p></aside><p className="lunar">Traditional lunar date: {chart.lunar}</p></>:<div className="empty"><b>八<br/>字</b><h3>Your element profile will appear here.</h3><p>We show the chart evidence before any recommendation.</p></div>}</div></section>
-{chart&&<section className="matches" id="match"><header><span className="eyebrow">03 / A RECOMMENDATION, NOT A VERDICT</span><h2>Meet people who may bring<br/>a different climate to your life.</h2><p>Five Elements complementarity is only one signal. Intent, values, distance, boundaries and consent matter just as much.</p></header><div className="cards">{matches.map((p,i)=><article key={p.name}><div className="person"><span>{p.name[0]}</span><div><h3>{p.name}</h3><p>{p.city} · {p.note}</p></div><strong>{p.score}<small>%</small></strong></div><div className="why"><b>{i===0?"Why this person comes first":"Where you may complement each other"}</b><p>{p.reason}</p></div><div className="tags">{Object.entries(p.e).map(([k,v])=><span key={k} title={labels[k]} style={{borderColor:colors[k]}}>{labels[k]} {v}</span>)}</div><button>See the evidence　→</button></article>)}</div><AiExplanationEn chart={chart} match={{name:matches[0].name,score:matches[0].score,elements:matches[0].e}} /></section>}
-<footer><span>合序 · HE XU</span><p>Ancient wisdom offers a language for reflection. Real relationships are still made through presence, choice and care.</p><span>OPENAI BUILD WEEK · 2026</span></footer></main>}
+function compatibility(a: Record<Element, number>, b: Record<Element, number>) {
+  const keys = Object.keys(a) as Element[];
+  const gain = keys.reduce((sum, key) => sum + Math.max(0, 3 - a[key]) * b[key], 0);
+  const excess = keys.reduce((sum, key) => sum + Math.max(0, a[key] + b[key] - 8), 0);
+  return Math.max(62, Math.min(96, Math.round(72 + gain * 1.8 - excess * 2)));
+}
+
+function matchReason(a: Record<Element, number>, b: Record<Element, number>) {
+  const gaps = (Object.keys(a) as Element[])
+    .filter((key) => a[key] < 3 && b[key] > a[key])
+    .sort((left, right) => (3 - a[right]) * b[right] - (3 - a[left]) * b[left]);
+
+  if (!gaps.length) {
+    return "Your visible element profiles are relatively even. This score comes more from avoiding excessive overlap than from one single element being filled.";
+  }
+
+  const names = gaps.slice(0, 2).map((key) => labels[key]).join(" and ");
+  return `${names} are quieter in your visible eight-character profile. They are more present in this person's profile, which is why their score rises in this transparent complementarity model.`;
+}
+
+export default function Home() {
+  const [chart, setChart] = useState<Chart | null>(null);
+  const [dayBoundary, setDayBoundary] = useState<DayBoundary>("midnight");
+  const [error, setError] = useState("");
+
+  const matches = useMemo(
+    () => chart
+      ? people
+        .map((person) => ({ ...person, score: compatibility(chart.elements, person.e), reason: matchReason(chart.elements, person.e) }))
+        .sort((a, b) => b.score - a.score)
+      : [],
+    [chart],
+  );
+
+  const go = () => document.getElementById("chart")?.scrollIntoView({ behavior: "smooth" });
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const date = String(form.get("date"));
+    const time = String(form.get("time"));
+    if (!date || !time) {
+      setError("Please enter a complete birth date and time.");
+      return;
+    }
+    try {
+      setChart(calculateBazi(date, time, dayBoundary));
+      setError("");
+    } catch {
+      setError("We could not calculate this moment. Please check your details.");
+    }
+  }
+
+  return <main className="en">
+    <nav>
+      <a className="brand" href="#top"><b>合序</b><small>HE XU</small></a>
+      <div><a href="#method">Our method</a><a href="#match">How matching works</a><a className="language" href="/zh">中文</a><button onClick={go}>Read your map</button></div>
+    </nav>
+
+    <section className="hero" id="top">
+      <span className="eyebrow">ANCIENT EASTERN WISDOM × MODERN RELATIONSHIPS</span>
+      <h1>Don’t find someone like you.<br/><em>Find someone who balances you.</em></h1>
+      <p>Most social apps ask who you like. He Xu asks a different question: who brings your energy into balance? We turn an ancient Chinese relationship map into a verifiable, explainable way to discover people.</p>
+      <div className="actions"><button className="primary" onClick={go}>Discover your element map <span>↘</span></button><small>Private by design · Every result can be traced</small></div>
+      <div className="orbit" aria-hidden="true"><i>木</i><i>火</i><i>土</i><i>金</i><i>水</i><b>合<br/>序</b></div>
+    </section>
+
+    <section className="method" id="method">
+      <header><span className="eyebrow">01 / MYSTICAL IN FEELING. RIGOROUS IN METHOD.</span><h2>First, get the map right.<br/>Then explore the connection.</h2></header>
+      <div className="principles">
+        <article><b>Solar terms, not shortcuts</b><p>The month pillar changes at solar-term boundaries—not on the first day of a lunar month. Edge cases are flagged instead of quietly guessed.</p></article>
+        <article><b>Time made explicit</b><p>Choose the day-boundary convention. Place, timezone and daylight-saving history remain visible limits of this Build Week demo.</p></article>
+        <article><b>Nothing behind a curtain</b><p>See the Four Pillars, element sources and score logic. “The AI thinks so” is never treated as evidence.</p></article>
+      </div>
+    </section>
+
+    <section className="chart" id="chart">
+      <div className="form">
+        <span className="eyebrow">02 / CREATE YOUR FIVE ELEMENTS PROFILE</span>
+        <h2>It begins with one precise moment.</h2>
+        <p>This Build Week demo calculates from date and time in China Standard Time (UTC+8). It uses exact solar terms and makes the 00:00/23:00 day-boundary convention explicit. It does not yet apply birthplace coordinates, historical timezones, daylight saving, or true-solar-time correction.</p>
+        <form onSubmit={submit}>
+          <label>Birth date<input name="date" type="date" defaultValue="1994-08-18"/></label>
+          <label>Birth time<input name="time" type="time" defaultValue="14:30"/></label>
+          <label className="wide">Day boundary convention
+            <select value={dayBoundary} onChange={(event) => setDayBoundary(event.target.value as DayBoundary)}>
+              <option value="midnight">00:00 civil midnight — demo default</option>
+              <option value="zi-hour">23:00 start of the Zi hour — used by some schools</option>
+            </select>
+          </label>
+          <label className="wide">Birthplace<input name="place" defaultValue="Shenzhen, China"/></label>
+          <aside className="wide">◎　<b>Why does place matter?</b><br/>　　In the full product, it will support timezone and true-solar-time correction. In this demo, birthplace is recorded only; every calculation uses UTC+8 standard time.</aside>
+          {error && <p className="error wide">{error}</p>}
+          <button className="primary wide">Create my element profile <span>→</span></button>
+        </form>
+      </div>
+
+      <div className="result">
+        {chart ? <>
+          <header><div><small>YOUR FOUR PILLARS</small><h3>{chart.pillars.join(" · ")}</h3></div><span>{chart.dayBoundary === "midnight" ? "00:00 DAY BOUNDARY" : "23:00 ZI-HOUR BOUNDARY"}</span></header>
+          <div className="pillars">{["Year", "Month", "Day", "Hour"].map((name, index) => <div key={name}><small>{name} pillar</small><b>{chart.pillars[index]}</b></div>)}</div>
+          <div className="element-title"><span>Visible Five Elements distribution</span><small>the eight characters counted</small></div>
+          <div className="bars">{(Object.entries(chart.elements) as [Element, number][]).map(([key, value]) => <div key={key}><span title={labels[key]}>{key}</span><i><em style={{ width: `${Math.max(8, value * 12.5)}%`, background: colors[key] }}/></i><b>{value}</b></div>)}</div>
+          {chart.conventionSensitive && <aside className="boundary-note"><b>23:00–23:59 needs a convention check.</b><p>Some schools move the day pillar at the start of the Zi hour; others use civil midnight. The badge above records the choice used here. Compare both before treating this chart as final.</p></aside>}
+          <aside className="insight"><small>DAY MASTER</small><b>{chart.dayMaster}</b><p>This is the deterministic base chart for the stated UTC+8 assumption. Favorable elements, chart strength and pattern analysis differ by school; He Xu never presents one interpretation as unquestionable fact.</p></aside>
+          <p className="lunar">Traditional lunar date: {chart.lunar}</p>
+        </> : <div className="empty"><b>八<br/>字</b><h3>Your element profile will appear here.</h3><p>We show the chart evidence before any recommendation.</p></div>}
+      </div>
+    </section>
+
+    {chart && <section className="matches" id="match">
+      <header><span className="eyebrow">03 / A RECOMMENDATION, NOT A VERDICT</span><h2>Meet people who may bring<br/>a different climate to your life.</h2><p>Five Elements complementarity is only one signal. Intent, values, distance, boundaries and consent matter just as much.</p></header>
+      <div className="cards">{matches.map((person, index) => <article key={person.name}>
+        <div className="person"><span>{person.name[0]}</span><div><h3>{person.name}</h3><p>{person.city} · {person.note}</p></div><strong>{person.score}<small>%</small></strong></div>
+        <div className="why"><b>{index === 0 ? "Why this person comes first" : "Where you may complement each other"}</b><p>{person.reason}</p></div>
+        <div className="tags">{(Object.entries(person.e) as [Element, number][]).map(([key, value]) => <span key={key} title={labels[key]} style={{ borderColor: colors[key] }}>{labels[key]} {value}</span>)}</div>
+        <button>See the evidence　→</button>
+      </article>)}</div>
+      <AiExplanationEn chart={chart} match={{ name: matches[0].name, score: matches[0].score, elements: matches[0].e }} />
+    </section>}
+
+    <footer><span>合序 · HE XU</span><p>Ancient wisdom offers a language for reflection. Real relationships are still made through presence, choice and care.</p><span>OPENAI BUILD WEEK · 2026</span></footer>
+  </main>;
+}

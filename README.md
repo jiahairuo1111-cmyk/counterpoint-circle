@@ -39,12 +39,14 @@ lunar-javascript ──► Four Pillars ──► visible Five Elements counts
 
 - 出生地经纬度与真太阳时校正
 - 海外历史时区及夏令时转换
-- 23:00 换日等不同流派配置
+- 23:00 换日规则已作为可见设置提供；其他流派配置仍待扩展
 - 喜用神、旺衰、藏干权重与合冲刑害的可配置模型
 
 这些差异会在正式产品中作为可见设置和复核提示，而不是被隐藏在一个“AI 结果”里。
 
 完整的当前计算假设与测试范围见 [docs/accuracy-assumptions.md](docs/accuracy-assumptions.md)。
+
+The MVP now exposes the 00:00 / 23:00 day-boundary convention, records the selected rule in the result, and warns users who enter a 23:xx birth time to compare both results.
 
 ## How Codex accelerated the build
 
@@ -83,6 +85,7 @@ Open `http://localhost:3000`, keep the sample birth data, and select “生成�
 - published reference Four Pillars for 1986-05-29 00:00;
 - two-hour Earthly Branch transitions;
 - Li Chun solar-term year/month transition;
+- reproducible 00:00 / 23:00 day-boundary behavior at 23:30;
 - valid pillars across representative 1900–2099 dates;
 - evidence-locking requirements in the GPT‑5.6 route;
 - finished product server rendering without starter artifacts.
