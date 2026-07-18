@@ -135,7 +135,7 @@ export default function Home() {
         </div>}
         <button aria-expanded={expandedMatch === person.name} onClick={() => setExpandedMatch(expandedMatch === person.name ? null : person.name)}>{expandedMatch === person.name ? "收起匹配依据　↑" : "查看匹配依据　→"}</button>
       </article>)}</div>
-      <AiExplanation chart={chart} match={{ name: matches[0].name, score: matches[0].score, elements: matches[0].e }} />
+      <AiExplanation chart={chart} match={{ name: matches[0].name, score: matches[0].score, elements: matches[0].e, evidence: matches[0].evidence }} />
     </section>}
 
     <footer><span>合序 HE XU</span><p>传统文化提供一种观察语言，真实关系仍由相处与选择共同建立。</p><span>Build Week · MVP 2026</span></footer>

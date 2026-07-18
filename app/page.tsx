@@ -136,7 +136,7 @@ export default function Home() {
         </div>}
         <button aria-expanded={expandedMatch === person.name} onClick={() => setExpandedMatch(expandedMatch === person.name ? null : person.name)}>{expandedMatch === person.name ? "Hide the evidence　↑" : "See the evidence　→"}</button>
       </article>)}</div>
-      <AiExplanationEn chart={chart} match={{ name: matches[0].name, score: matches[0].score, elements: matches[0].e }} />
+      <AiExplanationEn chart={chart} match={{ name: matches[0].name, score: matches[0].score, elements: matches[0].e, evidence: matches[0].evidence }} />
     </section>}
 
     <footer><span>合序 · HE XU</span><p>Ancient wisdom offers a language for reflection. Real relationships are still made through presence, choice and care.</p><span>OPENAI BUILD WEEK · 2026</span></footer>

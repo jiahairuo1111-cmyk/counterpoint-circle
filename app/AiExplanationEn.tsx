@@ -3,7 +3,7 @@ import { useState } from "react";
 
 type Props = {
   chart: { pillars: string[]; dayMaster: string; elements: Record<string, number> };
-  match: { name: string; score: number; elements: Record<string, number> };
+  match: { name: string; score: number; elements: Record<string, number>; evidence?: { base: number; complementUnits: number; overlapUnits: number; rawScore: number } };
 };
 
 export function AiExplanationEn({ chart, match }: Props) {

@@ -2,7 +2,7 @@ const MODEL = "gpt-5.6";
 
 type ExplainRequest = {
   chart: { pillars: string[]; dayMaster: string; elements: Record<string, number> };
-  match: { name: string; score: number; elements: Record<string, number> };
+  match: { name: string; score: number; elements: Record<string, number>; evidence?: { base: number; complementUnits: number; overlapUnits: number; rawScore: number } };
   language?: "en" | "zh";
 };
 
@@ -12,7 +12,7 @@ export function buildEvidence(input: ExplainRequest) {
     deterministic_match: input.match,
     requested_language: input.language === "en" ? "English" : "Chinese",
     interpretation_policy: {
-      allowed: ["summarize the supplied element distribution", "explain the supplied deterministic match score", "suggest a low-pressure conversation starter"],
+      allowed: ["summarize the supplied element distribution", "explain only the supplied deterministic match score and score evidence", "suggest a low-pressure conversation starter"],
       forbidden: ["recalculate or alter pillars", "invent hidden stems or favorable elements", "predict fate, health, wealth, marriage, or relationship outcomes", "claim scientific validity"],
     },
   });

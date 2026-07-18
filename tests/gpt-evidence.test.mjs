@@ -7,6 +7,7 @@ test("GPT-5.6 explanation layer locks the model to deterministic evidence", asyn
   assert.match(source, /const MODEL = "gpt-5\.6"/);
   assert.match(source, /verified_chart/);
   assert.match(source, /deterministic_match/);
+  assert.match(source, /score evidence/);
   assert.match(source, /recalculate or alter pillars/);
   assert.match(source, /claim scientific validity/);
   assert.match(source, /OPENAI_API_KEY/);
