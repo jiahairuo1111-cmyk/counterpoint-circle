@@ -78,6 +78,10 @@ npm test
 
 Open `http://localhost:3000`, keep the sample birth data, and select “生成我的五行名片”.
 
+## Environment
+
+To enable the GPT-5.6 explanation locally, copy `.env.example` to `.env.local` and set `OPENAI_API_KEY` there. The real `.env.local` is ignored by Git.
+
 ## Test coverage
 
 `npm test` builds the production worker and verifies:
