@@ -22,7 +22,7 @@ Most astrology products jump from birth data to opaque conclusions. He Xu first 
 
 1. **Verifiable before interpretive:** users see the chart before any recommendation.
 2. **A visible accuracy contract:** exact solar terms, the selected day-boundary convention, and unimplemented geographic corrections are clearly separated.
-3. **Explainable matching:** each recommendation names the visible elements that drive its deterministic score.
+3. **Inspectable matching:** each recommendation can expand its visible formula, complement units, overlap units, score bounds, and element-by-element contributions.
 4. **Culture without determinism:** Bazi is a conversation lens, while values, intent, distance, and consent remain essential.
 
 ## How OpenAI fits the product

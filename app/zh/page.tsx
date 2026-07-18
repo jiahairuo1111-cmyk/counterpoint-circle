@@ -3,6 +3,7 @@
 import { FormEvent, useMemo, useState } from "react";
 import { AiExplanation } from "../AiExplanation";
 import { calculateBazi, type Chart, type DayBoundary, type Element } from "../../lib/bazi";
+import { matchEvidence } from "../../lib/match.js";
 
 const colors: Record<Element, string> = { 木: "#4f7c62", 火: "#d1684b", 土: "#b58a54", 金: "#8e8270", 水: "#4c7188" };
 
@@ -12,13 +13,6 @@ const people: Person[] = [
   { name: "夏予", city: "上海", note: "产品设计师 · 正在学习陶艺", e: { 木: 2, 火: 5, 土: 3, 金: 2, 水: 1 } },
   { name: "周屿", city: "深圳", note: "纪录片导演 · 周末会去潜水", e: { 木: 3, 火: 2, 土: 1, 金: 3, 水: 5 } },
 ];
-
-function compatibility(a: Record<Element, number>, b: Record<Element, number>) {
-  const keys = Object.keys(a) as Element[];
-  const gain = keys.reduce((sum, key) => sum + Math.max(0, 3 - a[key]) * b[key], 0);
-  const excess = keys.reduce((sum, key) => sum + Math.max(0, a[key] + b[key] - 8), 0);
-  return Math.max(62, Math.min(96, Math.round(72 + gain * 1.8 - excess * 2)));
-}
 
 function matchReason(a: Record<Element, number>, b: Record<Element, number>) {
   const gaps = (Object.keys(a) as Element[])
@@ -37,11 +31,15 @@ export default function Home() {
   const [chart, setChart] = useState<Chart | null>(null);
   const [dayBoundary, setDayBoundary] = useState<DayBoundary>("midnight");
   const [error, setError] = useState("");
+  const [expandedMatch, setExpandedMatch] = useState<string | null>(null);
 
   const matches = useMemo(
     () => chart
       ? people
-        .map((person) => ({ ...person, score: compatibility(chart.elements, person.e), reason: matchReason(chart.elements, person.e) }))
+        .map((person) => {
+          const evidence = matchEvidence(chart.elements, person.e);
+          return { ...person, score: evidence.score, evidence, reason: matchReason(chart.elements, person.e) };
+        })
         .sort((a, b) => b.score - a.score)
       : [],
     [chart],
@@ -129,7 +127,13 @@ export default function Home() {
         <div className="person"><span>{person.name[0]}</span><div><h3>{person.name}</h3><p>{person.city} · {person.note}</p></div><strong>{person.score}<small>%</small></strong></div>
         <div className="why"><b>{index === 0 ? "为什么排在前面" : "你们可能合拍的地方"}</b><p>{person.reason}</p></div>
         <div className="tags">{(Object.entries(person.e) as [Element, number][]).map(([key, value]) => <span key={key} style={{ borderColor: colors[key] }}>{key} {value}</span>)}</div>
-        <button>查看匹配依据　→</button>
+        {expandedMatch === person.name && <div className="score-evidence">
+          <small>分数拆解</small>
+          <p className="score-formula">{person.evidence.base} + 1.8 × {person.evidence.complementUnits} − 2 × {person.evidence.overlapUnits} = {person.evidence.rawScore.toFixed(1)} → {person.score}%</p>
+          <p className="score-cap">四舍五入后，结果限定在 62%–96%。</p>
+          <div className="evidence-rows">{person.evidence.elements.filter((row) => row.complementUnits || row.overlapUnits).map((row) => <p key={row.key}><b>{row.key}</b>{row.complementUnits > 0 && <> · 你的缺口 {row.need} × 对方数量 {row.candidateCount} = +{row.complementUnits} 个互补单位</>}{row.overlapUnits > 0 && <> · 合计数量 {row.profileCount + row.candidateCount} = −{row.overlapUnits} 个叠加单位</>}</p>)}</div>
+        </div>}
+        <button aria-expanded={expandedMatch === person.name} onClick={() => setExpandedMatch(expandedMatch === person.name ? null : person.name)}>{expandedMatch === person.name ? "收起匹配依据　↑" : "查看匹配依据　→"}</button>
       </article>)}</div>
       <AiExplanation chart={chart} match={{ name: matches[0].name, score: matches[0].score, elements: matches[0].e }} />
     </section>}

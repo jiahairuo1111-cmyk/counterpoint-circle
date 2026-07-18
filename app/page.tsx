@@ -3,6 +3,7 @@
 import { FormEvent, useMemo, useState } from "react";
 import { AiExplanationEn } from "./AiExplanationEn";
 import { calculateBazi, type Chart, type DayBoundary, type Element } from "../lib/bazi";
+import { matchEvidence } from "../lib/match.js";
 
 const colors: Record<Element, string> = { 木: "#4f7c62", 火: "#d1684b", 土: "#b58a54", 金: "#8e8270", 水: "#4c7188" };
 const labels: Record<Element, string> = { 木: "Wood", 火: "Fire", 土: "Earth", 金: "Metal", 水: "Water" };
@@ -13,13 +14,6 @@ const people: Person[] = [
   { name: "Theo", city: "Berlin", note: "Product designer · learning to make ceramics", e: { 木: 2, 火: 5, 土: 3, 金: 2, 水: 1 } },
   { name: "Iris", city: "Toronto", note: "Independent filmmaker · weekend diver", e: { 木: 3, 火: 2, 土: 1, 金: 3, 水: 5 } },
 ];
-
-function compatibility(a: Record<Element, number>, b: Record<Element, number>) {
-  const keys = Object.keys(a) as Element[];
-  const gain = keys.reduce((sum, key) => sum + Math.max(0, 3 - a[key]) * b[key], 0);
-  const excess = keys.reduce((sum, key) => sum + Math.max(0, a[key] + b[key] - 8), 0);
-  return Math.max(62, Math.min(96, Math.round(72 + gain * 1.8 - excess * 2)));
-}
 
 function matchReason(a: Record<Element, number>, b: Record<Element, number>) {
   const gaps = (Object.keys(a) as Element[])
@@ -38,11 +32,15 @@ export default function Home() {
   const [chart, setChart] = useState<Chart | null>(null);
   const [dayBoundary, setDayBoundary] = useState<DayBoundary>("midnight");
   const [error, setError] = useState("");
+  const [expandedMatch, setExpandedMatch] = useState<string | null>(null);
 
   const matches = useMemo(
     () => chart
       ? people
-        .map((person) => ({ ...person, score: compatibility(chart.elements, person.e), reason: matchReason(chart.elements, person.e) }))
+        .map((person) => {
+          const evidence = matchEvidence(chart.elements, person.e);
+          return { ...person, score: evidence.score, evidence, reason: matchReason(chart.elements, person.e) };
+        })
         .sort((a, b) => b.score - a.score)
       : [],
     [chart],
@@ -130,7 +128,13 @@ export default function Home() {
         <div className="person"><span>{person.name[0]}</span><div><h3>{person.name}</h3><p>{person.city} · {person.note}</p></div><strong>{person.score}<small>%</small></strong></div>
         <div className="why"><b>{index === 0 ? "Why this person comes first" : "Where you may complement each other"}</b><p>{person.reason}</p></div>
         <div className="tags">{(Object.entries(person.e) as [Element, number][]).map(([key, value]) => <span key={key} title={labels[key]} style={{ borderColor: colors[key] }}>{labels[key]} {value}</span>)}</div>
-        <button>See the evidence　→</button>
+        {expandedMatch === person.name && <div className="score-evidence">
+          <small>TRANSPARENT SCORE</small>
+          <p className="score-formula">{person.evidence.base} + 1.8 × {person.evidence.complementUnits} − 2 × {person.evidence.overlapUnits} = {person.evidence.rawScore.toFixed(1)} → {person.score}%</p>
+          <p className="score-cap">Rounded, then capped from 62% to 96%.</p>
+          <div className="evidence-rows">{person.evidence.elements.filter((row) => row.complementUnits || row.overlapUnits).map((row) => <p key={row.key}><b>{labels[row.key as Element]}</b>{row.complementUnits > 0 && <> · your gap {row.need} × their {row.candidateCount} = +{row.complementUnits} complement units</>}{row.overlapUnits > 0 && <> · combined count {row.profileCount + row.candidateCount} = −{row.overlapUnits} overlap unit{row.overlapUnits === 1 ? "" : "s"}</>}</p>)}</div>
+        </div>}
+        <button aria-expanded={expandedMatch === person.name} onClick={() => setExpandedMatch(expandedMatch === person.name ? null : person.name)}>{expandedMatch === person.name ? "Hide the evidence　↑" : "See the evidence　→"}</button>
       </article>)}</div>
       <AiExplanationEn chart={chart} match={{ name: matches[0].name, score: matches[0].score, elements: matches[0].e }} />
     </section>}

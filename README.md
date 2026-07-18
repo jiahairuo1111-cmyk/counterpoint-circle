@@ -101,3 +101,5 @@ To enable the GPT-5.6 explanation locally, copy `.env.example` to `.env.local` a
 ## License
 
 [MIT](LICENSE)
+
+The matching cards can expand a deterministic score breakdown: base score, complement units, overlap units, score bounds, and element-level evidence.
