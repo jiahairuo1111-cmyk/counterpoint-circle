@@ -2,20 +2,20 @@
 
 ## Project name
 
-**He Xu (合序) — Explainable Bazi Social Matching**
+**COUNTERPOINT — Explainable Bazi Social Matching**
 
 ## Brand philosophy
 
 **Know your nature. Meet your complement.**
 
-He Xu is not a fortune-telling website or another dating app. It is an ancient Eastern relationship compatibility platform: two people do not need to be similar; they may bring each other into balance. The visual language is quiet, minimal, organic, spacious, and quietly magical—more like a thoughtful contemporary product than a spiritual marketplace.
+COUNTERPOINT is not a fortune-telling website or another dating app. It is a relationship compatibility platform: two people do not need to be similar; they may bring each other into balance. The visual language is quiet, minimal, organic, spacious, and quietly magical—more like a thoughtful contemporary product than a spiritual marketplace.
 ## One-line description
 
-He Xu turns a verifiable Chinese Bazi chart into an explainable social-discovery profile, helping people find potentially complementary friends without treating astrology as destiny.
+COUNTERPOINT turns a verifiable Chinese Bazi chart into an explainable social-discovery profile, helping people find potentially complementary friends without treating astrology as destiny.
 
 ## Short description
 
-Most astrology products jump from birth data to opaque conclusions. He Xu first shows the exact Four Pillars and Five Elements derived from the user’s birth time, then explains how elemental complementarity contributes to each recommendation. The MVP uses exact solar terms, exposes the 00:00 / 23:00 day-boundary convention, and clearly labels limits such as true solar time and timezone history.
+Most astrology products jump from birth data to opaque conclusions. COUNTERPOINT first shows the exact Four Pillars and Five Elements derived from the user’s birth time, then explains how elemental complementarity contributes to each recommendation. The MVP uses exact solar terms, exposes the 00:00 / 23:00 day-boundary convention, and clearly labels limits such as true solar time and timezone history.
 
 ## The problem
 
@@ -49,7 +49,7 @@ Codex accelerated product framing, implementation, tests, deployment, and the su
 “Most Bazi apps give you a conclusion, but not a way to check whether the underlying chart is correct. At the same time, friendship apps rarely explain why two people are recommended.”
 
 **0:25–0:50 — Product**
-“This is He Xu, a Bazi-inspired social discovery platform. It does not use astrology to define a person. It offers one additional language for understanding possible complementarity.”
+“This is COUNTERPOINT, a Bazi-inspired social discovery platform. It does not use astrology to define a person. It offers one additional language for understanding possible complementarity.”
 
 **0:50–1:35 — Live chart and accuracy contract**
 Enter a birth date and time. Point out the Four Pillars, day master, and Five Elements bars. Explain that the month pillar follows solar terms. Show the 00:00 / 23:00 day-boundary selector. If using a 23:xx time, switch the selector and explain that the product makes this school difference visible. Mention the MVP’s stated UTC+8, timezone, and true-solar-time limits.
@@ -61,7 +61,7 @@ Scroll to the three profiles. Show that the score changes from the user’s visi
 “GPT-5.6 turns verified chart and score evidence into a clear explanation. It is deliberately prevented from calculating a chart, changing a score, or predicting an outcome. Codex helped me build, test, and deploy the product during Build Week.” Show the live explanation button.
 
 **2:40–3:00 — Vision**
-“He Xu makes an old cultural framework transparent enough for a modern social product: verifiable where it can be verified, honest where interpretations differ, and always secondary to human choice.”
+“COUNTERPOINT makes an old cultural framework transparent enough for a modern social product: verifiable where it can be verified, honest where interpretations differ, and always secondary to human choice.”
 
 ## Suggested Devpost tagline
 

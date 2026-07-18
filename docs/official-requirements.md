@@ -24,7 +24,7 @@ July 21, 2026 at 5:00 PM Pacific Time, which is July 22 at 8:00 AM in China Stan
 
 | Requirement | Status | Evidence / next action |
 | --- | --- | --- |
-| Working project | Ready | Deployed He Xu MVP |
+| Working project | Ready | Deployed COUNTERPOINT MVP |
 | Track | Ready | Apps for Your Life |
 | English description | Ready | `docs/submission.md` |
 | Under-3-minute script | Ready | `docs/submission.md` |

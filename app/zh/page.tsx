@@ -66,20 +66,20 @@ export default function Home() {
 
   return <main>
     <nav>
-      <a className="brand" href="#top"><b>合序</b><small>HE XU</small></a>
+      <a className="brand" href="#top"><b className="brand-seal">合</b><small>COUNTERPOINT</small></a>
       <div><a href="#method">推导方法</a><a href="#match">匹配逻辑</a><a className="language" href="/">EN</a><button onClick={go}>开始排盘</button></div>
     </nav>
 
     <section className="hero" id="top">
       <span className="eyebrow">BAZI-BASED SOCIAL DISCOVERY</span>
       <h1>知己之性，<br/><em>遇见相补之人。</em></h1>
-      <p>合序不是算命网站，也不想成为又一个交友 App。它借由东方关系智慧，邀请你认识自己的五行结构，再遇见可能带来平衡的人。</p>
+      <p>COUNTERPOINT 不是算命网站，也不想成为又一个交友 App。它借由东方关系智慧，邀请你认识自己的五行结构，再遇见可能带来平衡的人。</p>
       <div className="actions"><button className="primary" onClick={go}>开始认识自己 <span>↘</span></button><small>不创建账户 · 结果可复核</small></div>
-      <div className="orbit" aria-hidden="true"><i>木</i><i>火</i><i>土</i><i>金</i><i>水</i><b>合<br/>序</b></div>
+      <div className="orbit" aria-hidden="true"><i>木</i><i>火</i><i>土</i><i>金</i><i>水</i><b>合</b></div>
     </section>
 
     <section className="philosophy">
-      <div><span className="eyebrow">合序的想法</span><h2>合拍，未必是相像。</h2></div>
+      <div><span className="eyebrow">COUNTERPOINT 的想法</span><h2>合拍，未必是相像。</h2></div>
       <div><p className="philosophy-lead">有些人，恰好补足另一些人自然缺少的部分。</p><p>八字只是方法，平衡才是故事：用一种更安静的语言，看见两个人可能带给彼此的东西。</p></div>
     </section>
 
@@ -120,7 +120,7 @@ export default function Home() {
           <div className="element-title"><span>五行表层分布</span><small>按八字八个字计数</small></div>
           <div className="bars">{(Object.entries(chart.elements) as [Element, number][]).map(([key, value]) => <div key={key}><span>{key}</span><i><em style={{ width: `${Math.max(8, value * 12.5)}%`, background: colors[key] }}/></i><b>{value}</b></div>)}</div>
           {chart.conventionSensitive && <aside className="boundary-note"><b>23:00–23:59 需要复核换日口径。</b><p>有的流派在子初换日，有的按民用午夜换日。上方标签记录了本次使用的口径；若要把这张盘作为最终结论，请对照两种结果。</p></aside>}
-          <aside className="insight"><small>日主</small><b>{chart.dayMaster}</b><p>这是可复核的基础排盘结果。喜用神、强弱与格局存在流派差异，合序不会把它们包装成唯一答案。</p></aside>
+          <aside className="insight"><small>日主</small><b>{chart.dayMaster}</b><p>这是可复核的基础排盘结果。喜用神、强弱与格局存在流派差异，COUNTERPOINT 不会把它们包装成唯一答案。</p></aside>
           <p className="lunar">农历：{chart.lunar}</p>
         </> : <div className="empty"><b>八<br/>字</b><h3>你的五行名片会出现在这里</h3><p>我们会先展示四柱依据，再生成匹配结果。</p></div>}
       </div>
@@ -143,6 +143,6 @@ export default function Home() {
       <AiExplanation chart={chart} match={{ name: matches[0].name, score: matches[0].score, elements: matches[0].e, evidence: matches[0].evidence }} />
     </section>}
 
-    <footer><span>合序 HE XU</span><p>传统文化提供一种观察语言，真实关系仍由相处与选择共同建立。</p><span>Build Week · MVP 2026</span></footer>
+    <footer><span><b>合</b> COUNTERPOINT</span><p>传统文化提供一种观察语言，真实关系仍由相处与选择共同建立。</p><span>Build Week · MVP 2026</span></footer>
   </main>;
 }

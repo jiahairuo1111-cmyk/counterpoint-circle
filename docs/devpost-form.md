@@ -4,7 +4,7 @@ Copy these fields into the submission form after replacing every bracketed place
 
 ## Project name
 
-He Xu (合序)
+COUNTERPOINT
 
 ## Tagline
 
@@ -36,7 +36,7 @@ Chinese Bazi is widely used as a language for thinking about personality and rel
 
 ## What it does
 
-He Xu converts a birth date and time into the Four Pillars and a visible Five Elements profile. It then compares that deterministic profile with demonstration friend profiles and ranks potentially complementary matches. Every recommendation shows the evidence behind its score. GPT-5.6 turns the verified chart and match object into a concise, culturally sensitive explanation and a low-pressure conversation starter; it cannot recalculate the chart, alter the score, or predict relationship outcomes.
+COUNTERPOINT converts a birth date and time into the Four Pillars and a visible Five Elements profile. It then compares that deterministic profile with demonstration friend profiles and ranks potentially complementary matches. Every recommendation shows the evidence behind its score. GPT-5.6 turns the verified chart and match object into a concise, culturally sensitive explanation and a low-pressure conversation starter; it cannot recalculate the chart, alter the score, or predict relationship outcomes.
 
 ## How we built it
 

@@ -38,8 +38,8 @@ export async function POST(request: Request) {
 
   const english = input.language === "en";
   const instruction = english
-    ? "You are the explanation layer for He Xu. Using only the structured evidence provided, write three concise sections in calm, natural English: Element Pattern, Why This Match, and A Conversation To Begin. State that this is a cultural lens, not a scientific prediction. Never recalculate the chart, add unstated Bazi claims, change the score, or promise a relationship outcome."
-    : "你是合序的解释助手。只根据给定的结构化证据，用自然、克制的中文写三小段：盘面观察、匹配依据、一个轻松的聊天开场。明确这是文化视角而非科学预测。不得重新排盘、补充未提供的命理结论、修改分数或承诺关系结果。";
+    ? "You are the explanation layer for Counterpoint. Using only the structured evidence provided, write three concise sections in calm, natural English: Element Pattern, Why This Match, and A Conversation To Begin. State that this is a cultural lens, not a scientific prediction. Never recalculate the chart, add unstated Bazi claims, change the score, or promise a relationship outcome."
+    : "你是 COUNTERPOINT 的解释助手。只根据给定的结构化证据，用自然、克制的中文写三小段：盘面观察、匹配依据、一个轻松的聊天开场。明确这是文化视角而非科学预测。不得重新排盘、补充未提供的命理结论、修改分数或承诺关系结果。";
 
   const response = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",

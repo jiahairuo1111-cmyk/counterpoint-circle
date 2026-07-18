@@ -21,6 +21,8 @@ const labels: Record<Element, string> = {
   水: "Water",
 };
 
+const elementOrder: Element[] = ["木", "火", "土", "金", "水"];
+
 type Person = {
   name: string;
   city: string;
@@ -30,56 +32,52 @@ type Person = {
   e: Record<Element, number>;
 };
 
+type ElementProfile = {
+  element: string;
+  image: string;
+  name: string;
+  line: string;
+  mayBalanceBy: string;
+  values: Record<Element, number>;
+  connection: { name: string; image: string; energy: string; copy: string };
+};
+
 const people: Person[] = [
+  { name: "Jun", city: "London", note: "Independent bookseller · long walks after rain", image: "/people/wood.png", element: "木", e: { 木: 5, 火: 3, 土: 2, 金: 1, 水: 3 } },
+  { name: "Amara", city: "Copenhagen", note: "Community architect · makes room for new ideas", image: "/people/fire.png", element: "火", e: { 木: 2, 火: 5, 土: 3, 金: 2, 水: 1 } },
+  { name: "Leena", city: "Melbourne", note: "Ceramicist · keeps a table for friends", image: "/people/earth.png", element: "土", e: { 木: 2, 火: 2, 土: 5, 金: 2, 水: 2 } },
+  { name: "Mateo", city: "Mexico City", note: "Sound designer · listens for what belongs together", image: "/people/metal-latin-v2.png", element: "金", e: { 木: 1, 火: 2, 土: 3, 金: 5, 水: 2 } },
+  { name: "Mina", city: "Vancouver", note: "Filmmaker · follows a question to the water", image: "/people/water.png", element: "水", e: { 木: 3, 火: 1, 土: 2, 金: 4, 水: 5 } },
+];
+
+const elementProfiles: ElementProfile[] = [
   {
-    name: "Jun",
-    city: "London",
-    note: "Independent bookseller · long walks after rain",
-    image: "/people/wood.png",
-    element: "木",
-    e: { 木: 5, 火: 3, 土: 2, 金: 1, 水: 3 },
+    element: "Wood", image: "/people/wood.png", name: "Jun", line: "Curious. Expansive. Ready to begin.", mayBalanceBy: "May be balanced by Water and Metal.", values: { 木: 5, 火: 3, 土: 2, 金: 1, 水: 3 },
+    connection: { name: "Mina", image: "/people/water.png", energy: "Water · Metal", copy: "Jun brings movement and possibility. Mina introduces reflection and a clearer edge to the exchange." },
   },
   {
-    name: "Amara",
-    city: "Copenhagen",
-    note: "Community architect · makes room for new ideas",
-    image: "/people/fire.png",
-    element: "火",
-    e: { 木: 2, 火: 5, 土: 3, 金: 2, 水: 1 },
+    element: "Fire", image: "/people/fire.png", name: "Amara", line: "Expressive. Catalytic. Warm in motion.", mayBalanceBy: "May be balanced by Water and Metal.", values: { 木: 2, 火: 5, 土: 3, 金: 2, 水: 1 },
+    connection: { name: "Laleh", image: "/people/hero-european-v2.png", energy: "Water · Metal", copy: "Amara brings momentum. Laleh adds reflection and precision, so neither person has to be the same to be in conversation." },
   },
   {
-    name: "Leena",
-    city: "Melbourne",
-    note: "Ceramicist · keeps a table for friends",
-    image: "/people/earth.png",
-    element: "土",
-    e: { 木: 2, 火: 2, 土: 5, 金: 2, 水: 2 },
+    element: "Earth", image: "/people/earth.png", name: "Leena", line: "Steady. Receiving. A place to land.", mayBalanceBy: "May be balanced by Wood and Water.", values: { 木: 2, 火: 2, 土: 5, 金: 2, 水: 2 },
+    connection: { name: "Jun", image: "/people/wood.png", energy: "Wood", copy: "Leena offers steadiness. Jun brings a gentle outward motion that can keep the relationship from becoming fixed." },
   },
   {
-    name: "Ren",
-    city: "Kyoto",
-    note: "Typographer · notices what can be made clearer",
-    image: "/people/metal.png",
-    element: "金",
-    e: { 木: 1, 火: 2, 土: 3, 金: 5, 水: 2 },
+    element: "Metal", image: "/people/metal-latin-v2.png", name: "Mateo", line: "Clear. Exacting. Attentive to form.", mayBalanceBy: "May be balanced by Fire and Wood.", values: { 木: 1, 火: 2, 土: 3, 金: 5, 水: 2 },
+    connection: { name: "Amara", image: "/people/fire.png", energy: "Fire", copy: "Mateo notices structure. Amara brings initiation, helping clarity turn into something shared and alive." },
   },
   {
-    name: "Laleh",
-    city: "Vancouver",
-    note: "Filmmaker · follows a question to the water",
-    image: "/people/water.png",
-    element: "水",
-    e: { 木: 3, 火: 1, 土: 2, 金: 4, 水: 5 },
+    element: "Water", image: "/people/water.png", name: "Mina", line: "Reflective. Adaptive. Deeply observant.", mayBalanceBy: "May be balanced by Earth and Fire.", values: { 木: 3, 火: 1, 土: 2, 金: 4, 水: 5 },
+    connection: { name: "Leena", image: "/people/earth.png", energy: "Earth", copy: "Mina makes room for nuance. Leena offers a steady surface on which that depth can become trust." },
   },
 ];
 
-const elementProfiles = [
-  { element: "Wood" as const, image: "/people/wood.png", name: "Jun", line: "Curious. Expansive. Ready to begin." },
-  { element: "Fire" as const, image: "/people/fire.png", name: "Amara", line: "Expressive. Catalytic. Warm in motion." },
-  { element: "Earth" as const, image: "/people/earth.png", name: "Leena", line: "Steady. Receiving. A place to land." },
-  { element: "Metal" as const, image: "/people/metal.png", name: "Ren", line: "Clear. Exacting. Attentive to form." },
-  { element: "Water" as const, image: "/people/water.png", name: "Laleh", line: "Reflective. Adaptive. Deeply observant." },
-];
+const exampleProfiles = {
+  amara: { 木: 2, 火: 5, 土: 3, 金: 2, 水: 1 } as Record<Element, number>,
+  laleh: { 木: 3, 火: 1, 土: 2, 金: 4, 水: 5 } as Record<Element, number>,
+  together: { 木: 5, 火: 6, 土: 5, 金: 6, 水: 6 } as Record<Element, number>,
+};
 
 function matchReason(a: Record<Element, number>, b: Record<Element, number>) {
   const gaps = (Object.keys(a) as Element[])
@@ -94,11 +92,19 @@ function matchReason(a: Record<Element, number>, b: Record<Element, number>) {
   return `${names} are quieter in your visible eight-character profile. They are more present in this person's profile, which is why their score rises in this transparent complementarity model.`;
 }
 
+function ElementDiagram({ title, values, combined = false }: { title: string; values: Record<Element, number>; combined?: boolean }) {
+  return <div className={`element-diagram${combined ? " is-combined" : ""}`} aria-label={`${title} visible Five Elements distribution`}>
+    <small>{title}</small>
+    <div className="diagram-bars">{elementOrder.map((key) => <div key={key}><span title={labels[key]}>{key}</span><i><em style={{ width: `${Math.max(12, values[key] / 6 * 100)}%`, background: colors[key] }}/></i></div>)}</div>
+  </div>;
+}
+
 export default function Home() {
   const [chart, setChart] = useState<Chart | null>(null);
   const [dayBoundary, setDayBoundary] = useState<DayBoundary>("midnight");
   const [error, setError] = useState("");
   const [expandedMatch, setExpandedMatch] = useState<string | null>(null);
+  const [selectedPerson, setSelectedPerson] = useState("Amara");
 
   const matches = useMemo(
     () => chart
@@ -112,6 +118,7 @@ export default function Home() {
     [chart],
   );
 
+  const selectedProfile = elementProfiles.find((profile) => profile.name === selectedPerson) ?? elementProfiles[1];
   const go = () => document.getElementById("chart")?.scrollIntoView({ behavior: "smooth" });
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -133,37 +140,58 @@ export default function Home() {
 
   return <main className="en people-first">
     <nav>
-      <a className="brand" href="#top"><b>合序</b><small>HE XU</small></a>
-      <div><a href="#elements">The elements</a><a href="#method">Our method</a><a className="language" href="/zh">中文</a><button onClick={go}>Discover your element</button></div>
+      <a className="brand" href="#top"><b className="brand-seal">合</b><small>COUNTERPOINT</small></a>
+      <div><a href="#elements">People</a><a href="#method">Our method</a><a className="language" href="/zh">中文</a><button onClick={go}>Find your complement</button></div>
     </nav>
 
     <section className="hero hero-people" id="top">
       <div className="hero-copy">
-        <span className="eyebrow">AN EASTERN PHILOSOPHY OF HUMAN COMPATIBILITY</span>
+        <span className="eyebrow">A RELATIONSHIP PLATFORM INSPIRED BY EASTERN WISDOM</span>
         <h1>Know your nature.<br/><em>Meet your complement.</em></h1>
-        <p>Some people mirror you. Some people balance you. Ancient Eastern wisdom helps reveal the difference.</p>
-        <div className="actions"><button className="primary" onClick={go}>Discover your element <span>→</span></button><small>A quiet place to begin with people, not labels.</small></div>
+        <p>Some people mirror you. Others bring what you naturally lack. Counterpoint uses the Five Elements to reveal the difference.</p>
+        <div className="actions"><button className="primary" onClick={go}>Find your complement <span>→</span></button><small>Begin with a person, not a category.</small></div>
       </div>
-      <figure className="hero-photo"><img src="/people/hero-portrait.png" alt="A thoughtful woman seated in soft window light"/><figcaption>Every person is more than a profile.</figcaption></figure>
+      <figure className="hero-photo"><img src="/people/hero-european-v2.png" alt="A thoughtful woman seated in soft window light"/><figcaption>Different natures. A more considered kind of connection.</figcaption></figure>
     </section>
 
     <section className="human-idea">
-      <div><span className="eyebrow">THE IDEA</span><h2>Compatibility is not always similarity.</h2></div>
-      <div><p className="philosophy-lead">Some people complete what others naturally lack.</p><p>Bazi is only the method. Balance is the story: a gentler language for noticing what two people may bring to one another.</p></div>
+      <div><span className="eyebrow">THE HUMAN IDEA</span><h2>People do not need to be alike to bring one another into balance.</h2></div>
+      <div><p className="philosophy-lead">Compatibility is not always similarity.</p><p>Bazi is only the method. Human connection is the story: a way to notice how two distinct people may make more room for one another.</p></div>
     </section>
 
     <section className="elements" id="elements">
-      <header><span className="eyebrow">01 / PEOPLE, NOT TYPES</span><h2>Five ways of moving<br/>through the world.</h2><p>The Five Elements are not five boxes. They are a way to notice different human qualities, held lightly.</p></header>
+      <header><span className="eyebrow">01 / MEET FIVE PEOPLE</span><h2>Five distinct ways of<br/>being in the world.</h2><p>Select a person to see one possible counterpoint. The Five Elements are a lens for relationship, not a label for identity.</p></header>
       <div className="element-gallery">
-        {elementProfiles.map((profile, index) => <article className={`element-card element-${index + 1}`} key={profile.element}>
-          <img src={profile.image} alt={`${profile.name}, a portrait representing ${profile.element}`}/>
-          <div><span>{String(index + 1).padStart(2, "0")} / {profile.element}</span><h3>{profile.name}</h3><p>{profile.line}</p></div>
+        {elementProfiles.map((profile, index) => <article className={`element-card element-${index + 1}${selectedProfile.name === profile.name ? " is-selected" : ""}`} key={profile.element}>
+          <img src={profile.image} alt={`${profile.name}, a portrait associated with ${profile.element}`}/>
+          <div><span>{String(index + 1).padStart(2, "0")} / {profile.element}</span><h3>{profile.name}</h3><p>{profile.line}</p><button type="button" onClick={() => setSelectedPerson(profile.name)} aria-pressed={selectedProfile.name === profile.name}>{selectedProfile.name === profile.name ? "Seeing their counterpoint" : `See who complements ${profile.name}`} <b>→</b></button></div>
         </article>)}
+      </div>
+      <section className="connection-reveal" key={selectedProfile.name} aria-live="polite">
+        <div className="connection-person"><img src={selectedProfile.image} alt={selectedProfile.name}/><div><small>{selectedProfile.element.toUpperCase()}</small><h3>{selectedProfile.name}</h3></div></div>
+        <div className="connection-bridge"><span aria-hidden="true">+</span><i aria-hidden="true"/><p>Potential<br/>counterpoint</p></div>
+        <div className="connection-person"><img src={selectedProfile.connection.image} alt={selectedProfile.connection.name}/><div><small>{selectedProfile.connection.energy}</small><h3>{selectedProfile.connection.name}</h3></div></div>
+        <p className="connection-copy">{selectedProfile.connection.copy}</p>
+      </section>
+    </section>
+
+    <section className="example-match">
+      <header><span className="eyebrow">02 / A RELATIONSHIP, IN VIEW</span><h2>Not a score.<br/>A reason.</h2><p>Two different profiles can make a more balanced shared pattern.</p></header>
+      <div className="example-layout example-layout-diagrams">
+        <article className="example-person"><img src="/people/fire.png" alt="Amara in a warm editorial portrait"/><div><span>AMARA</span><h3>Fire-forward</h3><p>Momentum, warmth, and a readiness to begin.</p></div></article>
+        <div className="example-explanation">
+          <div className="example-symbols" aria-hidden="true"><span>+</span><i>→</i></div>
+          <h3>Different, then more balanced.</h3>
+          <p>Amara brings Fire and momentum. Laleh brings Water, reflection and Metal clarity. Together, their visible pattern becomes more balanced.</p>
+          <div className="diagram-set"><ElementDiagram title="Amara" values={exampleProfiles.amara}/><ElementDiagram title="Laleh" values={exampleProfiles.laleh}/><ElementDiagram title="Together" values={exampleProfiles.together} combined/></div>
+          <small>A visible pattern, not a promise. Values, consent and real conversation always come first.</small>
+        </div>
+        <article className="example-person"><img src="/people/hero-european-v2.png" alt="Laleh in a quiet editorial portrait"/><div><span>LALEH</span><h3>Water &amp; Metal</h3><p>Reflection, clarity, and attention to what is left unsaid.</p></div></article>
       </div>
     </section>
 
     <section className="method method-people" id="method">
-      <header><span className="eyebrow">02 / HOW MATCHING WORKS</span><h2>A simple way to<br/>see the pattern.</h2><p>Only after the human story comes the method behind it.</p></header>
+      <header><span className="eyebrow">03 / THE METHOD, AFTER THE PEOPLE</span><h2>Bazi is a method.<br/>Balance is the story.</h2><p>Only after the human story comes the method behind it.</p></header>
       <div className="method-flow" aria-label="Birth data becomes a Five Elements profile, then balance analysis, then compatibility">
         <article><small>01</small><b>Birth data</b><p>Date, time and place provide the starting context.</p></article>
         <i aria-hidden="true">↓</i>
@@ -176,18 +204,9 @@ export default function Home() {
       <p className="method-note">Solar-term boundaries and day conventions remain visible. Interpretation never replaces evidence.</p>
     </section>
 
-    <section className="example-match">
-      <header><span className="eyebrow">03 / AN EXAMPLE, IN VIEW</span><h2>What balance can look like<br/>between two people.</h2></header>
-      <div className="example-layout">
-        <article className="example-person"><img src="/people/fire.png" alt="Amara in a warm editorial portrait"/><div><span>AMARA</span><h3>Fire-forward</h3><p>Expressive, initiating, quick to make a connection.</p></div></article>
-        <div className="example-explanation"><span className="example-line" aria-hidden="true"/><p className="eyebrow">NOT A SCORE. A REASON.</p><h3>She brings Water and Metal.</h3><p>Where Amara is rich in Fire, Laleh adds calm reflection and clear boundaries. In this model, their visible profiles move toward a more balanced whole.</p><small>Compatibility is a starting point for curiosity, not a verdict about a relationship.</small></div>
-        <article className="example-person"><img src="/people/water.png" alt="Laleh by a quiet waterfront"/><div><span>LALEH</span><h3>Water &amp; Metal</h3><p>Reflective, discerning, attentive to what is left unsaid.</p></div></article>
-      </div>
-    </section>
-
     <section className="chart" id="chart">
       <div className="form">
-        <span className="eyebrow">04 / DISCOVER YOUR ELEMENT</span>
+        <span className="eyebrow">04 / FIND YOUR COMPLEMENT</span>
         <h2>Your nature is a pattern, not a verdict.</h2>
         <p>This Build Week demo calculates from date and time in China Standard Time (UTC+8). It uses exact solar terms and makes the 00:00/23:00 day-boundary convention explicit. It does not yet apply birthplace coordinates, historical timezones, daylight saving, or true-solar-time correction.</p>
         <form onSubmit={submit}>
@@ -202,7 +221,7 @@ export default function Home() {
           <label className="wide">Birthplace<input name="place" defaultValue="Shenzhen, China"/></label>
           <aside className="wide"><b>Why does place matter?</b><br/>In the full product, it will support timezone and true-solar-time correction. This demo does not use or store birthplace; every calculation uses UTC+8 standard time.</aside>
           {error && <p className="error wide">{error}</p>}
-          <button className="primary wide">Create my element profile <span>→</span></button>
+          <button className="primary wide">Find my complement <span>→</span></button>
         </form>
       </div>
 
@@ -213,14 +232,14 @@ export default function Home() {
           <div className="element-title"><span>Visible Five Elements distribution</span><small>the eight characters counted</small></div>
           <div className="bars">{(Object.entries(chart.elements) as [Element, number][]).map(([key, value]) => <div key={key}><span title={labels[key]}>{key}</span><i><em style={{ width: `${Math.max(8, value * 12.5)}%`, background: colors[key] }}/></i><b>{value}</b></div>)}</div>
           {chart.conventionSensitive && <aside className="boundary-note"><b>23:00–23:59 needs a convention check.</b><p>Some schools move the day pillar at the start of the Zi hour; others use civil midnight. The badge above records the choice used here. Compare both before treating this chart as final.</p></aside>}
-          <aside className="insight"><small>DAY MASTER</small><b>{chart.dayMaster}</b><p>This is the deterministic base chart for the stated UTC+8 assumption. Favorable elements, chart strength and pattern analysis differ by school; He Xu never presents one interpretation as unquestionable fact.</p></aside>
+          <aside className="insight"><small>DAY MASTER</small><b>{chart.dayMaster}</b><p>This is the deterministic base chart for the stated UTC+8 assumption. Favorable elements, chart strength and pattern analysis differ by school; Counterpoint never presents one interpretation as unquestionable fact.</p></aside>
           <p className="lunar">Traditional lunar date: {chart.lunar}</p>
-        </> : <div className="empty"><span className="empty-mark">合序</span><h3>Your element profile will appear here.</h3><p>We show the chart evidence before any recommendation.</p></div>}
+        </> : <div className="empty"><span className="empty-mark">合</span><h3>Your element profile will appear here.</h3><p>We show the chart evidence before any recommendation.</p></div>}
       </div>
     </section>
 
     {chart && <section className="matches" id="match">
-      <header><span className="eyebrow">05 / PEOPLE WHO MAY BALANCE YOU</span><h2>Compatibility is not always<br/>similarity.</h2><p>Balance is a lens, not a verdict. Intent, values, distance, boundaries and consent remain essential.</p></header>
+      <header><span className="eyebrow">05 / PEOPLE WHO MAY COMPLEMENT YOU</span><h2>Compatibility is not always<br/>similarity.</h2><p>Balance is a lens, not a verdict. Intent, values, distance, boundaries and consent remain essential.</p></header>
       <div className="cards">{matches.map((person, index) => <article key={person.name}>
         <img className="match-photo" src={person.image} alt={`${person.name}, ${labels[person.element]}`}/>
         <div className="person"><div><p>{labels[person.element]}</p><h3>{person.name}</h3><span>{person.city}</span></div><strong>{person.score}<small>%</small></strong></div>
@@ -238,6 +257,6 @@ export default function Home() {
       <AiExplanationEn chart={chart} match={{ name: matches[0].name, score: matches[0].score, elements: matches[0].e, evidence: matches[0].evidence }} />
     </section>}
 
-    <footer><span>合序 · HE XU</span><p>Ancient wisdom offers a language for reflection. Real relationships are still made through presence, choice and care.</p><span>OPENAI BUILD WEEK · 2026</span></footer>
+    <footer><span><b>合</b> COUNTERPOINT</span><p>Ancient wisdom offers a language for reflection. Real relationships are still made through presence, choice and care.</p><span>OPENAI BUILD WEEK · 2026</span></footer>
   </main>;
 }
