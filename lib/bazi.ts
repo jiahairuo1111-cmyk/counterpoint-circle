@@ -3,6 +3,18 @@ import { Solar } from "lunar-javascript";
 export type Element = "木" | "火" | "土" | "金" | "水";
 export type DayBoundary = "midnight" | "zi-hour";
 
+export type BirthInputIssue = "date" | "time" | "future-date";
+
+export class BirthInputError extends Error {
+  issue: BirthInputIssue;
+
+  constructor(issue: BirthInputIssue) {
+    super(issue);
+    this.name = "BirthInputError";
+    this.issue = issue;
+  }
+}
+
 export type Chart = {
   pillars: string[];
   elements: Record<Element, number>;
@@ -22,13 +34,41 @@ const branch: Record<string, Element> = {
   丑: "土", 未: "土", 申: "金", 酉: "金", 亥: "水", 子: "水",
 };
 
+function parseBirthMoment(date: string, time: string) {
+  const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  const timeMatch = /^(\d{2}):(\d{2})$/.exec(time);
+  if (!dateMatch) throw new BirthInputError("date");
+  if (!timeMatch) throw new BirthInputError("time");
+
+  const [, yearText, monthText, dayText] = dateMatch;
+  const [, hourText, minuteText] = timeMatch;
+  const year = Number(yearText);
+  const month = Number(monthText);
+  const day = Number(dayText);
+  const hour = Number(hourText);
+  const minute = Number(minuteText);
+  const calendarDate = new Date(Date.UTC(year, month - 1, day));
+
+  if (
+    calendarDate.getUTCFullYear() !== year ||
+    calendarDate.getUTCMonth() !== month - 1 ||
+    calendarDate.getUTCDate() !== day
+  ) throw new BirthInputError("date");
+  if (hour > 23 || minute > 59) throw new BirthInputError("time");
+
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (new Date(year, month - 1, day) > today) throw new BirthInputError("future-date");
+
+  return { year, month, day, hour, minute };
+}
+
 export function calculateBazi(
   date: string,
   time: string,
   dayBoundary: DayBoundary = "midnight",
 ): Chart {
-  const [year, month, day] = date.split("-").map(Number);
-  const [hour, minute] = time.split(":").map(Number);
+  const { year, month, day, hour, minute } = parseBirthMoment(date, time);
   const lunar = Solar.fromYmdHms(year, month, day, hour, minute, 0).getLunar();
   const eight = lunar.getEightChar();
 

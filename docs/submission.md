@@ -27,18 +27,18 @@ Most astrology products jump from birth data to opaque conclusions. COUNTERPOINT
 
 1. **Verifiable before interpretive:** users see the chart before any recommendation.
 2. **A visible accuracy contract:** exact solar terms, the selected day-boundary convention, and unimplemented geographic corrections are clearly separated.
-3. **Inspectable matching:** each recommendation can expand its visible formula, complement units, overlap units, score bounds, and element-by-element contributions.
+3. **Inspectable matching:** each recommendation can expand its visible complement and overlap contributions, element by element, without presenting an arbitrary compatibility percentage.
 4. **Culture without determinism:** Bazi is a conversation lens, while values, intent, distance, and consent remain essential.
 
 ## How OpenAI fits the product
 
-Codex accelerated product framing, implementation, tests, deployment, and the submission materials. The live `gpt-5.6` Responses API route receives a locked structured object containing only the verified chart and deterministic match evidence. It translates that evidence into a concise, culturally sensitive explanation and a low-pressure conversation starter. It may not recalculate pillars, alter scores, claim scientific validity, or predict a relationship outcome.
+Codex accelerated product framing, implementation, tests, deployment, and the submission materials. The live `gpt-5.6` Responses API route receives a locked structured object containing only the deterministic chart and match evidence. It translates that evidence into a concise, culturally sensitive explanation and a low-pressure conversation starter. It may not recalculate pillars, invent a compatibility percentage, claim scientific validity, or predict a relationship outcome.
 
 ## Technical architecture
 
 - vinext / React user interface
 - `lunar-javascript` deterministic Four Pillars engine
-- transparent local Five Elements complementarity score
+- transparent local Five Elements complementarity evidence and ordering
 - explicit 00:00 / 23:00 day-boundary choice
 - GPT-5.6 Responses API explanation layer, locked to verified output
 - Cloudflare-compatible Sites deployment
@@ -55,10 +55,10 @@ Codex accelerated product framing, implementation, tests, deployment, and the su
 Enter a birth date and time. Point out the Four Pillars, day master, and Five Elements bars. Explain that the month pillar follows solar terms. Show the 00:00 / 23:00 day-boundary selector. If using a 23:xx time, switch the selector and explain that the product makes this school difference visible. Mention the MVP’s stated UTC+8, timezone, and true-solar-time limits.
 
 **1:35–2:10 — Matching**
-Scroll to the three profiles. Show that the score changes from the user’s visible element distribution and that each card identifies why it ranks where it does. Emphasize that values, friendship intent, distance, and consent are first-class signals, not afterthoughts.
+Scroll to the three profiles. Show that the ordering follows the user’s visible element distribution and that each card identifies why it appears where it does. Emphasize that values, friendship intent, distance, and consent are first-class signals, not afterthoughts.
 
 **2:10–2:40 — GPT-5.6 and Codex**
-“GPT-5.6 turns verified chart and score evidence into a clear explanation. It is deliberately prevented from calculating a chart, changing a score, or predicting an outcome. Codex helped me build, test, and deploy the product during Build Week.” Show the live explanation button.
+“GPT-5.6 turns deterministic chart and match evidence into a clear explanation. It is deliberately prevented from calculating a chart, inventing a compatibility percentage, or predicting an outcome. Codex helped me build, test, and deploy the product during Build Week.” Show the live explanation button.
 
 **2:40–3:00 — Vision**
 “COUNTERPOINT makes an old cultural framework transparent enough for a modern social product: verifiable where it can be verified, honest where interpretations differ, and always secondary to human choice.”

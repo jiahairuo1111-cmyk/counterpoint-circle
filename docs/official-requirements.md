@@ -39,4 +39,4 @@ July 21, 2026 at 5:00 PM Pacific Time, which is July 22 at 8:00 AM in China Stan
 
 ## Important interpretation
 
-Using Codex to build the site satisfies the Codex portion, but the rules separately require meaningful GPT-5.6 usage. The model is intentionally restricted to explaining deterministic evidence. It does not calculate the Four Pillars or compatibility score, preserving the product’s accuracy boundary.
+Using Codex to build the site satisfies the Codex portion, but the rules separately require meaningful GPT-5.6 usage. The model is intentionally restricted to explaining deterministic evidence. It does not calculate the Four Pillars or invent a compatibility percentage, preserving the product’s accuracy boundary.

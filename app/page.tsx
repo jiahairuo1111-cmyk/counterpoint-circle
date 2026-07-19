@@ -2,7 +2,8 @@
 
 import { FormEvent, useMemo, useState } from "react";
 import { AiExplanationEn } from "./AiExplanationEn";
-import { calculateBazi, type Chart, type DayBoundary, type Element } from "../lib/bazi";
+import { CounterpointMark } from "./CounterpointMark";
+import { BirthInputError, calculateBazi, type Chart, type DayBoundary, type Element } from "../lib/bazi";
 import { matchEvidence } from "../lib/match.js";
 
 const colors: Record<Element, string> = {
@@ -85,11 +86,11 @@ function matchReason(a: Record<Element, number>, b: Record<Element, number>) {
     .sort((left, right) => (3 - a[right]) * b[right] - (3 - a[left]) * b[left]);
 
   if (!gaps.length) {
-    return "Your visible element profiles are relatively even. This score comes more from avoiding excessive overlap than from one single element being filled.";
+    return "Your visible element profiles are relatively even. The comparison comes more from avoiding excessive overlap than from one single element being filled.";
   }
 
   const names = gaps.slice(0, 2).map((key) => labels[key]).join(" and ");
-  return `${names} are quieter in your visible eight-character profile. They are more present in this person's profile, which is why their score rises in this transparent complementarity model.`;
+  return `${names} are quieter in your visible eight-character profile. They are more present in this person's profile, which is why this person appears higher in the complementarity comparison.`;
 }
 
 function ElementDiagram({ title, values, combined = false }: { title: string; values: Record<Element, number>; combined?: boolean }) {
@@ -133,14 +134,16 @@ export default function Home() {
     try {
       setChart(calculateBazi(date, time, dayBoundary));
       setError("");
-    } catch {
-      setError("We could not calculate this moment. Please check your details.");
+    } catch (reason) {
+      if (reason instanceof BirthInputError) {
+        setError(reason.issue === "future-date" ? "Birth date cannot be in the future." : reason.issue === "time" ? "Enter a valid birth time." : "Enter a valid calendar date.");
+      } else setError("We could not calculate this moment. Please check your details.");
     }
   }
 
   return <main className="en people-first">
     <nav>
-      <a className="brand" href="#top"><b className="brand-seal">合</b><small>COUNTERPOINT</small></a>
+      <a className="brand" href="#top"><CounterpointMark/><small>COUNTERPOINT</small></a>
       <div><a href="#elements">People</a><a href="#method">Our method</a><a className="language" href="/zh">中文</a><button onClick={go}>Find your complement</button></div>
     </nav>
 
@@ -216,8 +219,8 @@ export default function Home() {
           <div><p>The month pillar follows exact solar-term boundaries. You can choose either civil midnight or the 23:00 Zi-hour convention for the day boundary.</p><p>Automatic birthplace timezone handling, historical daylight-saving rules, and true-solar-time correction are not implemented yet. The birthplace field is not used or stored in this prototype.</p></div>
         </details>
         <form onSubmit={submit}>
-          <label>Birth date<input name="date" type="date" defaultValue="1994-08-18"/></label>
-          <label>Birth time<input name="time" type="time" defaultValue="14:30"/></label>
+          <label>Birth date<input name="date" type="date" defaultValue="1994-08-18" required aria-invalid={Boolean(error)}/></label>
+          <label>Birth time<input name="time" type="time" defaultValue="14:30" required aria-invalid={Boolean(error)}/></label>
           <label className="wide">Day boundary convention
             <select value={dayBoundary} onChange={(event) => setDayBoundary(event.target.value as DayBoundary)}>
               <option value="midnight">00:00 civil midnight — demo default</option>
@@ -225,7 +228,7 @@ export default function Home() {
             </select>
           </label>
           <label className="wide">Birthplace <small>Not yet used by this prototype</small><input name="place" defaultValue="Shenzhen, China"/></label>
-          {error && <p className="error wide">{error}</p>}
+          {error && <p className="error wide" role="alert">{error}</p>}
           <button className="primary wide">Find my complement <span>→</span></button>
         </form>
       </div>
@@ -239,7 +242,7 @@ export default function Home() {
           {chart.conventionSensitive && <aside className="boundary-note"><b>23:00–23:59 needs a convention check.</b><p>Some schools move the day pillar at the start of the Zi hour; others use civil midnight. The badge above records the choice used here. Compare both before treating this chart as final.</p></aside>}
           <aside className="insight"><small>DAY MASTER</small><b>{chart.dayMaster}</b><p>This is the deterministic base chart for the stated UTC+8 assumption. Favorable elements, chart strength and pattern analysis differ by school; Counterpoint never presents one interpretation as unquestionable fact.</p></aside>
           <p className="lunar">Traditional lunar date: {chart.lunar}</p>
-        </> : <div className="empty"><span className="empty-mark">合</span><h3>Your element profile will appear here.</h3><p>We show the chart evidence before any recommendation.</p></div>}
+        </> : <div className="empty"><CounterpointMark className="empty-mark"/><h3>Your element profile will appear here.</h3><p>We show the chart evidence before any recommendation.</p></div>}
       </div>
     </section>
 
@@ -247,21 +250,20 @@ export default function Home() {
       <header><span className="eyebrow">05 / PEOPLE WHO MAY COMPLEMENT YOU</span><h2>Compatibility is not always<br/>similarity.</h2><p>Balance is a lens, not a verdict. Intent, values, distance, boundaries and consent remain essential.</p></header>
       <div className="cards">{matches.map((person, index) => <article key={person.name}>
         <img className="match-photo" src={person.image} alt={`${person.name}, ${labels[person.element]}`}/>
-        <div className="person"><div><p>{labels[person.element]}</p><h3>{person.name}</h3><span>{person.city}</span></div><strong>{person.score}<small>%</small></strong></div>
+        <div className="person"><div><p>{labels[person.element]}</p><h3>{person.name}</h3><span>{person.city}</span></div><small className="complement-label">Potential complement</small></div>
         <p className="person-note">{person.note}</p>
         <div className="why"><b>{index === 0 ? "Why this person comes first" : "Where you may complement each other"}</b><p>{person.reason}</p></div>
         <div className="tags">{(Object.entries(person.e) as [Element, number][]).map(([key, value]) => <span key={key} title={labels[key]} style={{ borderColor: colors[key] }}>{labels[key]} {value}</span>)}</div>
         {expandedMatch === person.name && <div className="score-evidence">
-          <small>TRANSPARENT SCORE</small>
-          <p className="score-formula">{person.evidence.base} + 1.8 × {person.evidence.complementUnits} − 2 × {person.evidence.overlapUnits} = {person.evidence.rawScore.toFixed(1)} → {person.score}%</p>
-          <p className="score-cap">Rounded, then capped from 62% to 96%.</p>
+          <small>VISIBLE ELEMENT EVIDENCE</small>
+          <p className="score-cap">This comparison ranks demo profiles by visible element contributions. It is not a compatibility percentage or prediction.</p>
           <div className="evidence-rows">{person.evidence.elements.filter((row) => row.complementUnits || row.overlapUnits).map((row) => <p key={row.key}><b>{labels[row.key as Element]}</b>{row.complementUnits > 0 && <> · your gap {row.need} × their {row.candidateCount} = +{row.complementUnits} complement units</>}{row.overlapUnits > 0 && <> · combined count {row.profileCount + row.candidateCount} = −{row.overlapUnits} overlap unit{row.overlapUnits === 1 ? "" : "s"}</>}</p>)}</div>
         </div>}
         <button aria-expanded={expandedMatch === person.name} onClick={() => setExpandedMatch(expandedMatch === person.name ? null : person.name)}>{expandedMatch === person.name ? "Hide the evidence  →" : "See the evidence  →"}</button>
       </article>)}</div>
-      <AiExplanationEn chart={chart} match={{ name: matches[0].name, score: matches[0].score, elements: matches[0].e, evidence: matches[0].evidence }} />
+      <AiExplanationEn chart={chart} match={{ name: matches[0].name, elements: matches[0].e, evidence: matches[0].evidence }} />
     </section>}
 
-    <footer><span><b>合</b> COUNTERPOINT</span><p>Ancient wisdom offers a language for reflection. Real relationships are still made through presence, choice and care.</p><span>OPENAI BUILD WEEK · 2026</span></footer>
+    <footer><span className="footer-brand"><CounterpointMark/> COUNTERPOINT</span><p>Ancient wisdom offers a language for reflection. Real relationships are still made through presence, choice and care.</p><span>OPENAI BUILD WEEK · 2026</span></footer>
   </main>;
 }

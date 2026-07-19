@@ -1,14 +1,14 @@
-# 合序 He Xu
+# COUNTERPOINT
 
 > A verifiable, explainable Bazi-based way to discover potentially complementary friends.
 
-合序是一个以可核验八字排盘为基础的文化型交友发现平台，也是 OpenAI Build Week 参赛项目。
+COUNTERPOINT 是一个以可核验八字排盘为基础的文化型交友发现平台，也是 OpenAI Build Week 参赛项目。
 
 **Live demo:** https://he-xu-bazi-match.juliegold.chatgpt.site
 
 ## Why this project
 
-许多八字产品直接输出无法复核的结论，许多交友产品又只给一个黑箱分数。合序先展示年、月、日、时四柱和五行来源，再把五行互补作为交友推荐的一项信号。它不会宣称命理能够科学预测关系，也不会用一个分数替代真实相处。
+许多八字产品直接输出无法复核的结论，许多交友产品又只给一个黑箱分数。COUNTERPOINT 先展示年、月、日、时四柱和五行来源，再把五行互补作为交友推荐的一项信号。它不会宣称命理能够科学预测关系，也不会把内部排序信号包装成兼容百分比。
 
 ## Current MVP
 
@@ -29,13 +29,13 @@ birth date/time
 lunar-javascript ──► Four Pillars ──► visible Five Elements counts
                                               │
                                               ▼
-                                 deterministic match score
+                         deterministic complementarity ordering
                                               │
                                               ▼
                               GPT-5.6 evidence-only explanation
 ```
 
-当前版本使用 `lunar-javascript 1.7.6` 生成标准时四柱。GPT‑5.6 不参与排盘、不修改分数，也不能发明喜用神或关系结果。尚未完成的准确性边界包括：
+当前版本使用 `lunar-javascript 1.7.6` 生成标准时四柱。GPT‑5.6 不参与排盘、不改变互补排序，也不能发明喜用神或关系结果。尚未完成的准确性边界包括：
 
 - 出生地经纬度与真太阳时校正
 - 海外历史时区及夏令时转换
@@ -62,7 +62,7 @@ Key decisions made with Codex are visible in the commit history and in [`docs/su
 
 ## Meaningful GPT‑5.6 usage
 
-The server route at [`app/api/explain/route.ts`](app/api/explain/route.ts) calls the Responses API with `gpt-5.6`. Its prompt receives only the verified chart and deterministic match object. The model may summarize the evidence and suggest a low-pressure conversation starter; it may not recalculate pillars, alter scores, claim scientific validity, or predict outcomes. The UI at [`app/AiExplanation.tsx`](app/AiExplanation.tsx) exposes this explanation after a match is generated.
+The server route at [`app/api/explain/route.ts`](app/api/explain/route.ts) calls the Responses API with `gpt-5.6`. Its prompt receives only the deterministic chart and match-evidence object. The model may summarize the evidence and suggest a low-pressure conversation starter; it may not recalculate pillars, invent a compatibility percentage, claim scientific validity, or predict outcomes. The UI at [`app/AiExplanation.tsx`](app/AiExplanation.tsx) exposes this explanation after a match is generated.
 
 Set `OPENAI_API_KEY` to exercise the live explanation. The deterministic Bazi and matching features work without it.
 
@@ -76,7 +76,7 @@ npm run dev
 npm test
 ```
 
-Open `http://localhost:3000`, keep the sample birth data, and select “生成我的五行名片”.
+Open `http://localhost:5173`, keep the sample birth data, and select “生成我的五行名片”.
 
 ## Environment
 
@@ -91,7 +91,8 @@ To enable the GPT-5.6 explanation locally, copy `.env.example` to `.env.local` a
 - Li Chun solar-term year/month transition;
 - reproducible 00:00 / 23:00 day-boundary behavior at 23:30;
 - valid pillars across representative 1900–2099 dates;
-- evidence-locking requirements in the GPT‑5.6 route;
+- evidence-locking and mock-response requirements in the GPT‑5.6 route;
+- input invariants for valid dates, future dates, element totals, and time boundaries;
 - finished product server rendering without starter artifacts.
 
 ## Privacy and ethics
@@ -102,4 +103,4 @@ To enable the GPT-5.6 explanation locally, copy `.env.example` to `.env.local` a
 
 [MIT](LICENSE)
 
-The matching cards can expand a deterministic score breakdown: base score, complement units, overlap units, score bounds, and element-level evidence.
+The matching cards can expand visible element-level evidence. Internal ordering is not presented as a compatibility percentage.

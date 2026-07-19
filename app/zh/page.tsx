@@ -1,8 +1,10 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
+import Link from "next/link";
 import { AiExplanation } from "../AiExplanation";
-import { calculateBazi, type Chart, type DayBoundary, type Element } from "../../lib/bazi";
+import { CounterpointMark } from "../CounterpointMark";
+import { BirthInputError, calculateBazi, type Chart, type DayBoundary, type Element } from "../../lib/bazi";
 import { matchEvidence } from "../../lib/match.js";
 
 const colors: Record<Element, string> = { 木: "#4f7c62", 火: "#d1684b", 土: "#b58a54", 金: "#8e8270", 水: "#4c7188" };
@@ -20,11 +22,11 @@ function matchReason(a: Record<Element, number>, b: Record<Element, number>) {
     .sort((left, right) => (3 - a[right]) * b[right] - (3 - a[left]) * b[left]);
 
   if (!gaps.length) {
-    return "你的八字表层五行相对均衡；这项分数更多来自避免过度叠加，而不是单一元素的补足。";
+    return "你的八字表层五行相对均衡；这次比较更多来自避免过度叠加，而不是单一元素的补足。";
   }
 
   const names = gaps.slice(0, 2).join("、");
-  return `你的八字表层里，${names} 相对较弱；对方的对应元素更明显，因此在这套公开的互补模型中得到更高分。`;
+  return `你的八字表层里，${names} 相对较弱；对方的对应元素更明显，因此在这套公开的互补比较中排得更靠前。`;
 }
 
 export default function Home() {
@@ -59,15 +61,17 @@ export default function Home() {
     try {
       setChart(calculateBazi(date, time, dayBoundary));
       setError("");
-    } catch {
-      setError("这个时间暂时无法排盘，请检查输入");
+    } catch (reason) {
+      if (reason instanceof BirthInputError) {
+        setError(reason.issue === "future-date" ? "出生日期不能晚于今天。" : reason.issue === "time" ? "请输入有效的出生时间。" : "请输入真实有效的出生日期。");
+      } else setError("这个时间暂时无法排盘，请检查输入");
     }
   }
 
   return <main>
     <nav>
-      <a className="brand" href="#top"><b className="brand-seal">合</b><small>COUNTERPOINT</small></a>
-      <div><a href="#method">推导方法</a><a href="#match">匹配逻辑</a><a className="language" href="/">EN</a><button onClick={go}>开始排盘</button></div>
+      <a className="brand" href="#top"><CounterpointMark/><small>COUNTERPOINT</small></a>
+      <div><a href="#method">推导方法</a><a href="#match">匹配逻辑</a><Link className="language" href="/">EN</Link><button onClick={go}>开始排盘</button></div>
     </nav>
 
     <section className="hero" id="top">
@@ -75,7 +79,7 @@ export default function Home() {
       <h1>知己之性，<br/><em>遇见相补之人。</em></h1>
       <p>COUNTERPOINT 不是算命网站，也不想成为又一个交友 App。它借由东方关系智慧，邀请你认识自己的五行结构，再遇见可能带来平衡的人。</p>
       <div className="actions"><button className="primary" onClick={go}>开始认识自己 <span>↘</span></button><small>不创建账户 · 结果可复核</small></div>
-      <div className="orbit" aria-hidden="true"><i>木</i><i>火</i><i>土</i><i>金</i><i>水</i><b>合</b></div>
+      <div className="orbit" aria-hidden="true"><i>木</i><i>火</i><i>土</i><i>金</i><i>水</i><CounterpointMark className="orbit-mark"/></div>
     </section>
 
     <section className="philosophy">
@@ -102,8 +106,8 @@ export default function Home() {
           <div><p>月份按精确节气交接推导；换日口径可选择民用午夜或 23:00 子初。</p><p>出生地时区、历史夏令时与真太阳时校正尚未实现。此原型不会使用或存储出生地。</p></div>
         </details>
         <form onSubmit={submit}>
-          <label>出生日期<input name="date" type="date" defaultValue="1994-08-18"/></label>
-          <label>出生时间<input name="time" type="time" defaultValue="14:30"/></label>
+          <label>出生日期<input name="date" type="date" defaultValue="1994-08-18" required aria-invalid={Boolean(error)}/></label>
+          <label>出生时间<input name="time" type="time" defaultValue="14:30" required aria-invalid={Boolean(error)}/></label>
           <label className="wide">换日口径
             <select value={dayBoundary} onChange={(event) => setDayBoundary(event.target.value as DayBoundary)}>
               <option value="midnight">子正换日（00:00）— 当前演示默认</option>
@@ -111,7 +115,7 @@ export default function Home() {
             </select>
           </label>
           <label className="wide">出生地 <small>本原型暂不使用</small><input name="place" defaultValue="深圳，中国"/></label>
-          {error && <p className="error wide">{error}</p>}
+          {error && <p className="error wide" role="alert">{error}</p>}
           <button className="primary wide">生成我的五行名片 <span>→</span></button>
         </form>
       </div>
@@ -132,20 +136,19 @@ export default function Home() {
     {chart && <section className="matches" id="match">
       <header><span className="eyebrow">03 / 合拍，不等于相像</span><h2>合拍，未必是<br/>相像。</h2><p>平衡是一种观察视角，不是一句结论；意图、价值观、距离与边界同样重要。</p></header>
       <div className="cards">{matches.map((person, index) => <article key={person.name}>
-        <div className="person"><span>{person.name[0]}</span><div><h3>{person.name}</h3><p>{person.city} · {person.note}</p></div><strong>{person.score}<small>%</small></strong></div>
+        <div className="person"><span>{person.name[0]}</span><div><h3>{person.name}</h3><p>{person.city} · {person.note}</p></div><small className="complement-label">可能带来平衡</small></div>
         <div className="why"><b>{index === 0 ? "为什么排在前面" : "你们可能合拍的地方"}</b><p>{person.reason}</p></div>
         <div className="tags">{(Object.entries(person.e) as [Element, number][]).map(([key, value]) => <span key={key} style={{ borderColor: colors[key] }}>{key} {value}</span>)}</div>
         {expandedMatch === person.name && <div className="score-evidence">
-          <small>分数拆解</small>
-          <p className="score-formula">{person.evidence.base} + 1.8 × {person.evidence.complementUnits} − 2 × {person.evidence.overlapUnits} = {person.evidence.rawScore.toFixed(1)} → {person.score}%</p>
-          <p className="score-cap">四舍五入后，结果限定在 62%–96%。</p>
+          <small>可见五行依据</small>
+          <p className="score-cap">这里按可见五行贡献比较演示档案，不代表匹配百分比或关系预测。</p>
           <div className="evidence-rows">{person.evidence.elements.filter((row) => row.complementUnits || row.overlapUnits).map((row) => <p key={row.key}><b>{row.key}</b>{row.complementUnits > 0 && <> · 你的缺口 {row.need} × 对方数量 {row.candidateCount} = +{row.complementUnits} 个互补单位</>}{row.overlapUnits > 0 && <> · 合计数量 {row.profileCount + row.candidateCount} = −{row.overlapUnits} 个叠加单位</>}</p>)}</div>
         </div>}
         <button aria-expanded={expandedMatch === person.name} onClick={() => setExpandedMatch(expandedMatch === person.name ? null : person.name)}>{expandedMatch === person.name ? "收起匹配依据　↑" : "查看匹配依据　→"}</button>
       </article>)}</div>
-      <AiExplanation chart={chart} match={{ name: matches[0].name, score: matches[0].score, elements: matches[0].e, evidence: matches[0].evidence }} />
+      <AiExplanation chart={chart} match={{ name: matches[0].name, elements: matches[0].e, evidence: matches[0].evidence }} />
     </section>}
 
-    <footer><span><b>合</b> COUNTERPOINT</span><p>传统文化提供一种观察语言，真实关系仍由相处与选择共同建立。</p><span>Build Week · MVP 2026</span></footer>
+    <footer><span className="footer-brand"><CounterpointMark/> COUNTERPOINT</span><p>传统文化提供一种观察语言，真实关系仍由相处与选择共同建立。</p><span>Build Week · MVP 2026</span></footer>
   </main>;
 }

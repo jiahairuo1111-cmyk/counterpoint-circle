@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 async function render(path = "/") {
@@ -35,6 +36,7 @@ test("server-renders the international English product by default", async () => 
   assert.match(html, /May be balanced by Water and Metal/);
   assert.match(html, /See who complements/);
   assert.match(html, /Who might bring her into balance\?/);
+  assert.doesNotMatch(html, /brand-seal|>合</);
   assert.match(html, /Find my complement/);
   assert.match(html, /Day boundary convention/);
   assert.match(html, /23:00 start of the Zi hour/);
@@ -42,6 +44,16 @@ test("server-renders the international English product by default", async () => 
   assert.match(html, /Automatic birthplace timezone handling, historical daylight-saving rules/);
   assert.match(html, /href="\/zh"/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/);
+});
+
+test("the result interface does not present an arbitrary compatibility percentage", async () => {
+  const english = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const chinese = await readFile(new URL("../app/zh/page.tsx", import.meta.url), "utf8");
+  for (const source of [english, chinese]) {
+    assert.match(source, /complement-label/);
+    assert.doesNotMatch(source, /person\.score}<small>%/);
+    assert.doesNotMatch(source, /score-formula/);
+  }
 });
 
 test("preserves a complete Chinese experience at /zh", async () => {

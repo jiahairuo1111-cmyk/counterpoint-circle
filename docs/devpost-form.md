@@ -36,11 +36,11 @@ Chinese Bazi is widely used as a language for thinking about personality and rel
 
 ## What it does
 
-COUNTERPOINT converts a birth date and time into the Four Pillars and a visible Five Elements profile. It then compares that deterministic profile with demonstration friend profiles and ranks potentially complementary matches. Every recommendation shows the evidence behind its score. GPT-5.6 turns the verified chart and match object into a concise, culturally sensitive explanation and a low-pressure conversation starter; it cannot recalculate the chart, alter the score, or predict relationship outcomes.
+COUNTERPOINT converts a birth date and time into the Four Pillars and a visible Five Elements profile. It then compares that deterministic profile with demonstration friend profiles and ranks potentially complementary matches. Every recommendation shows the visible element evidence behind its placement, not a compatibility percentage. GPT-5.6 turns the deterministic chart and match evidence into a concise, culturally sensitive explanation and a low-pressure conversation starter; it cannot recalculate the chart, invent a compatibility percentage, or predict relationship outcomes.
 
 ## How we built it
 
-The interface is a responsive vinext/React site deployed on a Cloudflare-compatible runtime. `lunar-javascript` provides deterministic calendar and Four Pillars calculation. A transparent local formula calculates the MVP match score. The GPT-5.6 Responses API receives only a locked structured evidence object. Six automated tests cover a published reference chart, Earthly Branch time boundaries, the Li Chun solar-term transition, representative date validity, the GPT evidence contract, and finished server rendering.
+The interface is a responsive vinext/React site deployed on a Cloudflare-compatible runtime. `lunar-javascript` provides deterministic calendar and Four Pillars calculation. A transparent local formula orders the MVP demonstration profiles by visible complement evidence. The GPT-5.6 Responses API receives only a locked structured evidence object. Automated tests cover a published reference chart, Earthly Branch time boundaries, the Li Chun solar-term transition, valid and invalid dates, element-count invariants, the GPT evidence contract, API failure handling, and finished server rendering.
 
 ## How we used Codex
 
@@ -55,7 +55,7 @@ The central challenge was accuracy without false certainty. Bazi results can dif
 - A working, deployed experience built during Build Week
 - A verifiable chart before any interpretation
 - Solar-term and time-period regression tests
-- An explainable match score instead of a black box
+- Explainable element evidence instead of a black box or compatibility percentage
 - Meaningful GPT-5.6 usage with an explicit evidence boundary
 - A non-deterministic, privacy-aware product position
 
