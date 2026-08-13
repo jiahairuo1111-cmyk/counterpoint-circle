@@ -24,7 +24,6 @@ test("server-renders the international English product by default", async () => 
   assert.match(html, /Different by nature. Balanced together/);
   assert.match(html, /Enter your birth details to discover your elemental pattern/);
   assert.match(html, /People do not need to be alike to bring one another into balance/);
-  assert.match(html, /Compatibility is not always similarity/);
   assert.match(html, /Bazi is only the method/);
   assert.match(html, /Five distinct ways of/);
   assert.match(html, /Five Elements profile/);
@@ -33,15 +32,16 @@ test("server-renders the international English product by default", async () => 
   assert.match(html, /Together, their visible pattern becomes more balanced/);
   assert.match(html, /Solar-term boundaries/);
   assert.match(html, /people\/hero-counterpoint-pair-v3\.png/);
-  assert.match(html, /May be balanced by Water and Metal/);
-  assert.match(html, /See who complements/);
+  assert.match(html, /May find balance with Water \+ Metal/);
+  assert.match(html, /Meet their complement/);
   assert.match(html, /Who might bring her into balance\?/);
   assert.doesNotMatch(html, /brand-seal|>合</);
   assert.match(html, /Find my complement/);
-  assert.match(html, /Day boundary convention/);
-  assert.match(html, /23:00 start of the Zi hour/);
-  assert.match(html, /This prototype is currently accurate only for births recorded in China Standard Time/);
+  assert.match(html, /This prototype uses civil midnight \(00:00\) for the day boundary/);
+  assert.match(html, /Current prototype: supports birth data recorded in China Standard Time/);
   assert.match(html, /Automatic birthplace timezone handling, historical daylight-saving rules/);
+  assert.doesNotMatch(html, /Birthplace <small>Not yet used/);
+  assert.doesNotMatch(html, /Bazi is a method/);
   assert.match(html, /href="\/zh"/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/);
 });
@@ -67,7 +67,6 @@ test("preserves a complete Chinese experience at /zh", async () => {
   assert.match(html, /八字只是方法/);
   assert.match(html, /节气定月/);
   assert.match(html, /生成我的五行名片/);
-  assert.match(html, /换日口径/);
-  assert.match(html, /子初换日/);
+  assert.match(html, /民用午夜（00:00）换日/);
   assert.match(html, /href="\/"/);
 });

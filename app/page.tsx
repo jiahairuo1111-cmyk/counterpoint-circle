@@ -3,7 +3,7 @@
 import { FormEvent, useMemo, useState } from "react";
 import { AiExplanationEn } from "./AiExplanationEn";
 import { CounterpointMark } from "./CounterpointMark";
-import { BirthInputError, calculateBazi, type Chart, type DayBoundary, type Element } from "../lib/bazi";
+import { BirthInputError, calculateBazi, type Chart, type Element } from "../lib/bazi";
 import { matchEvidence } from "../lib/match.js";
 
 const colors: Record<Element, string> = {
@@ -53,23 +53,23 @@ const people: Person[] = [
 
 const elementProfiles: ElementProfile[] = [
   {
-    element: "Wood", image: "/people/wood.png", name: "Jun", line: "Curious. Expansive. Ready to begin.", mayBalanceBy: "May be balanced by Water and Metal.", values: { 木: 5, 火: 3, 土: 2, 金: 1, 水: 3 },
+    element: "Wood", image: "/people/wood.png", name: "Jun", line: "Curious. Expansive. Ready to begin.", mayBalanceBy: "May find balance with Water + Metal.", values: { 木: 5, 火: 3, 土: 2, 金: 1, 水: 3 },
     connection: { name: "Mina", image: "/people/water.png", energy: "Water · Metal", copy: "Jun brings movement and possibility. Mina introduces reflection and a clearer edge to the exchange." },
   },
   {
-    element: "Fire", image: "/people/fire.png", name: "Amara", line: "Expressive. Catalytic. Warm in motion.", mayBalanceBy: "May be balanced by Water and Metal.", values: { 木: 2, 火: 5, 土: 3, 金: 2, 水: 1 },
+    element: "Fire", image: "/people/fire.png", name: "Amara", line: "Expressive. Catalytic. Warm in motion.", mayBalanceBy: "May find balance with Water + Metal.", values: { 木: 2, 火: 5, 土: 3, 金: 2, 水: 1 },
     connection: { name: "Laleh", image: "/people/hero-european-v2.png", energy: "Water · Metal", copy: "Amara brings momentum. Laleh adds reflection and precision, so neither person has to be the same to be in conversation." },
   },
   {
-    element: "Earth", image: "/people/earth.png", name: "Leena", line: "Steady. Receiving. A place to land.", mayBalanceBy: "May be balanced by Wood and Water.", values: { 木: 2, 火: 2, 土: 5, 金: 2, 水: 2 },
+    element: "Earth", image: "/people/earth.png", name: "Leena", line: "Steady. Receiving. A place to land.", mayBalanceBy: "May find balance with Wood + Water.", values: { 木: 2, 火: 2, 土: 5, 金: 2, 水: 2 },
     connection: { name: "Jun", image: "/people/wood.png", energy: "Wood", copy: "Leena offers steadiness. Jun brings a gentle outward motion that can keep the relationship from becoming fixed." },
   },
   {
-    element: "Metal", image: "/people/metal-latin-v2.png", name: "Mateo", line: "Clear. Exacting. Attentive to form.", mayBalanceBy: "May be balanced by Fire and Wood.", values: { 木: 1, 火: 2, 土: 3, 金: 5, 水: 2 },
+    element: "Metal", image: "/people/metal-latin-v2.png", name: "Mateo", line: "Clear. Exacting. Attentive to form.", mayBalanceBy: "May find balance with Fire + Wood.", values: { 木: 1, 火: 2, 土: 3, 金: 5, 水: 2 },
     connection: { name: "Amara", image: "/people/fire.png", energy: "Fire", copy: "Mateo notices structure. Amara brings initiation, helping clarity turn into something shared and alive." },
   },
   {
-    element: "Water", image: "/people/water.png", name: "Mina", line: "Reflective. Adaptive. Deeply observant.", mayBalanceBy: "May be balanced by Earth and Fire.", values: { 木: 3, 火: 1, 土: 2, 金: 4, 水: 5 },
+    element: "Water", image: "/people/water.png", name: "Mina", line: "Reflective. Adaptive. Deeply observant.", mayBalanceBy: "May find balance with Earth + Fire.", values: { 木: 3, 火: 1, 土: 2, 金: 4, 水: 5 },
     connection: { name: "Leena", image: "/people/earth.png", energy: "Earth", copy: "Mina makes room for nuance. Leena offers a steady surface on which that depth can become trust." },
   },
 ];
@@ -102,7 +102,6 @@ function ElementDiagram({ title, values, combined = false }: { title: string; va
 
 export default function Home() {
   const [chart, setChart] = useState<Chart | null>(null);
-  const [dayBoundary, setDayBoundary] = useState<DayBoundary>("midnight");
   const [error, setError] = useState("");
   const [expandedMatch, setExpandedMatch] = useState<string | null>(null);
   const [selectedPerson, setSelectedPerson] = useState("Amara");
@@ -132,7 +131,7 @@ export default function Home() {
       return;
     }
     try {
-      setChart(calculateBazi(date, time, dayBoundary));
+      setChart(calculateBazi(date, time));
       setError("");
     } catch (reason) {
       if (reason instanceof BirthInputError) {
@@ -153,7 +152,7 @@ export default function Home() {
         <h1>Know your nature.<br/><em>Meet your complement.</em></h1>
         <p>Some people mirror you. Others bring what you naturally lack. Counterpoint uses the Five Elements to reveal the difference.</p>
         <p className="hero-principle">Different by nature. Balanced together.</p>
-        <div className="actions"><button className="primary" onClick={go}>Find your complement <span>→</span></button><small>Begin with a person, not a category.</small></div>
+        <div className="actions"><button className="primary" onClick={go}>Find your complement <span>→</span></button></div>
         <p className="hero-product-line">Enter your birth details to discover your elemental pattern—and the kinds of people who may bring it into balance.</p>
       </div>
       <figure className="hero-photo"><img src="/people/hero-counterpoint-pair-v3.png" alt="Two independent women in a quiet editorial composition"/><figcaption>Who might bring her into balance?</figcaption></figure>
@@ -161,15 +160,15 @@ export default function Home() {
 
     <section className="human-idea">
       <div><span className="eyebrow">THE HUMAN IDEA</span><h2>People do not need to be alike to bring one another into balance.</h2></div>
-      <div><p className="philosophy-lead">Compatibility is not always similarity.</p><p>Bazi is only the method. Human connection is the story: a way to notice how two distinct people may make more room for one another.</p></div>
+      <div><p>Bazi is only the method. Human connection is the story.</p></div>
     </section>
 
     <section className="elements" id="elements">
-      <header><span className="eyebrow">01 / MEET FIVE PEOPLE</span><h2>Five distinct ways of<br/>being in the world.</h2><p>Select a person to see one possible counterpoint. The Five Elements are a lens for relationship, not a label for identity.</p></header>
+      <header><span className="eyebrow">01 / MEET FIVE PEOPLE</span><h2>Five distinct ways of<br/>being in the world.</h2><p>Select a person to see one possible counterpoint.</p></header>
       <div className="element-gallery">
         {elementProfiles.map((profile, index) => <article className={`element-card element-${index + 1}${selectedProfile.name === profile.name ? " is-selected" : ""}`} key={profile.element}>
           <img src={profile.image} alt={`${profile.name}, a portrait associated with ${profile.element}`}/>
-          <div><span>{String(index + 1).padStart(2, "0")} / {profile.element}</span><h3>{profile.name}</h3><p>{profile.line}</p><p className="element-balance-note">{profile.mayBalanceBy}</p><button type="button" onClick={() => setSelectedPerson(profile.name)} aria-pressed={selectedProfile.name === profile.name}>See who complements {profile.name} <b>→</b></button></div>
+          <div><span>{String(index + 1).padStart(2, "0")} / {profile.element}</span><h3>{profile.name}</h3><p>{profile.line}</p><p className="element-balance-note">{profile.mayBalanceBy}</p><button type="button" onClick={() => setSelectedPerson(profile.name)} aria-pressed={selectedProfile.name === profile.name}>Meet their complement <b>→</b></button></div>
         </article>)}
       </div>
       <section className="connection-reveal" key={selectedProfile.name} aria-live="polite">
@@ -196,9 +195,9 @@ export default function Home() {
     </section>
 
     <section className="method method-people" id="method">
-      <header><span className="eyebrow">03 / THE METHOD, AFTER THE PEOPLE</span><h2>Bazi is a method.<br/>Balance is the story.</h2><p>Only after the human story comes the method behind it.</p></header>
+      <header><span className="eyebrow">03 / THE METHOD, AFTER THE PEOPLE</span><h2>The method,<br/>in view.</h2></header>
       <div className="method-flow" aria-label="Birth data becomes a Five Elements profile, then balance analysis, then compatibility">
-        <article><small>01</small><b>Birth data</b><p>Date, time and place provide the starting context.</p></article>
+        <article><small>01</small><b>Birth data</b><p>Date and time provide the starting context.</p></article>
         <i aria-hidden="true">↓</i>
         <article><small>02</small><b>Five Elements profile</b><p>We make the visible distribution clear.</p></article>
         <i aria-hidden="true">↓</i>
@@ -213,21 +212,14 @@ export default function Home() {
       <div className="form">
         <span className="eyebrow">04 / FIND YOUR COMPLEMENT</span>
         <h2>Your nature is a pattern, not a verdict.</h2>
-        <p className="prototype-note">This prototype is currently accurate only for births recorded in China Standard Time (UTC+8).</p>
+        <p className="prototype-note">Current prototype: supports birth data recorded in China Standard Time (UTC+8).</p>
         <details className="methodology-drawer">
           <summary>Calculation transparency &amp; current limits <span>+</span></summary>
-          <div><p>The month pillar follows exact solar-term boundaries. You can choose either civil midnight or the 23:00 Zi-hour convention for the day boundary.</p><p>Automatic birthplace timezone handling, historical daylight-saving rules, and true-solar-time correction are not implemented yet. The birthplace field is not used or stored in this prototype.</p></div>
+          <div><p>The month pillar follows exact solar-term boundaries. This prototype uses civil midnight (00:00) for the day boundary; some schools use the 23:00 Zi-hour convention.</p><p>Automatic birthplace timezone handling, historical daylight-saving rules, and true-solar-time correction are not implemented yet.</p></div>
         </details>
         <form onSubmit={submit}>
           <label>Birth date<input name="date" type="date" defaultValue="1994-08-18" required aria-invalid={Boolean(error)}/></label>
           <label>Birth time<input name="time" type="time" defaultValue="14:30" required aria-invalid={Boolean(error)}/></label>
-          <label className="wide">Day boundary convention
-            <select value={dayBoundary} onChange={(event) => setDayBoundary(event.target.value as DayBoundary)}>
-              <option value="midnight">00:00 civil midnight — demo default</option>
-              <option value="zi-hour">23:00 start of the Zi hour — used by some schools</option>
-            </select>
-          </label>
-          <label className="wide">Birthplace <small>Not yet used by this prototype</small><input name="place" defaultValue="Shenzhen, China"/></label>
           {error && <p className="error wide" role="alert">{error}</p>}
           <button className="primary wide">Find my complement <span>→</span></button>
         </form>
@@ -247,7 +239,7 @@ export default function Home() {
     </section>
 
     {chart && <section className="matches" id="match">
-      <header><span className="eyebrow">05 / PEOPLE WHO MAY COMPLEMENT YOU</span><h2>Compatibility is not always<br/>similarity.</h2><p>Balance is a lens, not a verdict. Intent, values, distance, boundaries and consent remain essential.</p></header>
+      <header><span className="eyebrow">05 / PEOPLE WHO MAY COMPLEMENT YOU</span><h2>Possible<br/>complements.</h2><p>Balance is a lens, not a verdict. Intent, values, distance, boundaries and consent remain essential.</p></header>
       <div className="cards">{matches.map((person, index) => <article key={person.name}>
         <img className="match-photo" src={person.image} alt={`${person.name}, ${labels[person.element]}`}/>
         <div className="person"><div><p>{labels[person.element]}</p><h3>{person.name}</h3><span>{person.city}</span></div><small className="complement-label">Potential complement</small></div>

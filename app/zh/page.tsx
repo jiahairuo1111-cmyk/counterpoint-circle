@@ -4,7 +4,7 @@ import { FormEvent, useMemo, useState } from "react";
 import Link from "next/link";
 import { AiExplanation } from "../AiExplanation";
 import { CounterpointMark } from "../CounterpointMark";
-import { BirthInputError, calculateBazi, type Chart, type DayBoundary, type Element } from "../../lib/bazi";
+import { BirthInputError, calculateBazi, type Chart, type Element } from "../../lib/bazi";
 import { matchEvidence } from "../../lib/match.js";
 
 const colors: Record<Element, string> = { 木: "#4f7c62", 火: "#d1684b", 土: "#b58a54", 金: "#8e8270", 水: "#4c7188" };
@@ -31,7 +31,6 @@ function matchReason(a: Record<Element, number>, b: Record<Element, number>) {
 
 export default function Home() {
   const [chart, setChart] = useState<Chart | null>(null);
-  const [dayBoundary, setDayBoundary] = useState<DayBoundary>("midnight");
   const [error, setError] = useState("");
   const [expandedMatch, setExpandedMatch] = useState<string | null>(null);
 
@@ -59,7 +58,7 @@ export default function Home() {
       return;
     }
     try {
-      setChart(calculateBazi(date, time, dayBoundary));
+      setChart(calculateBazi(date, time));
       setError("");
     } catch (reason) {
       if (reason instanceof BirthInputError) {
@@ -84,11 +83,11 @@ export default function Home() {
 
     <section className="philosophy">
       <div><span className="eyebrow">COUNTERPOINT 的想法</span><h2>合拍，未必是相像。</h2></div>
-      <div><p className="philosophy-lead">有些人，恰好补足另一些人自然缺少的部分。</p><p>八字只是方法，平衡才是故事：用一种更安静的语言，看见两个人可能带给彼此的东西。</p></div>
+      <div><p>八字只是方法。人与人之间的连接，才是故事。</p></div>
     </section>
 
     <section className="method" id="method">
-      <header><span className="eyebrow">01 / 方法，在视野之内</span><h2>八字只是方法。<br/>平衡才是故事。</h2></header>
+      <header><span className="eyebrow">01 / 方法，在视野之内</span><h2>把方法<br/>看清。</h2></header>
       <div className="principles">
         <article><b>节气定月</b><p>月柱依照节气交接，而不是用农历初一作粗略替代。</p></article>
         <article><b>口径说清</b><p>换日口径由你选择；时区与真太阳时的边界也会明确写出。</p></article>
@@ -103,18 +102,11 @@ export default function Home() {
         <p className="prototype-note">本原型目前只适用于出生记录为中国标准时间（UTC+8）的情况。</p>
         <details className="methodology-drawer">
           <summary>计算说明与当前限制 <span>+</span></summary>
-          <div><p>月份按精确节气交接推导；换日口径可选择民用午夜或 23:00 子初。</p><p>出生地时区、历史夏令时与真太阳时校正尚未实现。此原型不会使用或存储出生地。</p></div>
+          <div><p>月份按精确节气交接推导；本原型按民用午夜（00:00）换日，部分流派会采用 23:00 子初换日。</p><p>出生地时区、历史夏令时与真太阳时校正尚未实现。</p></div>
         </details>
         <form onSubmit={submit}>
           <label>出生日期<input name="date" type="date" defaultValue="1994-08-18" required aria-invalid={Boolean(error)}/></label>
           <label>出生时间<input name="time" type="time" defaultValue="14:30" required aria-invalid={Boolean(error)}/></label>
-          <label className="wide">换日口径
-            <select value={dayBoundary} onChange={(event) => setDayBoundary(event.target.value as DayBoundary)}>
-              <option value="midnight">子正换日（00:00）— 当前演示默认</option>
-              <option value="zi-hour">子初换日（23:00）— 部分流派采用</option>
-            </select>
-          </label>
-          <label className="wide">出生地 <small>本原型暂不使用</small><input name="place" defaultValue="深圳，中国"/></label>
           {error && <p className="error wide" role="alert">{error}</p>}
           <button className="primary wide">生成我的五行名片 <span>→</span></button>
         </form>
