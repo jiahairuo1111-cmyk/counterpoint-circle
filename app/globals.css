@@ -408,8 +408,8 @@ main:not(.en) nav > div { font-family: "Source Han Sans SC", "Noto Sans SC", Ari
 .element-diagram > small { display: block; margin-bottom: 11px; color: var(--accent); font: 9px Inter, Arial, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
 .element-diagram.is-combined > small { color: #765a2e; }
 .diagram-bars { display: grid; gap: 7px; }
-.diagram-bars > div { display: grid; grid-template-columns: 13px 1fr; gap: 5px; align-items: center; }
-.diagram-bars span { color: #5c655d; font: 10px "Source Han Serif SC", "Songti SC", serif; }
+.diagram-bars > div { display: grid; grid-template-columns: 33px 1fr; gap: 5px; align-items: center; }
+.diagram-bars span { color: #5c655d; font: 8px/1 Inter, Arial, sans-serif; letter-spacing: .01em; }
 .diagram-bars i { display: block; height: 3px; overflow: hidden; background: #d5d3c8; }
 .diagram-bars em { display: block; height: 100%; }
 .example-layout-diagrams .example-explanation > small { max-width: none; }

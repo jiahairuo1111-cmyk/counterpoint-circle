@@ -96,7 +96,7 @@ function matchReason(a: Record<Element, number>, b: Record<Element, number>) {
 function ElementDiagram({ title, values, combined = false }: { title: string; values: Record<Element, number>; combined?: boolean }) {
   return <div className={`element-diagram${combined ? " is-combined" : ""}`} aria-label={`${title} visible Five Elements distribution`}>
     <small>{title}</small>
-    <div className="diagram-bars">{elementOrder.map((key) => <div key={key}><span title={labels[key]}>{key}</span><i><em style={{ width: `${Math.max(12, values[key] / 6 * 100)}%`, background: colors[key] }}/></i></div>)}</div>
+    <div className="diagram-bars">{elementOrder.map((key) => <div key={key}><span>{labels[key]}</span><i><em style={{ width: `${Math.max(12, values[key] / 6 * 100)}%`, background: colors[key] }}/></i></div>)}</div>
   </div>;
 }
 
