@@ -187,7 +187,7 @@ export default function Home() {
           <div className="example-symbols" aria-hidden="true"><span>+</span><i>→</i></div>
           <h3>Different, then more balanced.</h3>
           <p>Amara brings Fire and momentum. Laleh brings Water, reflection and Metal clarity. Together, their visible pattern becomes more balanced.</p>
-          <div className="diagram-set"><ElementDiagram title="阿玛拉" values={exampleProfiles.amara}/><ElementDiagram title="拉蕾" values={exampleProfiles.laleh}/><ElementDiagram title="两人" values={exampleProfiles.together} combined/></div>
+          <div className="diagram-set"><ElementDiagram title="Amara" values={exampleProfiles.amara}/><ElementDiagram title="Laleh" values={exampleProfiles.laleh}/><ElementDiagram title="Together" values={exampleProfiles.together} combined/></div>
           <small>A visible pattern, not a promise. Values, consent and real conversation always come first.</small>
         </div>
         <article className="example-person"><img src="/people/hero-european-v2.png" alt="Laleh in a quiet editorial portrait"/><div><span>LALEH</span><h3>Water &amp; Metal</h3><p>Reflection, clarity, and attention to what is left unsaid.</p></div></article>
