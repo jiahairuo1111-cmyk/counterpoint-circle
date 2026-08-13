@@ -104,3 +104,7 @@ To enable the GPT-5.6 explanation locally, copy `.env.example` to `.env.local` a
 [MIT](LICENSE)
 
 The matching cards can expand visible element-level evidence. Internal ordering is not presented as a compatibility percentage.
+
+## Hairuo AI Lab record
+
+This project is maintained as a living experiment in the Hairuo AI Lab. Its current project card, test plan, evidence boundaries and iteration log are in [docs/hairuo-ai-lab.md](docs/hairuo-ai-lab.md).
