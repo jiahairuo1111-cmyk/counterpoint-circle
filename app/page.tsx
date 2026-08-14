@@ -24,6 +24,35 @@ const labels: Record<Element, string> = {
 
 const elementOrder: Element[] = ["木", "火", "土", "金", "水"];
 
+type PillarPart = { romanized: string; element: Element };
+
+const stems: Record<string, PillarPart> = {
+  甲: { romanized: "Jia", element: "木" }, 乙: { romanized: "Yi", element: "木" },
+  丙: { romanized: "Bing", element: "火" }, 丁: { romanized: "Ding", element: "火" },
+  戊: { romanized: "Wu", element: "土" }, 己: { romanized: "Ji", element: "土" },
+  庚: { romanized: "Geng", element: "金" }, 辛: { romanized: "Xin", element: "金" },
+  壬: { romanized: "Ren", element: "水" }, 癸: { romanized: "Gui", element: "水" },
+};
+
+const branches: Record<string, PillarPart> = {
+  子: { romanized: "Zi", element: "水" }, 丑: { romanized: "Chou", element: "土" },
+  寅: { romanized: "Yin", element: "木" }, 卯: { romanized: "Mao", element: "木" },
+  辰: { romanized: "Chen", element: "土" }, 巳: { romanized: "Si", element: "火" },
+  午: { romanized: "Wu", element: "火" }, 未: { romanized: "Wei", element: "土" },
+  申: { romanized: "Shen", element: "金" }, 酉: { romanized: "You", element: "金" },
+  戌: { romanized: "Xu", element: "土" }, 亥: { romanized: "Hai", element: "水" },
+};
+
+function translatePillar(pillar: string) {
+  const [stem, branch] = Array.from(pillar);
+  const stemPart = stems[stem];
+  const branchPart = branches[branch];
+  return {
+    romanized: `${stemPart?.romanized ?? stem} ${branchPart?.romanized ?? branch}`,
+    elements: `${stemPart ? labels[stemPart.element] : ""}${stemPart && branchPart ? " · " : ""}${branchPart ? labels[branchPart.element] : ""}`,
+  };
+}
+
 type Person = {
   name: string;
   city: string;
@@ -257,13 +286,17 @@ export default function Home() {
 
       <div className="result">
         {chart ? <>
-          <header><div><small>YOUR FOUR PILLARS</small><h3>{chart.pillars.join(" · ")}</h3></div><span>{chart.dayBoundary === "midnight" ? "00:00 DAY BOUNDARY" : "23:00 ZI-HOUR BOUNDARY"}</span></header>
-          <div className="pillars">{["Year", "Month", "Day", "Hour"].map((name, index) => <div key={name}><small>{name} pillar</small><b>{chart.pillars[index]}</b></div>)}</div>
-          <div className="element-title"><span>Visible Five Elements distribution</span><small>the eight characters counted</small></div>
-          <div className="bars">{(Object.entries(chart.elements) as [Element, number][]).map(([key, value]) => <div key={key}><span title={labels[key]}>{key}</span><i><em style={{ width: `${Math.max(8, value * 12.5)}%`, background: colors[key] }}/></i><b>{value}</b></div>)}</div>
+          <header><div><small>YOUR FOUR PILLARS <i>八字</i></small><h3>Four moments. One visible pattern.</h3></div><span>{chart.dayBoundary === "midnight" ? "00:00 DAY BOUNDARY" : "23:00 ZI-HOUR BOUNDARY"}</span></header>
+          <div className="pillars">{["Year", "Month", "Day", "Hour"].map((name, index) => {
+            const pillar = chart.pillars[index];
+            const translation = translatePillar(pillar);
+            return <div key={name}><small>{name} pillar</small><b>{pillar}</b><span>{translation.romanized}</span><em>{translation.elements}</em></div>;
+          })}</div>
+          <div className="element-title"><span>Visible Five Elements <i>五行</i></span><small>the eight characters counted</small></div>
+          <div className="bars">{(Object.entries(chart.elements) as [Element, number][]).map(([key, value]) => <div key={key}><span><b>{labels[key]}</b><small>{key}</small></span><i><em style={{ width: `${Math.max(8, value * 12.5)}%`, background: colors[key] }}/></i><b>{value}</b></div>)}</div>
           {chart.conventionSensitive && <aside className="boundary-note"><b>23:00–23:59 needs a convention check.</b><p>Some schools move the day pillar at the start of the Zi hour; others use civil midnight. The badge above records the choice used here. Compare both before treating this chart as final.</p></aside>}
-          <aside className="insight"><small>DAY MASTER</small><b>{chart.dayMaster}</b><p>This is the deterministic base chart for the stated UTC+8 assumption. Favorable elements, chart strength and pattern analysis differ by school; Counterpoint never presents one interpretation as unquestionable fact.</p></aside>
-          <p className="lunar">Traditional lunar date: {chart.lunar}</p>
+          <aside className="insight"><small>DAY MASTER</small><div><b>{chart.dayMaster}</b><span>{stems[chart.dayMaster]?.romanized} · {stems[chart.dayMaster] && labels[stems[chart.dayMaster].element]}</span></div><p>This is the deterministic base chart for the stated UTC+8 assumption. Favorable elements, chart strength and pattern analysis differ by school; Counterpoint never presents one interpretation as unquestionable fact.</p></aside>
+          <p className="lunar">Chinese lunar calendar reference / 农历: {chart.lunar}</p>
         </> : <div className="empty"><CounterpointMark className="empty-mark"/><h3>Your element profile will appear here.</h3><p>We show the chart evidence before any recommendation.</p></div>}
       </div>
     </section>
