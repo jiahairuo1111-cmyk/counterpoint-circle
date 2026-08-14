@@ -1,6 +1,8 @@
 import { buildEvidence, extractText, isExplainRequest, type ExplainRequest } from "../../../lib/explanation";
 
-const MODEL = "gpt-5.6";
+// Terra is ample for a brief, evidence-locked explanation while keeping the
+// optional layer proportionate to an MVP interaction.
+const MODEL = "gpt-5.6-terra";
 
 export async function POST(request: Request) {
   const apiKey = process.env.OPENAI_API_KEY;
@@ -23,6 +25,9 @@ export async function POST(request: Request) {
     headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
     body: JSON.stringify({
       model: MODEL,
+      // Birth-pattern evidence is sensitive. This request must not create a
+      // stored Responses API object.
+      store: false,
       reasoning: { effort: "low" },
       max_output_tokens: 450,
       input: [

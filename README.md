@@ -62,7 +62,7 @@ Key decisions made with Codex are visible in the commit history and in [`docs/su
 
 ## Meaningful GPT‑5.6 usage
 
-The server route at [`app/api/explain/route.ts`](app/api/explain/route.ts) calls the Responses API with `gpt-5.6`. Its prompt receives only the deterministic chart and match-evidence object. The model may summarize the evidence and suggest a low-pressure conversation starter; it may not recalculate pillars, invent a compatibility percentage, claim scientific validity, or predict outcomes. The UI at [`app/AiExplanation.tsx`](app/AiExplanation.tsx) exposes this explanation after a match is generated.
+The server route at [`app/api/explain/route.ts`](app/api/explain/route.ts) calls the Responses API with `gpt-5.6-terra`. Its prompt receives only the deterministic chart and match-evidence object, with Responses storage disabled. The model may summarize the evidence and suggest a low-pressure conversation starter; it may not recalculate pillars, invent a compatibility percentage, claim scientific validity, or predict outcomes. The UI at [`app/AiExplanation.tsx`](app/AiExplanation.tsx) exposes this explanation after a match is generated.
 
 Set `OPENAI_API_KEY` to exercise the live explanation. The deterministic Bazi and matching features work without it.
 

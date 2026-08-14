@@ -47,7 +47,7 @@ Visible Five Elements evidence + complement comparison
 - React / vinext frontend, deployed to a Cloudflare-compatible runtime
 - `lunar-javascript` handles deterministic solar-term-aware Four Pillars calculation
 - The complement comparison exposes element-by-element evidence rather than a UI percentage
-- The optional GPT route accepts locked evidence only and fails safely when no API key is configured
+- The optional GPT route uses `gpt-5.6-terra`, accepts locked evidence only, disables Responses storage, and fails safely when no API key is configured
 - Regression tests cover reference charts, solar-term and time boundaries, invalid input, evidence locking, rendering, and API failure behavior
 
 ## Accuracy, privacy and governance
