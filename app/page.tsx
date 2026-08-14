@@ -93,16 +93,25 @@ function matchReason(a: Record<Element, number>, b: Record<Element, number>) {
   return `${names} are quieter in your visible eight-character profile. They are more present in this person's profile, which is why this person appears higher in the complementarity comparison.`;
 }
 
+function sharedPattern(a: Record<Element, number>, b: Record<Element, number>): Record<Element, number> {
+  return elementOrder.reduce((pattern, key) => {
+    pattern[key] = (a[key] + b[key]) / 2;
+    return pattern;
+  }, {} as Record<Element, number>);
+}
+
 function ElementDiagram({ title, values, combined = false }: { title: string; values: Record<Element, number>; combined?: boolean }) {
   return <div className={`element-diagram${combined ? " is-combined" : ""}`} aria-label={`${title} visible Five Elements distribution`}>
     <small>{title}</small>
-    <div className="diagram-bars">{elementOrder.map((key) => <div key={key}><span>{labels[key]}</span><i><em style={{ width: `${Math.max(12, values[key] / 6 * 100)}%`, background: colors[key] }}/></i></div>)}</div>
+    <div className="diagram-bars">{elementOrder.map((key) => <div key={key}><span>{labels[key]}</span><i><em style={{ width: `${Math.min(100, Math.max(12, values[key] / 6 * 100))}%`, background: colors[key] }}/></i></div>)}</div>
   </div>;
 }
 
 export default function Home() {
   const [chart, setChart] = useState<Chart | null>(null);
   const [error, setError] = useState("");
+  const [partnerChart, setPartnerChart] = useState<Chart | null>(null);
+  const [partnerError, setPartnerError] = useState("");
   const [expandedMatch, setExpandedMatch] = useState<string | null>(null);
   const [selectedPerson, setSelectedPerson] = useState("Amara");
 
@@ -132,11 +141,32 @@ export default function Home() {
     }
     try {
       setChart(calculateBazi(date, time));
+      setPartnerChart(null);
+      setPartnerError("");
       setError("");
     } catch (reason) {
       if (reason instanceof BirthInputError) {
         setError(reason.issue === "future-date" ? "Birth date cannot be in the future." : reason.issue === "time" ? "Enter a valid birth time." : "Enter a valid calendar date.");
       } else setError("We could not calculate this moment. Please check your details.");
+    }
+  }
+
+  function submitPartner(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const date = String(form.get("partner-date"));
+    const time = String(form.get("partner-time"));
+    if (!date || !time) {
+      setPartnerError("Please enter a complete birth date and time for the second person.");
+      return;
+    }
+    try {
+      setPartnerChart(calculateBazi(date, time));
+      setPartnerError("");
+    } catch (reason) {
+      if (reason instanceof BirthInputError) {
+        setPartnerError(reason.issue === "future-date" ? "Birth date cannot be in the future." : reason.issue === "time" ? "Enter a valid birth time." : "Enter a valid calendar date.");
+      } else setPartnerError("We could not calculate this moment. Please check the details.");
     }
   }
 
@@ -254,6 +284,31 @@ export default function Home() {
         <button aria-expanded={expandedMatch === person.name} onClick={() => setExpandedMatch(expandedMatch === person.name ? null : person.name)}>{expandedMatch === person.name ? "Hide the evidence  →" : "See the evidence  →"}</button>
       </article>)}</div>
       <AiExplanationEn chart={chart} match={{ name: matches[0].name, elements: matches[0].e, evidence: matches[0].evidence }} />
+    </section>}
+
+    {chart && <section className="two-person" id="compare">
+      <header><span className="eyebrow">06 / A PRIVATE TWO-PERSON SESSION</span><h2>Bring a second<br/>person into view.</h2><p>Enter a second birth moment to compare two visible patterns. This prototype keeps both inputs in this browser only.</p></header>
+      <div className="two-person-layout">
+        <form className="partner-form" onSubmit={submitPartner}>
+          <h3>Their birth details</h3>
+          <p>Use this together, with their knowledge and consent.</p>
+          <label>Birth date<input name="partner-date" type="date" required aria-invalid={Boolean(partnerError)}/></label>
+          <label>Birth time<input name="partner-time" type="time" required aria-invalid={Boolean(partnerError)}/></label>
+          {partnerError && <p className="error partner-error" role="alert">{partnerError}</p>}
+          <button className="primary">Compare our patterns <span>→</span></button>
+          <small>Nothing is saved, shared or used to make a decision about either person.</small>
+        </form>
+        <div className="two-person-result" aria-live="polite">
+          {partnerChart ? <>
+            <span className="eyebrow">A SHARED VIEW</span>
+            <h3>Different patterns.<br/>A clearer conversation.</h3>
+            <div className="diagram-set comparison-diagrams"><ElementDiagram title="You" values={chart.elements}/><ElementDiagram title="Them" values={partnerChart.elements}/><ElementDiagram title="Shared pattern" values={sharedPattern(chart.elements, partnerChart.elements)} combined/></div>
+            <div className="pairing-reasons"><p><b>For you</b>{matchReason(chart.elements, partnerChart.elements)}</p><p><b>For them</b>{matchReason(partnerChart.elements, chart.elements)}</p></div>
+            <p className="conversation-prompt"><b>Start here</b> What part of this description feels true in real life—and what part does not?</p>
+            <small>Not a score. A reason to talk, not a verdict about a relationship.</small>
+          </> : <div className="comparison-empty"><CounterpointMark className="empty-mark"/><h3>A shared pattern will appear here.</h3><p>We show both people and the combined view before offering any interpretation.</p></div>}
+        </div>
+      </div>
     </section>}
 
     <footer><span className="footer-brand"><CounterpointMark/> COUNTERPOINT</span><p>Ancient wisdom offers a language for reflection. Real relationships are still made through presence, choice and care.</p><span>OPENAI BUILD WEEK · 2026</span></footer>

@@ -99,6 +99,10 @@ To enable the GPT-5.6 explanation locally, copy `.env.example` to `.env.local` a
 
 出生时间和地点属于敏感个人资料。正式版本应加密保存、允许删除、默认隐藏完整八字，并禁止根据命理结果做歧视性筛选。产品定位是传统文化启发的社交发现工具，不是科学的人际关系预测器。
 
+## Galuxium preparation
+
+The current two-person product flow, privacy boundary, monetization proposal, and remaining SaaS work are documented in [docs/galuxium-submission.md](docs/galuxium-submission.md). It is intentionally explicit about what is live today and what must be implemented before a production SaaS claim.
+
 ## License
 
 [MIT](LICENSE)

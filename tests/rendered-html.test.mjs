@@ -55,6 +55,11 @@ test("the result interface does not present an arbitrary compatibility percentag
     assert.doesNotMatch(source, /person\.score}<small>%/);
     assert.doesNotMatch(source, /score-formula/);
   }
+  assert.match(english, /A PRIVATE TWO-PERSON SESSION/);
+  assert.match(english, /Bring a second/);
+  assert.match(english, /This prototype keeps both inputs in this browser only/);
+  assert.match(english, /Nothing is saved, shared or used to make a decision about either person/);
+  assert.match(english, /A shared pattern will appear here/);
 });
 
 test("preserves a complete Chinese experience at /zh", async () => {
