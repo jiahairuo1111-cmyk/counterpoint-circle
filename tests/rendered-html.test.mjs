@@ -25,6 +25,7 @@ test("server-renders the international English product by default", async () => 
   assert.match(html, /Enter your birth details to discover your elemental pattern/);
   assert.match(html, /People do not need to be alike to bring one another into balance/);
   assert.match(html, /Bazi is only the method/);
+  assert.match(html, /How the method works/);
   assert.match(html, /Five distinct ways of/);
   assert.match(html, /Five Elements profile/);
   assert.match(html, /Amara brings Fire and momentum/);

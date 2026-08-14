@@ -195,7 +195,7 @@ export default function Home() {
     </section>
 
     <section className="method method-people" id="method">
-      <header><span className="eyebrow">03 / THE METHOD, AFTER THE PEOPLE</span><h2>The method,<br/>in view.</h2></header>
+      <header><span className="eyebrow">03 / THE METHOD, AFTER THE PEOPLE</span><h2>How the method works.</h2></header>
       <div className="method-flow" aria-label="Birth data becomes a Five Elements profile, then balance analysis, then compatibility">
         <article><small>01</small><b>Birth data</b><p>Date and time provide the starting context.</p></article>
         <i aria-hidden="true">↓</i>
