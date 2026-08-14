@@ -16,7 +16,7 @@ COUNTERPOINT 是一个以可核验八字排盘为基础的文化型交友发现�
 - 月柱按节气而不是农历初一切换
 - 展示八个字的表层五行计数与日主
 - 用明确的互补规则生成三位演示匹配对象
-- 使用 GPT‑5.6 把锁定的确定性证据转成自然语言说明
+- 使用 DeepSeek 把锁定的确定性证据转成自然语言说明
 - 明示当前按中国标准时间计算，以及尚未覆盖的边界
 - 响应式中文界面，可直接用于参赛演示
 
@@ -32,10 +32,10 @@ lunar-javascript ──► Four Pillars ──► visible Five Elements counts
                          deterministic complementarity ordering
                                               │
                                               ▼
-                              GPT-5.6 evidence-only explanation
+                              DeepSeek evidence-only interpretation
 ```
 
-当前版本使用 `lunar-javascript 1.7.6` 生成标准时四柱。GPT‑5.6 不参与排盘、不改变互补排序，也不能发明喜用神或关系结果。尚未完成的准确性边界包括：
+当前版本使用 `lunar-javascript 1.7.6` 生成标准时四柱。DeepSeek 不参与排盘、不改变互补排序，也不能发明喜用神或关系结果。尚未完成的准确性边界包括：
 
 - 出生地经纬度与真太阳时校正
 - 海外历史时区及夏令时转换
@@ -60,11 +60,11 @@ This project was created from an empty repository during OpenAI Build Week with 
 
 Key decisions made with Codex are visible in the commit history and in [`docs/submission.md`](docs/submission.md) and [`docs/official-requirements.md`](docs/official-requirements.md).
 
-## Meaningful GPT‑5.6 usage
+## Evidence-locked AI interpretation
 
-The server route at [`app/api/explain/route.ts`](app/api/explain/route.ts) calls the Responses API with `gpt-5.6-terra`. Its prompt receives only the deterministic chart and match-evidence object, with Responses storage disabled. The model may summarize the evidence and suggest a low-pressure conversation starter; it may not recalculate pillars, invent a compatibility percentage, claim scientific validity, or predict outcomes. The UI at [`app/AiExplanation.tsx`](app/AiExplanation.tsx) exposes this explanation after a match is generated.
+The server route at [`app/api/explain/route.ts`](app/api/explain/route.ts) calls DeepSeek Chat Completions with `deepseek-v4-flash`. Its prompt receives only the deterministic chart and match-evidence object—never the raw birth date or time. The model may summarize the evidence and suggest a low-pressure conversation starter; it may not recalculate pillars, invent a compatibility percentage, claim scientific validity, or predict outcomes. The UI at [`app/AiExplanation.tsx`](app/AiExplanation.tsx) exposes this explanation after a match is generated.
 
-Set `OPENAI_API_KEY` to exercise the live explanation. The deterministic Bazi and matching features work without it.
+Set `DEEPSEEK_API_KEY` to exercise the live interpretation. The deterministic Bazi and matching features work without it.
 
 ## Run locally
 
@@ -80,7 +80,7 @@ Open `http://localhost:5173`, keep the sample birth data, and select “生成�
 
 ## Environment
 
-To enable the GPT-5.6 explanation locally, copy `.env.example` to `.env.local` and set `OPENAI_API_KEY` there. The real `.env.local` is ignored by Git.
+To enable the DeepSeek interpretation locally, copy `.env.example` to `.env.local` and set `DEEPSEEK_API_KEY` there. The real `.env.local` is ignored by Git.
 
 ## Test coverage
 
@@ -91,7 +91,7 @@ To enable the GPT-5.6 explanation locally, copy `.env.example` to `.env.local` a
 - Li Chun solar-term year/month transition;
 - reproducible 00:00 / 23:00 day-boundary behavior at 23:30;
 - valid pillars across representative 1900–2099 dates;
-- evidence-locking and mock-response requirements in the GPT‑5.6 route;
+- evidence-locking and mock-response requirements in the DeepSeek route;
 - input invariants for valid dates, future dates, element totals, and time boundaries;
 - finished product server rendering without starter artifacts.
 

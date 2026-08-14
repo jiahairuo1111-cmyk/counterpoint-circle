@@ -8,9 +8,8 @@ export type ExplainRequest = {
   language?: "en" | "zh";
 };
 
-type ResponseContent = { type?: unknown; text?: unknown };
-type ResponseItem = { content?: unknown };
-type ResponsesPayload = { output?: unknown };
+type ChatCompletionPayload = { choices?: unknown };
+type ChatCompletionChoice = { message?: { content?: unknown } };
 
 const hasFiniteElementValues = (value: unknown): value is Record<string, number> =>
   typeof value === "object" && value !== null &&
@@ -41,14 +40,9 @@ export function buildEvidence(input: ExplainRequest) {
   });
 }
 
-export function extractText(response: unknown) {
-  const payload = response as ResponsesPayload;
-  if (!Array.isArray(payload?.output)) return "";
-  for (const item of payload.output as ResponseItem[]) {
-    if (!Array.isArray(item?.content)) continue;
-    for (const content of item.content as ResponseContent[]) {
-      if (content?.type === "output_text" && typeof content.text === "string") return content.text;
-    }
-  }
-  return "";
+export function extractChatCompletionText(response: unknown) {
+  const payload = response as ChatCompletionPayload;
+  if (!Array.isArray(payload?.choices)) return "";
+  const first = payload.choices[0] as ChatCompletionChoice | undefined;
+  return typeof first?.message?.content === "string" ? first.message.content.trim() : "";
 }

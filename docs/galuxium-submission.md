@@ -24,7 +24,7 @@ Adults who are already curious about Bazi, astrology, personality systems, or in
 2. The application deterministically derives Four Pillars and a visible Five Elements profile.
 3. They can enter a second person’s details with that person’s knowledge and consent.
 4. The product shows **You / Them / Shared pattern** diagrams, then explains which visible elements are relatively quieter in each profile and more present in the other.
-5. An optional GPT explanation layer can turn locked deterministic evidence into a low-pressure conversation starter. It cannot calculate a chart, invent a score, or predict relationship outcomes.
+5. An optional DeepSeek interpretation layer can turn locked deterministic evidence into a low-pressure conversation starter. It cannot calculate a chart, invent a score, or predict relationship outcomes.
 
 The live prototype deliberately does not store, share, or create a profile from either person’s input. That is a privacy boundary, not a claim that account-based matching already exists.
 
@@ -41,13 +41,13 @@ Visible Five Elements evidence + complement comparison
        |
        +--> private two-person browser session and shared-pattern view
        |
-       +--> optional server-side GPT evidence explanation
+       +--> optional server-side AI evidence interpretation
 ```
 
 - React / vinext frontend, deployed to a Cloudflare-compatible runtime
 - `lunar-javascript` handles deterministic solar-term-aware Four Pillars calculation
 - The complement comparison exposes element-by-element evidence rather than a UI percentage
-- The optional GPT route uses `gpt-5.6-terra`, accepts locked evidence only, disables Responses storage, and fails safely when no API key is configured
+- The optional AI route uses DeepSeek `deepseek-v4-flash`, accepts locked evidence only, and fails safely when no API key is configured
 - Regression tests cover reference charts, solar-term and time boundaries, invalid input, evidence locking, rendering, and API failure behavior
 
 ## Accuracy, privacy and governance
@@ -73,7 +73,7 @@ No payment processor, subscription provisioning, or recurring revenue is current
 - [ ] Public GitHub repository with reproducible setup, architecture and data-model documentation
 - [ ] Founder decision on whether real checkout is in scope; never use a mock as evidence of live billing
 - [ ] Consent-first accounts and durable, encrypted storage only after a D1 / database binding is provisioned
-- [ ] Hosted `OPENAI_API_KEY` and a live, recorded GPT explanation if GPT is mentioned in the video
+- [ ] Hosted `DEEPSEEK_API_KEY` and a live, recorded AI interpretation if it is mentioned in the video
 - [ ] 2–5 minute product demo recording
 - [ ] Screenshots and final Devpost project page
 
@@ -82,7 +82,7 @@ No payment processor, subscription provisioning, or recurring revenue is current
 1. **0:00–0:25 — Problem:** explain why a black-box percentage is not enough for a sensitive cultural compatibility product.
 2. **0:25–1:05 — Your profile:** enter the first birth moment; show the deterministic Four Pillars and Five Elements evidence.
 3. **1:05–1:55 — Two-person session:** enter the second person’s details; show You / Them / Shared pattern and the two directional explanations.
-4. **1:55–2:30 — AI boundary:** show how the optional GPT layer explains locked evidence without calculating a chart or predicting an outcome.
+4. **1:55–2:30 — AI boundary:** show how the optional DeepSeek layer explains locked evidence without calculating a chart or predicting an outcome.
 5. **2:30–3:10 — SaaS path:** explain consent, privacy boundary, and the roadmap toward accounts, shareable sessions, and paid reports.
 
 ## Live prototype

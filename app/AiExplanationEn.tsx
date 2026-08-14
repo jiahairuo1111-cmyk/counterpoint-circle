@@ -31,8 +31,8 @@ export function AiExplanationEn({ chart, match }: Props) {
   }
 
   return <div className="ai-explanation">
-    <div><small>GPT‑5.6 · EVIDENCE-LOCKED EXPLANATION</small><p>The model puts the deterministic evidence into words. It cannot recalculate your chart or invent a compatibility percentage.</p></div>
-    {!text && <button onClick={explain} disabled={loading}>{loading ? "Finding the words…" : "Let GPT‑5.6 explain this match →"}</button>}
+    <div><small>AI · EVIDENCE-LOCKED INTERPRETATION</small><p>AI puts the deterministic evidence into words. It cannot recalculate your chart or invent a compatibility percentage.</p></div>
+    {!text && <button onClick={explain} disabled={loading}>{loading ? "Finding the words…" : "Let AI explain this match →"}</button>}
     {error && <p className="ai-error">{error === "AI explanation is not configured yet." ? "The explanation layer is awaiting its API key. Your chart and match remain fully functional." : error}</p>}
     {text && <div className="ai-text"><span>AI-GENERATED · REAL CONNECTION STILL DEPENDS ON YOU</span>{text.split("\n").filter(Boolean).map((line, i) => <p key={i}>{line}</p>)}</div>}
   </div>;

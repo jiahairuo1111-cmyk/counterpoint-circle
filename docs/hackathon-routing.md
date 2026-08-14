@@ -42,7 +42,7 @@ Galuxium evaluates live SaaS quality, public source, state management, market vi
 - [ ] A minimal database schema and privacy/deletion policy for sensitive birth data
 - [ ] Explicit consent before creating or sharing a two-person match
 - [ ] A real monetization implementation or a clearly non-production checkout demonstration; do not claim live payments if none exist
-- [ ] A truthful OpenAI explanation path, enabled with a deployment API key if it is shown in the demo
+- [ ] A truthful AI interpretation path, enabled with a deployment API key if it is shown in the demo
 - [ ] A 2–5 minute video that shows the working product, not slides
 - [ ] Submission copy, screenshots and required URLs
 

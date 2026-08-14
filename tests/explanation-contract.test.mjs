@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildEvidence, extractText, isExplainRequest } from "../lib/explanation.ts";
+import { buildEvidence, extractChatCompletionText, isExplainRequest } from "../lib/explanation.ts";
 
 const input = {
   chart: { pillars: ["甲子", "乙丑", "丙寅", "丁卯"], dayMaster: "丙", elements: { 木: 2, 火: 2, 土: 1, 金: 1, 水: 2 } },
@@ -19,9 +19,9 @@ test("the AI evidence payload preserves calculated data and rejects malformed cl
   assert.match(evidence.interpretation_policy.forbidden.join(" "), /relationship outcomes/);
 });
 
-test("mocked Responses API payloads extract only output text and fail closed otherwise", () => {
-  const mockResponse = { output: [{ content: [{ type: "output_text", text: "Element Pattern: Fire is prominent." }] }] };
-  assert.equal(extractText(mockResponse), "Element Pattern: Fire is prominent.");
-  assert.equal(extractText({ output: [{ content: [{ type: "tool_call", text: "ignore" }] }] }), "");
-  assert.equal(extractText({}), "");
+test("mocked chat-completions payloads extract only assistant text and fail closed otherwise", () => {
+  const mockResponse = { choices: [{ message: { content: "Element Pattern: Fire is prominent." } }] };
+  assert.equal(extractChatCompletionText(mockResponse), "Element Pattern: Fire is prominent.");
+  assert.equal(extractChatCompletionText({ choices: [{ message: { content: { text: "ignore" } } }] }), "");
+  assert.equal(extractChatCompletionText({}), "");
 });

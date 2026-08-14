@@ -21,9 +21,9 @@ The Bazi calculation is the method. Human connection is the story.
 - A deployed bilingual editorial website with the COUNTERPOINT brand system.
 - A birth date/time flow that produces Four Pillars and visible Five Elements evidence.
 - Deterministic complementarity ordering; the interface deliberately does not show a fake compatibility percentage.
-- An optional GPT explanation that can only explain the computed evidence, not alter it or make predictions.
+- An optional AI interpretation that can only explain the computed evidence, not alter it or make predictions.
 - Five editorial people that make element complementarity tangible before the method is introduced.
-- Automated checks for time boundaries, input validity, element totals, rendering, and the GPT evidence contract.
+- Automated checks for time boundaries, input validity, element totals, rendering, and the AI evidence contract.
 
 ## What is proven vs. what is still a hypothesis
 
@@ -33,7 +33,7 @@ The Bazi calculation is the method. Human connection is the story.
 | Four Pillars and visible element counts are reproducible | Tested for the prototype’s stated China Standard Time boundary |
 | People prefer “balance” over a compatibility score | Product hypothesis; not yet tested with real participants |
 | Users will share enough birth information | Product and trust hypothesis; needs consent/trust research |
-| GPT adds meaningful clarity | Technical implementation exists; live production key and user evaluation still needed |
+| AI adds meaningful clarity | Technical implementation exists; live production key and user evaluation still needed |
 | The method is fully accurate for all locations and schools | Not claimed; birthplace timezone, historic DST and true solar time are not implemented |
 
 ## Current completeness: 65–70%
@@ -75,4 +75,3 @@ That is the bridge from a beautiful AI-built prototype to an actual product.
 | 2026-07 | Built and deployed the first end-to-end prototype | Live site and codebase | Validate comprehension and trust with real users |
 | 2026-07 | Replaced scoring language with visible evidence and “Not a score. A reason.” | UI and rendered-page tests | Learn whether people understand the relationship explanation |
 | 2026-08 | Created Hairuo AI Lab project record and first research protocol | This document and field-test guide | Recruit six test participants |
-

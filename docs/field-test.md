@@ -7,7 +7,7 @@ This is not a survey about whether people “like” the website. It is a short 
 - Recruit **six people** who are not already close to the project. A mix of people familiar and unfamiliar with Bazi is useful.
 - Test one person at a time for 12–15 minutes, in person or on a call with screen share.
 - Ask permission before recording a call. Do not collect or retain full birth details in your notes; use initials or participant numbers.
-- Use the deployed prototype. Before the session, check that the GPT explanation is configured; if it is not, do not make that step part of the test.
+- Use the deployed prototype. Before the session, check that the AI interpretation is configured; if it is not, do not make that step part of the test.
 
 ## Script
 
@@ -81,4 +81,3 @@ Example: “Four people assumed the result predicts a romantic outcome, so we wi
 ## After the first round
 
 Save the six observation sheets under `docs/research/` (without personal birth information). Add a short dated entry to [the Hairuo AI Lab project record](hairuo-ai-lab.md) with the three recurring findings and the next iteration decision.
-

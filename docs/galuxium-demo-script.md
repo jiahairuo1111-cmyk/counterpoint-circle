@@ -8,7 +8,7 @@
 
 1. Use two birth dates and times that are recorded in China Standard Time (UTC+8). Do not present these as a global-timezone feature.
 2. Open the live site in a clean browser window at desktop width.
-3. If the hosted `OPENAI_API_KEY` is enabled and tested, include the optional GPT segment. If not, omit it and do not claim live AI generation.
+3. If the hosted `DEEPSEEK_API_KEY` is enabled and tested, include the optional AI segment. If not, omit it and do not claim live AI generation.
 4. Record only information you own or have permission to use. The sample dates below are demonstration inputs, not profiles of real people.
 
 Suggested sample inputs:
@@ -52,15 +52,15 @@ Suggested sample inputs:
 
 > Both inputs remain in this browser session. COUNTERPOINT does not create a dating profile, share this data, or turn it into a social ranking.
 
-### 2:05–2:35 — Optional GPT explanation
+### 2:05–2:35 — Optional AI interpretation
 
-**Screen:** If configured, click the GPT explanation action and wait for the response. Frame the locked-evidence note if visible.
+**Screen:** If configured, click the AI interpretation action and wait for the response. Frame the locked-evidence note if visible.
 
 **Say (only if it is live):**
 
-> The optional GPT layer receives only the deterministic chart and matching evidence. It can translate that evidence into a calm explanation and a low-pressure conversation starter. It cannot recalculate the chart, invent a compatibility score, or predict a relationship outcome.
+> The optional AI layer receives only the deterministic chart and matching evidence. It can translate that evidence into a calm explanation and a low-pressure conversation starter. It cannot recalculate the chart, invent a compatibility score, or predict a relationship outcome.
 
-**If GPT is not configured:** skip this section entirely. Do not narrate a feature that the live site cannot demonstrate.
+**If AI is not configured:** skip this section entirely. Do not narrate a feature that the live site cannot demonstrate.
 
 ### 2:35–3:05 — Product and business close
 

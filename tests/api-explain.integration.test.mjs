@@ -6,7 +6,7 @@ async function worker() {
   return (await import(workerUrl.href)).default;
 }
 
-test("the deployed API contract fails safely when OpenAI is not configured", async () => {
+test("the deployed API contract fails safely when DeepSeek is not configured", async () => {
   const app = await worker();
   const response = await app.fetch(new Request("http://localhost/api/explain", {
     method: "POST",
