@@ -1,90 +1,122 @@
-# COUNTERPOINT Circle — Galuxium submission brief
+# COUNTERPOINT — Galuxium Nexus V2 submission brief
 
 ## Project name
 
-**COUNTERPOINT Circle**
+COUNTERPOINT
 
 ## One-line pitch
 
-A consent-first, explainable two-person Bazi comparison that shows the visible Five Elements evidence behind a possible complement—not a compatibility score.
+A consent-aware relationship product that makes Five Elements complementarity visible and explainable—not a compatibility score.
 
 ## Market friction
 
-Relationship and astrology products generally present one opaque percentage or a generic reading. Users cannot see whether the underlying birth-chart calculation is consistent, what is being compared, or why a recommendation appeared. At the same time, birth data is sensitive and should never be quietly converted into a social ranking.
+Matching and astrology products often present one opaque percentage or a generic reading. Users cannot see what was calculated, what is being compared, or why a recommendation appeared. Birth data is also sensitive and should not be quietly converted into a social ranking.
 
-COUNTERPOINT Circle turns this into a private product interaction: two people can enter their own birth moments, inspect each individual Five Elements pattern, and view a combined pattern before reading a plain-language explanation. It positions Bazi as a cultural lens for reflection, not a prediction or a way to decide who someone should meet.
+COUNTERPOINT turns that friction into a transparent product interaction. A person can inspect an individual Five Elements pattern, open the evidence behind a potential complement, and compare two consented demonstration birth moments side by side. Bazi is presented as a cultural lens for reflection, not a prediction or a decision about who someone should meet.
 
-## Target user
+## Target users
 
-Adults who are already curious about Bazi, astrology, personality systems, or intentional friendship and want a calm way to begin a more meaningful conversation with someone they know. The early product is designed for a voluntary two-person session, not anonymous dating-app discovery.
+Adults curious about Bazi, astrology, personality systems, intentional friendship, or deeper relationship conversations—and who want an experience more thoughtful than a dating-app score.
 
 ## Operational MVP
 
-1. A person enters a birth date and time recorded in China Standard Time (UTC+8).
-2. The application deterministically derives Four Pillars and a visible Five Elements profile.
-3. They can enter a second person’s details with that person’s knowledge and consent.
-4. The product shows **You / Them / Shared pattern** diagrams, then explains which visible elements are relatively quieter in each profile and more present in the other.
-5. An optional DeepSeek interpretation layer can turn locked deterministic evidence into a low-pressure conversation starter. It cannot calculate a chart, invent a score, or predict relationship outcomes.
+1. Enter a birth date and time recorded in China Standard Time (UTC+8).
+2. Generate deterministic Four Pillars and a visible Five Elements profile.
+3. Review demonstration complements ordered by visible element evidence.
+4. Open the reason behind the recommendation.
+5. Enter a second synthetic or consented birth moment and view **You / Them / Shared pattern**.
+6. Optionally ask DeepSeek to turn the locked evidence into a plain-language explanation and conversation starter.
 
-The live prototype deliberately does not store, share, or create a profile from either person’s input. That is a privacy boundary, not a claim that account-based matching already exists.
+The live prototype does not create dating profiles, persist birth data, or claim a compatibility percentage.
 
-## Current system architecture
+## Architecture
 
 ```text
 Browser input (date + time)
        |
        v
-Deterministic Four Pillars engine (lunar-javascript)
+lunar-javascript deterministic Four Pillars engine
        |
        v
-Visible Five Elements evidence + complement comparison
+Visible Five Elements profile
        |
-       +--> private two-person browser session and shared-pattern view
+       +--> local complement evidence and ordering
+       |             |
+       |             +--> React personal and two-person state
        |
-       +--> optional server-side AI evidence interpretation
+       +--> derived evidence only --> server API --> DeepSeek interpretation
 ```
 
-- React / vinext frontend, deployed to a Cloudflare-compatible runtime
-- `lunar-javascript` handles deterministic solar-term-aware Four Pillars calculation
-- The complement comparison exposes element-by-element evidence rather than a UI percentage
-- The optional AI route uses DeepSeek `deepseek-v4-flash`, accepts locked evidence only, and fails safely when no API key is configured
-- Regression tests cover reference charts, solar-term and time boundaries, invalid input, evidence locking, rendering, and API failure behavior
+- React / TypeScript / vinext frontend
+- Cloudflare-compatible OpenAI Sites deployment
+- Deterministic solar-term-aware chart calculation
+- Element-by-element explanation rather than a UI percentage
+- Evidence-locked DeepSeek route that fails safely when unavailable
+- Automated calculation, boundary, evidence-contract, and rendering tests
 
-## Accuracy, privacy and governance
+### State and database schema
 
-- The current prototype supports birth data recorded in China Standard Time (UTC+8).
-- Historical timezone conversion, daylight-saving rules, birthplace handling, and true-solar-time correction are not yet implemented.
-- The two-person session is browser-local and disappears on refresh. No birth data is persisted in the current deployment.
-- The product requires both people’s awareness before a comparison and explicitly avoids dating-app scores, deterministic relationship claims, or eligibility decisions.
-- A production release must add account authentication, explicit consent records, encryption, deletion controls, rate limits, data-retention rules, and independent chart benchmarks before storing any personal data.
+The current MVP deliberately has no persistent database. Personal and comparison state stays in React memory and disappears on refresh. This avoids claiming production data handling before consent, encryption, deletion, and retention controls exist.
+
+## Privacy and governance
+
+- Current accuracy is limited to birth data recorded in China Standard Time (UTC+8).
+- Historical timezone conversion, daylight-saving rules, birthplace handling, and true-solar-time correction are not implemented.
+- Raw birth date and time are not sent to the AI route; only derived chart and matching evidence are sent.
+- The product avoids scores, deterministic relationship claims, eligibility decisions, and covert profiling.
+- Production storage would require explicit consent, encryption, deletion controls, retention policies, access logging, and rate limits.
 
 ## Fiscal architecture
 
-The proposed model is a consumer SaaS subscription, not yet live checkout:
+COUNTERPOINT is designed for a consumer SaaS path:
 
-- **Free:** personal Five Elements profile and one local two-person comparison.
-- **Circle:** a paid private report with a shareable, consent-based session, guided conversation prompts, and user-controlled history.
-- **Studio:** a future practitioner / facilitator workspace with client consent, deletion controls, and paid session bundles.
+- **Free:** personal Five Elements profile and one browser-local comparison.
+- **Circle:** private shareable sessions, guided conversation prompts, and user-controlled history.
+- **Studio:** a facilitator workspace with client consent, deletion controls, and paid session bundles.
 
-No payment processor, subscription provisioning, or recurring revenue is currently implemented. The project will not claim that it accepts payments until a founder-owned payment account, clear terms, refund policy, and secure webhook flow are in place.
+Payments, subscriptions, accounts, and recurring revenue are not implemented in the current prototype. They will not be described as live until a founder-owned payment account, secure webhook flow, terms, and refund policy are in place.
 
-## What remains before final Galuxium submission
+## Public links
 
-- [ ] Public GitHub repository with reproducible setup, architecture and data-model documentation
-- [ ] Founder decision on whether real checkout is in scope; never use a mock as evidence of live billing
-- [ ] Consent-first accounts and durable, encrypted storage only after a D1 / database binding is provisioned
-- [ ] Hosted `DEEPSEEK_API_KEY` and a live, recorded AI interpretation if it is mentioned in the video
-- [ ] 2–5 minute product demo recording
-- [ ] Screenshots and final Devpost project page
+- Live product: https://he-xu-bazi-match.juliegold.chatgpt.site
+- GitHub: https://github.com/jiahairuo1111-cmyk/counterpoint-circle
+- Required 2–5 minute demo file: `outputs/COUNTERPOINT-Galuxium-Demo-Final.mp4`
 
-## Demo video outline (2:40–3:30)
+## Devpost story
 
-1. **0:00–0:25 — Problem:** explain why a black-box percentage is not enough for a sensitive cultural compatibility product.
-2. **0:25–1:05 — Your profile:** enter the first birth moment; show the deterministic Four Pillars and Five Elements evidence.
-3. **1:05–1:55 — Two-person session:** enter the second person’s details; show You / Them / Shared pattern and the two directional explanations.
-4. **1:55–2:30 — AI boundary:** show how the optional DeepSeek layer explains locked evidence without calculating a chart or predicting an outcome.
-5. **2:30–3:10 — SaaS path:** explain consent, privacy boundary, and the roadmap toward accounts, shareable sessions, and paid reports.
+### Inspiration
 
-## Live prototype
+Most matching systems ask who is similar to you. COUNTERPOINT asks what another person might bring that you naturally lack. The idea is to translate an ancient relationship framework into a modern, transparent experience without turning culture into a verdict.
 
-https://he-xu-bazi-match.juliegold.chatgpt.site
+### What it does
+
+COUNTERPOINT generates a visible Five Elements pattern from a UTC+8 birth moment, explains why demonstration profiles may offer a counterpoint, and lets two people compare their patterns in a private browser session. Instead of a compatibility score, the product shows Person A, Person B, and the shared pattern. An optional AI layer translates only the supplied evidence into calm, non-deterministic language.
+
+### How we built it
+
+We separated the system into three layers: deterministic chart calculation, inspectable complement evidence, and optional AI interpretation. React manages the private in-browser interaction, `lunar-javascript` calculates the Four Pillars, and DeepSeek explains a locked structured evidence object from a server route. Automated tests protect calculation boundaries and prevent the model layer from replacing evidence.
+
+### Challenges
+
+The central challenge was building cultural intelligence without false certainty. Timezone, solar-term, and school conventions can change a Bazi chart, while generative models can make unsupported claims sound authoritative. The prototype makes its UTC+8 boundary visible and restricts AI to summarizing deterministic evidence.
+
+### Accomplishments
+
+- Public end-to-end MVP
+- Distinctive editorial relationship experience
+- Visible personal, complementary, and shared elemental profiles
+- Explainable recommendation evidence with no compatibility percentage
+- Privacy-aware browser-local state
+- Reproducible setup and automated regression tests
+
+### What we learned
+
+A cultural system can support reflection without pretending to be a scientific predictor. The product becomes more credible when calculation, interpretation, uncertainty, and consent are visible parts of the experience.
+
+### What's next
+
+Global timezone handling, independent chart benchmarks, user research, consent-first accounts, encrypted shareable sessions, deletion controls, and founder-owned subscription infrastructure.
+
+## Built with
+
+React, TypeScript, vinext, Vite, lunar-javascript, DeepSeek API, Cloudflare-compatible OpenAI Sites, Codex

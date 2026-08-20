@@ -1,70 +1,83 @@
 # COUNTERPOINT
 
-> A verifiable, explainable Bazi-based way to discover potentially complementary friends.
+> Know your nature. Meet your complement.
 
-COUNTERPOINT 是一个以可核验八字排盘为基础的文化型交友发现平台，也是 OpenAI Build Week 参赛项目。
+COUNTERPOINT is an explainable, consent-aware relationship experience inspired by Chinese Bazi and the Five Elements. It turns a birth moment into a visible elemental pattern, then shows why another pattern may complement it—without reducing people to a compatibility percentage or presenting cultural interpretation as scientific fact.
 
-**Live demo:** https://he-xu-bazi-match.juliegold.chatgpt.site
+![COUNTERPOINT — Different by nature. Balanced together.](public/og.png)
 
-## Why this project
+**Live product:** https://he-xu-bazi-match.juliegold.chatgpt.site
 
-许多八字产品直接输出无法复核的结论，许多交友产品又只给一个黑箱分数。COUNTERPOINT 先展示年、月、日、时四柱和五行来源，再把五行互补作为交友推荐的一项信号。它不会宣称命理能够科学预测关系，也不会把内部排序信号包装成兼容百分比。
+**Repository:** https://github.com/jiahairuo1111-cmyk/counterpoint-circle
 
-## Current MVP
+## Product flow
 
-- 输入公历出生日期和时间，生成四柱
-- 月柱按节气而不是农历初一切换
-- 展示八个字的表层五行计数与日主
-- 用明确的互补规则生成三位演示匹配对象
-- 使用 DeepSeek 把锁定的确定性证据转成自然语言说明
-- 明示当前按中国标准时间计算，以及尚未覆盖的边界
-- 响应式中文界面，可直接用于参赛演示
+1. Enter a birth date and time recorded in China Standard Time (UTC+8).
+2. Generate deterministic Four Pillars and a visible Five Elements profile.
+3. Review potential complements and open the element-level evidence behind the ordering.
+4. Compare a second, consented demonstration birth moment in a browser-local session.
+5. Optionally ask DeepSeek to translate locked deterministic evidence into plain relationship language.
 
-## Architecture and accuracy boundary
+The AI layer does not calculate the chart, change the recommendation, invent a percentage, or predict an outcome.
+
+## Why it is different
+
+- **Verifiable before interpretive:** the Four Pillars and element counts appear before any relationship language.
+- **Not a score. A reason:** the interface exposes which visible elements contribute to a potential complement.
+- **Two-person visibility:** Person A, Person B, and their shared pattern are shown side by side.
+- **Honest accuracy boundary:** the current UTC+8 limitation and calculation conventions are visible in the product.
+- **Privacy by default:** the prototype has no account system or persistent birth-data database; the two-person comparison stays in the current browser session.
+
+## Architecture
 
 ```text
-birth date/time
-      │
-      ▼
-lunar-javascript ──► Four Pillars ──► visible Five Elements counts
-                                              │
-                                              ▼
-                         deterministic complementarity ordering
-                                              │
-                                              ▼
-                              DeepSeek evidence-only interpretation
+Birth date + time
+       |
+       v
+lunar-javascript (deterministic Four Pillars)
+       |
+       v
+Visible Five Elements counts
+       |
+       +--> deterministic complement evidence and ordering
+       |             |
+       |             +--> personal and two-person UI (React state)
+       |
+       +--> evidence-only payload --> server route --> DeepSeek explanation
 ```
 
-当前版本使用 `lunar-javascript 1.7.6` 生成标准时四柱。DeepSeek 不参与排盘、不改变互补排序，也不能发明喜用神或关系结果。尚未完成的准确性边界包括：
+### Stack
 
-- 出生地经纬度与真太阳时校正
-- 海外历史时区及夏令时转换
-- 23:00 换日规则已作为可见设置提供；其他流派配置仍待扩展
-- 喜用神、旺衰、藏干权重与合冲刑害的可配置模型
+- React 19, TypeScript, vinext, and Vite
+- `lunar-javascript` 1.7.6 for solar-term-aware Four Pillars calculation
+- Cloudflare-compatible OpenAI Sites deployment
+- DeepSeek Chat Completions API for optional evidence-locked interpretation
+- Node test runner for calculation, boundary, API-contract, and rendered-page regression coverage
 
-这些差异会在正式产品中作为可见设置和复核提示，而不是被隐藏在一个“AI 结果”里。
+### State and data model
 
-完整的当前计算假设与测试范围见 [docs/accuracy-assumptions.md](docs/accuracy-assumptions.md)。
+The current MVP intentionally has no persistent database schema. Birth inputs, generated profiles, and two-person comparison state live in React memory and disappear on refresh. The optional AI request sends only the derived chart and deterministic match evidence; it does not send the raw birth date or time.
 
-The MVP now exposes the 00:00 / 23:00 day-boundary convention, records the selected rule in the result, and warns users who enter a 23:xx birth time to compare both results.
+A production version would require encrypted user-controlled storage, explicit consent records, deletion controls, retention policies, access logging, and rate limits before persisting birth data.
 
-## How Codex accelerated the build
+## Accuracy contract
 
-This project was created from an empty repository during OpenAI Build Week with Codex as the primary development partner. Codex accelerated:
+The prototype uses standard-time Four Pillars from `lunar-javascript` and exposes a 00:00 / 23:00 day-boundary convention. It currently supports birth data recorded in China Standard Time (UTC+8).
 
-- product framing: moved the idea from “fortune-telling match score” to a verifiable cultural social-discovery tool;
-- technical implementation: scaffolded the vinext/React app, integrated the calendar engine, and deployed the working site;
-- quality work: replaced starter tests with reference-chart, time-period, solar-term-boundary, rendering, and GPT evidence-contract tests;
-- design decisions: created the modern Chinese editorial interface and the finished social-preview card;
-- submission work: drafted the English description, official-requirements audit, and under-three-minute demo script.
+Not yet implemented:
 
-Key decisions made with Codex are visible in the commit history and in [`docs/submission.md`](docs/submission.md) and [`docs/official-requirements.md`](docs/official-requirements.md).
+- birthplace geocoding;
+- historical timezone and daylight-saving conversion;
+- true-solar-time correction;
+- configurable school-specific models for strength, favorable elements, hidden stems, and branch interactions.
 
-## Evidence-locked AI interpretation
+See [accuracy assumptions](docs/accuracy-assumptions.md) for the current calculation and testing boundary.
 
-The server route at [`app/api/explain/route.ts`](app/api/explain/route.ts) calls DeepSeek Chat Completions with `deepseek-v4-flash`. Its prompt receives only the deterministic chart and match-evidence object—never the raw birth date or time. The model may summarize the evidence and suggest a low-pressure conversation starter; it may not recalculate pillars, invent a compatibility percentage, claim scientific validity, or predict outcomes. The UI at [`app/AiExplanation.tsx`](app/AiExplanation.tsx) exposes this explanation after a match is generated.
+## AI evidence boundary
 
-Set `DEEPSEEK_API_KEY` to exercise the live interpretation. The deterministic Bazi and matching features work without it.
+The server route in [`app/api/explain/route.ts`](app/api/explain/route.ts) calls DeepSeek with a structured evidence object. Its instruction permits summarizing visible element distribution, explaining supplied match evidence, and suggesting a low-pressure conversation starter. It forbids recalculating pillars, adding unstated Bazi claims, claiming scientific validity, inventing a score, or predicting fate and relationship outcomes.
+
+The deterministic product flow remains usable when no API key is configured.
 
 ## Run locally
 
@@ -72,43 +85,50 @@ Requires Node.js 22.13 or newer.
 
 ```bash
 npm install
+copy .env.example .env.local
 npm run dev
+```
+
+Add your own `DEEPSEEK_API_KEY` to `.env.local` only if you want to test the optional interpretation. Never commit the real key.
+
+Open `http://localhost:5173` and use the sample values or another birth moment recorded in UTC+8.
+
+## Test
+
+```bash
 npm test
 ```
 
-Open `http://localhost:5173`, keep the sample birth data, and select “生成我的五行名片”.
+The suite builds the production worker and checks:
 
-## Environment
+- a published reference Four Pillars chart;
+- Earthly Branch two-hour transitions;
+- the Li Chun solar-term boundary;
+- 00:00 / 23:00 day-boundary behavior;
+- representative dates from 1900–2099 and input invariants;
+- deterministic matching evidence;
+- the DeepSeek evidence contract and safe API failure states;
+- final server-rendered content.
 
-To enable the DeepSeek interpretation locally, copy `.env.example` to `.env.local` and set `DEEPSEEK_API_KEY` there. The real `.env.local` is ignored by Git.
+## Monetization path
 
-## Test coverage
+- **Free:** personal elemental profile and one browser-local comparison.
+- **Circle:** private, consent-based shareable sessions and guided reports.
+- **Studio:** a future facilitator workspace with client consent and deletion controls.
 
-`npm test` builds the production worker and verifies:
+Payments, subscriptions, accounts, and stored profiles are not part of the current prototype and are not represented as live features.
 
-- published reference Four Pillars for 1986-05-29 00:00;
-- two-hour Earthly Branch transitions;
-- Li Chun solar-term year/month transition;
-- reproducible 00:00 / 23:00 day-boundary behavior at 23:30;
-- valid pillars across representative 1900–2099 dates;
-- evidence-locking and mock-response requirements in the DeepSeek route;
-- input invariants for valid dates, future dates, element totals, and time boundaries;
-- finished product server rendering without starter artifacts.
+## Responsible use
 
-## Privacy and ethics
+COUNTERPOINT treats Bazi as a cultural language for reflection, not a factual predictor of relationship quality. Values, intent, distance, boundaries, and consent remain essential. It must never be used for eligibility decisions, discrimination, or covert profiling.
 
-出生时间和地点属于敏感个人资料。正式版本应加密保存、允许删除、默认隐藏完整八字，并禁止根据命理结果做歧视性筛选。产品定位是传统文化启发的社交发现工具，不是科学的人际关系预测器。
+## Project documentation
 
-## Galuxium preparation
-
-The current two-person product flow, privacy boundary, monetization proposal, and remaining SaaS work are documented in [docs/galuxium-submission.md](docs/galuxium-submission.md). It is intentionally explicit about what is live today and what must be implemented before a production SaaS claim.
+- [Galuxium submission brief](docs/galuxium-submission.md)
+- [DevNetwork submission brief](docs/devnetwork-submission.md)
+- [Field-test guide](docs/field-test.md)
+- [Hairuo AI Lab record](docs/hairuo-ai-lab.md)
 
 ## License
 
 [MIT](LICENSE)
-
-The matching cards can expand visible element-level evidence. Internal ordering is not presented as a compatibility percentage.
-
-## Hairuo AI Lab record
-
-This project is maintained as a living experiment in the Hairuo AI Lab. Its current project card, test plan, evidence boundaries and iteration log are in [docs/hairuo-ai-lab.md](docs/hairuo-ai-lab.md).
